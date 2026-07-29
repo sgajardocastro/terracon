@@ -5415,11 +5415,11 @@ async function abrirModalEdicionTecnicaDesdeDetalle() {
   tecnicoEjecucionEditError.value = ''
   const hijos = Array.isArray(detalleHijos.value) ? detalleHijos.value : []
   const hijoPreferido = hijos.find(h => Number(h?.id_user_tecnico || 0) > 0) || hijos[0] || null
-  const idSurvey = Number(hijoPreferido?.id_survey || 0)
+  const idSurvey = Number(hijoPreferido?.id_survey || 0) || Number(detallePadre.value?.id_survey || 0)
   if (!idSurvey) {
     snackbar.value = {
       open: true,
-      text: 'No se encontró survey hijo para editar.',
+      text: 'No se encontró survey para editar.',
       color: 'warning'
     }
     return
