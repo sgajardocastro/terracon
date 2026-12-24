@@ -1,3 +1,4 @@
+const DB_SCHEMA = process.env.DB_SCHEMA || 'sch_leansurvey_dev';
 
 const pool = require("../config/postgresPool");
 
@@ -17,7 +18,7 @@ class PpdController {
       }
 
       const headerQ = `
-        SELECT * FROM sch_leansurvey_qa.tppd_diario_actividad 
+        SELECT * FROM ${DB_SCHEMA}.tppd_diario_actividad 
         WHERE id_proyecto = $1 AND fecha = $2;
       `;
       const headerRes = await pool.query(headerQ, [id_proyecto, fecha]);
@@ -25,9 +26,9 @@ class PpdController {
 
       const detailQ = `
         SELECT d.*, u.name_frst, u.name_sec, u.apellido_pat, u.apellido_mat, u.email
-        FROM sch_leansurvey_qa.tppd_diario_actividad_detalle d
-        JOIN sch_leansurvey_qa.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
-        LEFT JOIN sch_leansurvey_qa.tsec_users u ON u.id_user = d.id_user_supervisor
+        FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle d
+        JOIN ${DB_SCHEMA}.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
+        LEFT JOIN ${DB_SCHEMA}.tsec_users u ON u.id_user = d.id_user_supervisor
         WHERE c.id_proyecto = $1 AND c.fecha = $2
         ORDER BY d.codigo_edt, d.id_ppd_detalle;
       `;
@@ -36,7 +37,7 @@ class PpdController {
 
       const ganttQ = `
         SELECT id_tarea, id_tarea_padre, codigo_edt, nombre_tarea, nivel, unidad, equipos_json, json_data
-        FROM sch_leansurvey_qa.tpry_gantt_tarea_v3
+        FROM ${DB_SCHEMA}.tpry_gantt_tarea_v3
         WHERE id_proyecto = $1
         ORDER BY codigo_edt;
       `;
@@ -122,7 +123,7 @@ class PpdController {
       }
 
       const headerQ = `
-        INSERT INTO sch_leansurvey_qa.tppd_diario_actividad (id_proyecto, id_empresa_cliente, fecha, codigo_documento, estado)
+        INSERT INTO ${DB_SCHEMA}.tppd_diario_actividad (id_proyecto, id_empresa_cliente, fecha, codigo_documento, estado)
         VALUES ($1, $2, $3, $4, 'BORRADOR')
         ON CONFLICT (id_proyecto, fecha) DO UPDATE SET updated_at = NOW()
         RETURNING id_ppd_diario;
@@ -135,7 +136,7 @@ class PpdController {
 
       if (!id_ppd_detalle) {
         const findQ = `
-          SELECT id_ppd_detalle FROM sch_leansurvey_qa.tppd_diario_actividad_detalle
+          SELECT id_ppd_detalle FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle
           WHERE id_ppd_diario = $1 AND id_user_supervisor = $2 AND id_tarea = $3
           ORDER BY id_ppd_detalle ASC
           LIMIT 1;
@@ -148,7 +149,7 @@ class PpdController {
 
       if (id_ppd_detalle) {
         const updDetailQ = `
-          UPDATE sch_leansurvey_qa.tppd_diario_actividad_detalle SET
+          UPDATE ${DB_SCHEMA}.tppd_diario_actividad_detalle SET
             codigo_edt = $1, nombre_tarea = $2, partida = $3, segmento = $4,
             patrullas = $5, oleoducto = $6, linea = $7, pk_inicio = $8, pk_final = $9,
             km_avance = $10, camaras_realizadas = $11, camaras_seleccionadas = $12,
@@ -171,7 +172,7 @@ class PpdController {
         if (updRes.rows.length) id_ppd_detalle = updRes.rows[0].id_ppd_detalle;
       } else {
         const insDetailQ = `
-          INSERT INTO sch_leansurvey_qa.tppd_diario_actividad_detalle (
+          INSERT INTO ${DB_SCHEMA}.tppd_diario_actividad_detalle (
             id_ppd_diario, id_user_supervisor, id_tarea, codigo_edt, nombre_tarea, partida, segmento,
             es_programada_gantt, patrullas, oleoducto, linea, pk_inicio, pk_final, km_avance,
             camaras_realizadas, camaras_seleccionadas, horas_realizadas, horas_traslado, horas_planificadas,
@@ -194,7 +195,7 @@ class PpdController {
       }
 
       const updateTotalsQ = `
-        UPDATE sch_leansurvey_qa.tppd_diario_actividad c
+        UPDATE ${DB_SCHEMA}.tppd_diario_actividad c
         SET 
           total_km = COALESCE(sub.sum_km, 0),
           total_camaras = COALESCE(sub.sum_cam, 0),
@@ -207,7 +208,7 @@ class PpdController {
                  SUM(camaras_realizadas) as sum_cam,
                  SUM(horas_realizadas) as sum_hh,
                  COUNT(*) as count_acts
-          FROM sch_leansurvey_qa.tppd_diario_actividad_detalle
+          FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle
           WHERE id_ppd_diario = $1
           GROUP BY id_ppd_diario
         ) sub
@@ -217,7 +218,7 @@ class PpdController {
 
       const numTaskId = Number(id_tarea);
       if (Number.isFinite(numTaskId) && numTaskId > 0) {
-        const taskQ = `SELECT json_data FROM sch_leansurvey_qa.tpry_gantt_tarea_v3 WHERE id_tarea = $1;`;
+        const taskQ = `SELECT json_data FROM ${DB_SCHEMA}.tpry_gantt_tarea_v3 WHERE id_tarea = $1;`;
         const taskRes = await client.query(taskQ, [numTaskId]);
         if (taskRes.rows.length) {
           let jData = taskRes.rows[0].json_data;
@@ -256,7 +257,7 @@ class PpdController {
           jData.sort((a, b) => String(a.fecha || '').localeCompare(String(b.fecha || '')));
 
           await client.query(
-            `UPDATE sch_leansurvey_qa.tpry_gantt_tarea_v3 SET json_data = $1 WHERE id_tarea = $2;`,
+            `UPDATE ${DB_SCHEMA}.tpry_gantt_tarea_v3 SET json_data = $1 WHERE id_tarea = $2;`,
             [JSON.stringify(jData), numTaskId]
           );
         }
@@ -297,7 +298,7 @@ class PpdController {
         params = [Number(id_proyecto), String(fecha).trim()];
       }
 
-      const getQ = `SELECT id_ppd_diario, approval_exec FROM sch_leansurvey_qa.tppd_diario_actividad ${whereClause};`;
+      const getQ = `SELECT id_ppd_diario, approval_exec FROM ${DB_SCHEMA}.tppd_diario_actividad ${whereClause};`;
       const getRes = await client.query(getQ, params);
       if (!getRes.rows.length) {
         await client.query('ROLLBACK');
@@ -321,7 +322,7 @@ class PpdController {
       }
 
       const updQ = `
-        UPDATE sch_leansurvey_qa.tppd_diario_actividad SET
+        UPDATE ${DB_SCHEMA}.tppd_diario_actividad SET
           estado = 'APROBADO',
           url_pdf = $1,
           approval_exec = $2,
@@ -372,7 +373,7 @@ class PpdController {
       }
 
       const updQ = `
-        UPDATE sch_leansurvey_qa.tppd_diario_actividad SET
+        UPDATE ${DB_SCHEMA}.tppd_diario_actividad SET
           estado = 'BORRADOR',
           url_pdf = NULL,
           approval_exec = '[]'::jsonb,
@@ -423,9 +424,9 @@ class PpdController {
           d.reposicion_pilar, d.total_hitos_pintados, d.instalacion_senaletica, d.observaciones,
           d.latitud, d.longitud,
           u.name_frst, u.name_sec, u.apellido_pat, u.apellido_mat, u.email
-        FROM sch_leansurvey_qa.tppd_diario_actividad c
-        LEFT JOIN sch_leansurvey_qa.tppd_diario_actividad_detalle d ON d.id_ppd_diario = c.id_ppd_diario
-        LEFT JOIN sch_leansurvey_qa.tsec_users u ON u.id_user = d.id_user_supervisor
+        FROM ${DB_SCHEMA}.tppd_diario_actividad c
+        LEFT JOIN ${DB_SCHEMA}.tppd_diario_actividad_detalle d ON d.id_ppd_diario = c.id_ppd_diario
+        LEFT JOIN ${DB_SCHEMA}.tsec_users u ON u.id_user = d.id_user_supervisor
         WHERE c.id_proyecto = $1 AND c.fecha = $2
         ORDER BY d.codigo_edt, d.id_ppd_detalle;
       `;
@@ -539,9 +540,9 @@ class PpdController {
               'supervisor_nombre', COALESCE(NULLIF(CONCAT_WS(' ', u.name_frst, u.apellido_pat), ''), u.email, 'Supervisor')
             ) ORDER BY d.codigo_edt, d.id_ppd_detalle
           ) FILTER (WHERE d.id_ppd_detalle IS NOT NULL) as actividades
-        FROM sch_leansurvey_qa.tppd_diario_actividad c
-        LEFT JOIN sch_leansurvey_qa.tppd_diario_actividad_detalle d ON d.id_ppd_diario = c.id_ppd_diario
-        LEFT JOIN sch_leansurvey_qa.tsec_users u ON u.id_user = d.id_user_supervisor
+        FROM ${DB_SCHEMA}.tppd_diario_actividad c
+        LEFT JOIN ${DB_SCHEMA}.tppd_diario_actividad_detalle d ON d.id_ppd_diario = c.id_ppd_diario
+        LEFT JOIN ${DB_SCHEMA}.tsec_users u ON u.id_user = d.id_user_supervisor
         ${whereClause}
         GROUP BY c.id_ppd_diario, c.correlativo_contrato
         ORDER BY c.fecha DESC;
@@ -570,8 +571,8 @@ class PpdController {
       if (id_ppd_detalle && Number.isFinite(id_ppd_detalle) && id_ppd_detalle > 0) {
         const getQ = `
           SELECT d.*, c.fecha, c.id_proyecto 
-          FROM sch_leansurvey_qa.tppd_diario_actividad_detalle d
-          JOIN sch_leansurvey_qa.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
+          FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle d
+          JOIN ${DB_SCHEMA}.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
           WHERE d.id_ppd_detalle = $1;
         `;
         const getRes = await client.query(getQ, [id_ppd_detalle]);
@@ -579,8 +580,8 @@ class PpdController {
       } else if (id_proyecto && fecha && id_tarea) {
         const getQ = `
           SELECT d.*, c.fecha, c.id_proyecto 
-          FROM sch_leansurvey_qa.tppd_diario_actividad_detalle d
-          JOIN sch_leansurvey_qa.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
+          FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle d
+          JOIN ${DB_SCHEMA}.tppd_diario_actividad c ON c.id_ppd_diario = d.id_ppd_diario
           WHERE c.id_proyecto = $1 AND c.fecha = $2 AND d.id_tarea = $3
           ${id_user_supervisor ? 'AND d.id_user_supervisor = $4' : ''}
           ORDER BY d.id_ppd_detalle DESC
@@ -596,10 +597,10 @@ class PpdController {
         return res.status(200).json({ ok: true, message: "No había actividad para eliminar" });
       }
 
-      await client.query(`DELETE FROM sch_leansurvey_qa.tppd_diario_actividad_detalle WHERE id_ppd_detalle = $1;`, [item.id_ppd_detalle]);
+      await client.query(`DELETE FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle WHERE id_ppd_detalle = $1;`, [item.id_ppd_detalle]);
 
       const updateTotalsQ = `
-        UPDATE sch_leansurvey_qa.tppd_diario_actividad c
+        UPDATE ${DB_SCHEMA}.tppd_diario_actividad c
         SET 
           total_km = COALESCE(sub.sum_km, 0),
           total_camaras = COALESCE(sub.sum_cam, 0),
@@ -612,7 +613,7 @@ class PpdController {
                  SUM(camaras_realizadas) as sum_cam,
                  SUM(horas_realizadas) as sum_hh,
                  COUNT(*) as count_acts
-          FROM sch_leansurvey_qa.tppd_diario_actividad_detalle
+          FROM ${DB_SCHEMA}.tppd_diario_actividad_detalle
           WHERE id_ppd_diario = $1
           GROUP BY id_ppd_diario
         ) sub
@@ -622,7 +623,7 @@ class PpdController {
 
       const numTaskId = Number(item.id_tarea);
       if (Number.isFinite(numTaskId) && numTaskId > 0) {
-        const taskQ = `SELECT json_data FROM sch_leansurvey_qa.tpry_gantt_tarea_v3 WHERE id_tarea = $1;`;
+        const taskQ = `SELECT json_data FROM ${DB_SCHEMA}.tpry_gantt_tarea_v3 WHERE id_tarea = $1;`;
         const taskRes = await client.query(taskQ, [numTaskId]);
         if (taskRes.rows.length) {
           let jData = taskRes.rows[0].json_data;
@@ -633,7 +634,7 @@ class PpdController {
             const fechaStr = typeof item.fecha === 'string' ? item.fecha.substring(0, 10) : item.fecha.toISOString().substring(0, 10);
             jData = jData.filter(d => (d.fecha || d.date || d.dia) !== fechaStr);
             await client.query(
-              `UPDATE sch_leansurvey_qa.tpry_gantt_tarea_v3 SET json_data = $1 WHERE id_tarea = $2;`,
+              `UPDATE ${DB_SCHEMA}.tpry_gantt_tarea_v3 SET json_data = $1 WHERE id_tarea = $2;`,
               [JSON.stringify(jData), numTaskId]
             );
           }

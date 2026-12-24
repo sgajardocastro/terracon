@@ -1,4 +1,5 @@
 const pool = require("../config/postgresPool");
+const DB_SCHEMA = process.env.DB_SCHEMA || 'sch_leansurvey_dev';
 const { generarPDFDesdeHtml } = require("../services/exportService");
 const archivoController = require("./archivoController");
 const path = require("path");
@@ -9,7 +10,7 @@ const getOrCreateInforme = async (req, res) => {
 
     try {
         const querySelect = `
-            SELECT * FROM sch_leansurvey_qa.tsst_informes 
+            SELECT * FROM ${DB_SCHEMA}.tsst_informes 
             WHERE id_proyecto = $1 AND id_periodo = $2::varchar AND tipo_informe = $3
         `;
         const result = await pool.query(querySelect, [id_proyecto, id_periodo, tipo]);
@@ -19,7 +20,7 @@ const getOrCreateInforme = async (req, res) => {
         }
 
         const queryInsert = `
-            INSERT INTO sch_leansurvey_qa.tsst_informes (
+            INSERT INTO ${DB_SCHEMA}.tsst_informes (
                 id_empresa, id_proyecto, id_periodo, tipo_informe, estado, data_json
             ) VALUES ($1, $2, $3, $4, 'borrador', $5)
             RETURNING *
@@ -49,7 +50,7 @@ const getOrCreateInforme = async (req, res) => {
 const getAccidentabilidad = async (req, res) => {
     const { id_informe } = req.params;
     try {
-        const result = await pool.query("SELECT * FROM sch_leansurvey_qa.tsst_accidentabilidad WHERE id_informe = $1 ORDER BY fecha_suceso DESC", [id_informe]);
+        const result = await pool.query(`SELECT * FROM ${DB_SCHEMA}.tsst_accidentabilidad WHERE id_informe = $1 ORDER BY fecha_suceso DESC`, [id_informe]);
         res.json(result.rows);
     } catch (error) {
         console.error("Error en getAccidentabilidad QA:", error.message);
@@ -63,14 +64,14 @@ const saveAccidentabilidad = async (req, res) => {
         if (id_accidentabilidad) {
             const fields = Object.keys(data).map((key, i) => `${key} = $${i + 1}`).join(", ");
             const values = Object.values(data);
-            const query = `UPDATE sch_leansurvey_qa.tsst_accidentabilidad SET ${fields} WHERE id_accidentabilidad = $${values.length + 1} RETURNING *`;
+            const query = `UPDATE ${DB_SCHEMA}.tsst_accidentabilidad SET ${fields} WHERE id_accidentabilidad = $${values.length + 1} RETURNING *`;
             const result = await pool.query(query, [...values, id_accidentabilidad]);
             res.json(result.rows[0]);
         } else {
             const keys = Object.keys(data);
             const values = Object.values(data);
             const placeholders = keys.map((_, i) => `$${i + 2}`).join(", ");
-            const query = `INSERT INTO sch_leansurvey_qa.tsst_accidentabilidad (id_informe, ${keys.join(", ")}) VALUES ($1, ${placeholders}) RETURNING *`;
+            const query = `INSERT INTO ${DB_SCHEMA}.tsst_accidentabilidad (id_informe, ${keys.join(", ")}) VALUES ($1, ${placeholders}) RETURNING *`;
             const result = await pool.query(query, [id_informe, ...values]);
             res.status(201).json(result.rows[0]);
         }
@@ -83,7 +84,7 @@ const saveAccidentabilidad = async (req, res) => {
 const deleteAccidentabilidad = async (req, res) => {
     const { id_accidentabilidad } = req.params;
     try {
-        await pool.query("DELETE FROM sch_leansurvey_qa.tsst_accidentabilidad WHERE id_accidentabilidad = $1", [id_accidentabilidad]);
+        await pool.query(`DELETE FROM ${DB_SCHEMA}.tsst_accidentabilidad WHERE id_accidentabilidad = $1`, [id_accidentabilidad]);
         res.json({ message: "Registro eliminado." });
     } catch (error) {
         console.error("Error en deleteAccidentabilidad QA:", error.message);
@@ -97,7 +98,7 @@ const updateInforme = async (req, res) => {
     try {
         const fields = Object.keys(data).map((key, i) => `${key} = $${i + 1}`).join(", ");
         const values = Object.values(data);
-        const query = `UPDATE sch_leansurvey_qa.tsst_informes SET ${fields} WHERE id_informe = $${values.length + 1} RETURNING *`;
+        const query = `UPDATE ${DB_SCHEMA}.tsst_informes SET ${fields} WHERE id_informe = $${values.length + 1} RETURNING *`;
         const result = await pool.query(query, [...values, id_informe]);
         res.json(result.rows[0]);
     } catch (error) {
@@ -109,7 +110,7 @@ const updateInforme = async (req, res) => {
 const getIncidentes = async (req, res) => {
     const { id_informe } = req.params;
     try {
-        const result = await pool.query("SELECT * FROM sch_leansurvey_qa.tsst_incidentes WHERE id_informe = $1 ORDER BY fecha_incidente DESC", [id_informe]);
+        const result = await pool.query(`SELECT * FROM ${DB_SCHEMA}.tsst_incidentes WHERE id_informe = $1 ORDER BY fecha_incidente DESC`, [id_informe]);
         res.json(result.rows);
     } catch (error) {
         console.error("Error en getIncidentes QA:", error.message);
@@ -124,7 +125,7 @@ const saveIncidente = async (req, res) => {
         if (id_incidente) {
             const fields = Object.keys(data).filter(k => k !== 'id_incidente').map((key, i) => `${key} = $${i + 1}`).join(", ");
             const values = Object.keys(data).filter(k => k !== 'id_incidente').map(k => data[k]);
-            const query = `UPDATE sch_leansurvey_qa.tsst_incidentes SET ${fields} WHERE id_incidente = $${values.length + 1} RETURNING *`;
+            const query = `UPDATE ${DB_SCHEMA}.tsst_incidentes SET ${fields} WHERE id_incidente = $${values.length + 1} RETURNING *`;
             const result = await pool.query(query, [...values, id_incidente]);
             res.json(result.rows[0]);
         } else {
@@ -133,7 +134,7 @@ const saveIncidente = async (req, res) => {
             const fields = Object.keys(filteredData).join(", ");
             const placeholders = Object.keys(filteredData).map((_, i) => `$${i + 1}`).join(", ");
             const values = Object.values(filteredData);
-            const query = `INSERT INTO sch_leansurvey_qa.tsst_incidentes (${fields}) VALUES (${placeholders}) RETURNING *`;
+            const query = `INSERT INTO ${DB_SCHEMA}.tsst_incidentes (${fields}) VALUES (${placeholders}) RETURNING *`;
             const result = await pool.query(query, values);
             res.json(result.rows[0]);
         }
@@ -146,7 +147,7 @@ const saveIncidente = async (req, res) => {
 const deleteIncidente = async (req, res) => {
     const { id_incidente } = req.params;
     try {
-        await pool.query("DELETE FROM sch_leansurvey_qa.tsst_incidentes WHERE id_incidente = $1", [id_incidente]);
+        await pool.query(`DELETE FROM ${DB_SCHEMA}.tsst_incidentes WHERE id_incidente = $1`, [id_incidente]);
         res.json({ message: "Eliminado." });
     } catch (error) {
         res.status(500).json({ error: "Error." });
@@ -158,7 +159,7 @@ const savePDFFromHtml = async (req, res) => {
     const { htmlContent } = req.body;
 
     try {
-        const query = `SELECT * FROM sch_leansurvey_qa.tsst_informes WHERE id_informe = $1`;
+        const query = `SELECT * FROM ${DB_SCHEMA}.tsst_informes WHERE id_informe = $1`;
         const informeRes = await pool.query(query, [id_informe]);
 
         if (informeRes.rows.length === 0) return res.status(404).json({ error: "Informe no encontrado." });
@@ -180,7 +181,7 @@ const savePDFFromHtml = async (req, res) => {
         });
 
         const url_pdf = `/archivo/${folderName}/${archivoId.name_doc_interno}`;
-        await pool.query(`UPDATE sch_leansurvey_qa.tsst_informes SET url_pdf = $1 WHERE id_informe = $2`, [url_pdf, id_informe]);
+        await pool.query(`UPDATE ${DB_SCHEMA}.tsst_informes SET url_pdf = $1 WHERE id_informe = $2`, [url_pdf, id_informe]);
 
         res.json({ url_pdf });
     } catch (error) {

@@ -187,7 +187,7 @@ class Usuario {
               El acceso a esta plataforma se realiza mediante autenticación con tu correo corporativo Terracon. Para completar tu enrolamiento, por favor sigue estos pasos:
 
               1. Accede al siguiente enlace de enrolamiento:
-                URL: https://servidor.leanglobal.cl/lg-terracon-qa/
+                URL: ${(process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '')}/
 
               2. Inicia sesión con tu correo corporativo y su clave.
 
@@ -372,8 +372,8 @@ class Usuario {
 
             Puedes acceder a la plataforma desde los siguientes medios:
 
-            🔗 Acceso Web: https://servidor.leanglobal.cl/lg-terracon-qa/
-            📱 App Móvil: disponible para Android desde https://servidor.leanglobal.cl/pwa-terracon-qa/
+            🔗 Acceso Web: ${(process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '')}/
+            📱 App Móvil: disponible para Android desde ${(process.env.PWA_BASE_URL || 'https://servidor.leanglobal.cl/pwa-terracon-dev').replace(/\/$/, '')}/
           `;
 
           try {
@@ -426,8 +426,8 @@ class Usuario {
 
   Puedes acceder a la plataforma desde los siguientes medios:
 
-  🔗 Acceso Web: https://servidor.leanglobal.cl/lg-terracon-qa/
-  📱 App Móvil: disponible para Android desde https://servidor.leanglobal.cl/pwa-terracon-qa/
+  🔗 Acceso Web: ${(process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '')}/
+  📱 App Móvil: disponible para Android desde ${(process.env.PWA_BASE_URL || 'https://servidor.leanglobal.cl/pwa-terracon-dev').replace(/\/$/, '')}/
 
   Saludos cordiales,
   Equipo Terracon

@@ -1,5 +1,6 @@
 const ColectivaModel = require("../models/colectivaModel");
 const colectiva = new ColectivaModel();
+const apiPublicPrefix = (process.env.API_PUBLIC_PREFIX || '/lean-services-dev').replace(/\/$/, '');
 
 module.exports = {
   // POST /api/colectiva/iniciar
@@ -297,7 +298,7 @@ module.exports = {
       btn.innerText = 'Registrando...';
 
       try {
-        const resp = await fetch('/lean-services-qa/api/colectiva/firmar', {
+        const resp = await fetch('${apiPublicPrefix}/api/colectiva/firmar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

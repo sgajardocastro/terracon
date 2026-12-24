@@ -1,5 +1,6 @@
 const pool = require("../config/postgresPool");
 const crypto = require("crypto");
+const apiPublicUrl = (process.env.API_PUBLIC_URL || 'https://servidor.leanglobal.cl/lean-services-dev').replace(/\/$/, '');
 
 class ColectivaModel {
   constructor() {
@@ -125,7 +126,7 @@ class ColectivaModel {
           rut: r.rut_participante,
           cargo: r.cargo_empresa,
           email: r.email,
-          enlace_firma: `https://servidor.leanglobal.cl/lean-services-qa/colectiva/firmar/${r.token}`
+          enlace_firma: `${apiPublicUrl}/colectiva/firmar/${r.token}`
         }))
       };
     } catch (err) {

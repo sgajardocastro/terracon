@@ -2,7 +2,7 @@
 // Tablas propias tppd_enap_* (no toca tppd_diario_actividad de servidumbres).
 const pool = require("../config/postgresPool");
 
-const SCH = 'sch_leansurvey_qa';
+const SCH = process.env.DB_SCHEMA || 'sch_leansurvey_dev';
 const T = (n) => `${SCH}.tppd_enap_${n}`;
 const TOPE_ACTIVIDADES = 11;
 

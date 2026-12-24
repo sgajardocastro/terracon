@@ -1,5 +1,10 @@
+require('dotenv').config();
 const pool = require("../config/postgresPool");
 const { exec } = require("child_process");
+
+function escapeShellArg(str) {
+  return `'${String(str ?? '').replace(/'/g, `'\\''`)}'`;
+}
 
 class MessageModel {
   constructor() {
@@ -7,31 +12,46 @@ class MessageModel {
   }
 
   async enviarYRegistrarCorreo({ para, asunto, cuerpo }) {
+    const overrideEmail = (process.env.DEV_EMAIL_OVERRIDE || '').trim();
+    const silentMode = String(process.env.DEV_EMAIL_SILENT || 'false').toLowerCase() === 'true';
+
+    const cleanPara = String(para || '').trim();
+    const cleanAsunto = String(asunto || '').replace(/[\r\n]+/g, ' ').trim();
+    let targetEmail = cleanPara;
+    let finalSubject = cleanAsunto;
+    let finalBody = String(cuerpo || '');
+
+    if (silentMode) {
+      console.log(`[EMAIL SILENCED] Envío omitido para: ${cleanPara}`);
+      return "Correo silenciado por DEV_EMAIL_SILENT.";
+    }
+
+    if (overrideEmail) {
+      const recipients = cleanPara.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+      const allMatchOverride = recipients.length > 0 && recipients.every(r => r === overrideEmail.toLowerCase());
+      if (!allMatchOverride) {
+        targetEmail = overrideEmail;
+        finalSubject = `[PRUEBAS DEV | Para: ${cleanPara}] ${cleanAsunto}`;
+        finalBody = [
+          '======================================================================',
+          '[AVISO DE SEGURIDAD - AMBIENTE TERRACON DEV]',
+          `Destinatario original bloqueado: ${cleanPara}`,
+          'EL DESTINATARIO REAL NO HA RECIBIDO ESTE CORREO.',
+          '======================================================================',
+          '',
+          finalBody
+        ].join('\n');
+        console.log(`[EMAIL SHIELD] Redirigido de ${cleanPara} -> ${overrideEmail}`);
+      }
+    }
+
     return new Promise((resolve, reject) => {
-      const comando = `echo "${cuerpo}" | mailx -s "${asunto}" ${para}`;
-      exec(comando, async (error, stdout, stderr) => {
-        const estado_envio = error ? 'ERROR' : 'ENVIADO';
-        const respuesta = error ? stderr || error.message : stdout;
-
-        /* Guardar en la BD
-        try {
-          await this.pool.query(
-            `INSERT INTO tmsg_mails_enviados (para, asunto, cuerpo, estado_envio, respuesta)
-             VALUES ($1, $2, $3, $4, $5)`,
-            [para, asunto, cuerpo, estado_envio, respuesta]
-          );
-        } catch (err) {
-          console.error("❌ Error al guardar correo en BD:", err);
-        }
-        */ 
-
-          console.log('======================================= ');
-          console.log('XXXXXXXXXXXXXX MAILX  XXXXXXXXXXXXXXXXX ');
-          console.log('======================================= ');  
+      const comando = `printf '%s\\n' ${escapeShellArg(finalBody)} | mailx -s ${escapeShellArg(finalSubject)} ${escapeShellArg(targetEmail)}`;
+      exec(comando, (error, stdout, stderr) => {
         if (error) {
-          reject(new Error(`Error al enviar correo: ${respuesta}`));
+          reject(new Error(`Error al enviar correo: ${stderr || error.message}`));
         } else {
-          resolve("Correo enviado y aun no registrado en la bd.");
+          resolve("Correo procesado correctamente.");
         }
       });
     });

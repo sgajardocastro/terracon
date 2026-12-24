@@ -4,17 +4,7 @@ const model = require('../models/conexionOperacionModel');
 function resolveArchivoBaseUrl(req) {
   const host = req.get('x-forwarded-host') || req.get('host') || 'servidor.leanglobal.cl';
   const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
-  const basePath = String(process.env.BASE_API_PATH || req.baseUrl.replace(/\/api\/conexion$/, '') || '');
-  // Detectar QA/DEV según puerto o path si no viene BASE_API_PATH
-  let prefix = basePath;
-  if (!prefix) {
-    const port = String(process.env.PORT || '');
-    if (port === '3003' || String(req.originalUrl || '').includes('lean-services-qa')) {
-      prefix = '/lean-services-qa';
-    } else if (port === '3002' || String(req.originalUrl || '').includes('lean-services-dev')) {
-      prefix = '/lean-services-dev';
-    }
-  }
+  const prefix = String(process.env.API_PUBLIC_PREFIX || process.env.BASE_API_PATH || req.baseUrl.replace(/\/api\/conexion$/, '') || '/lean-services-dev').replace(/\/$/, '');
   return `${proto}://${host}${prefix}/api/archivo/terracon`;
 }
 
