@@ -2186,8 +2186,8 @@
                       <v-select
                         v-else
                         v-model="flujo.id_user"
-                        :label="`Usuario (${flujo.name_rol})`"
-                        :items="usuariosPorRol(flujo.name_rol)"
+                        :label="flujo.cargo ? `Usuario (Cargo: ${flujo.cargo})` : `Usuario (${flujo.name_rol || 'Sin Rol'})`"
+                        :items="usuariosPorPaso(flujo)"
                         item-title="nombre_user"
                         item-value="id_user"
                         density="compact"
@@ -3479,7 +3479,38 @@ const usuariosFlowOrdenados = computed(() =>
     )
 )
 
-function usuariosPorRol(rolName) {
+function getUserCargo(u) {
+    if (!u) return null
+    if (u.cargo) return String(u.cargo).trim()
+    if (u.json_data) {
+        try {
+            const parsed = typeof u.json_data === 'string' ? JSON.parse(u.json_data) : u.json_data
+            return parsed?.cargo ? String(parsed.cargo).trim() : null
+        } catch {
+            return null
+        }
+    }
+    return null
+}
+
+function usuariosPorPaso(step) {
+    if (!step) return usuariosFlowOrdenados.value
+    const esPorCargo = (step.flag_cargo || !!step.cargo) && !!String(step.cargo || '').trim()
+    if (esPorCargo) {
+        const targetCargo = normalize(step.cargo)
+        const filtrados = usuariosFlowOrdenados.value.filter(u => {
+            const userCargo = getUserCargo(u)
+            return userCargo && normalize(userCargo) === targetCargo
+        })
+        return filtrados.length > 0 ? filtrados : usuariosFlowOrdenados.value
+    }
+    return usuariosPorRol(step.name_rol)
+}
+
+function usuariosPorRol(rolName, step = null) {
+    if (step && (step.flag_cargo || !!step.cargo) && !!String(step.cargo || '').trim()) {
+        return usuariosPorPaso(step)
+    }
     if (rolName === 'FES_DIRECTA') return usuariosFlowOrdenados.value
     const rolId = rolNameToId.value[rolName]
     if (!rolId) return []

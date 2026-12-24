@@ -1,4 +1,4 @@
-﻿<!-- RegistrosCargados.vue -->
+<!-- RegistrosCargados.vue -->
 <template>
   <v-card
     class="surface-card h-100"
@@ -519,7 +519,8 @@ async function fetchConexionRowsBase({ fechaDesde, fechaHasta, clienteId, proyec
   if (USE_CONEXION_V4) {
     try {
       const respV4 = await apiAxios.get(`/servicio/leanglobal/procesosSurveyV4?${params.toString()}`)
-      return Array.isArray(respV4?.data?.datos) ? respV4.data.datos : []
+      const rowsV4 = Array.isArray(respV4?.data?.datos) ? respV4.data.datos : []
+      if (rowsV4.length > 0) return rowsV4
     } catch (err) {
       console.warn('[ResumenCarga][V4] fallback a V3 por error:', err?.response?.status || err?.message || err)
     }

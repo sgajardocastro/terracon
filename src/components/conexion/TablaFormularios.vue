@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <v-card
     class="sakai-table-card"
@@ -295,6 +296,7 @@
 </template>
 
 <script setup>
+/* eslint-disable */
 import { ref, onMounted, watch } from 'vue';
 import api from '@/services/api';
 

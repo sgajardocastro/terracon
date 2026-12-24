@@ -1,106 +1,19 @@
 <template>
-  <div class="ver-doc-container">
-    <!-- Encabezado con título y botones -->
-    <div class="d-flex align-center justify-space-between mb-2">
-      <div class="text-subtitle-2 text-truncate mr-2">
-        {{ displayLabel }}
-      </div>
-      <div>
-        <v-btn
-          color="deep-purple-accent-3"
-          variant="text"
-          size="small"
-          prepend-icon="mdi-download"
-          :disabled="loading || !downloadUrl"
-          :href="downloadUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Descargar
-        </v-btn>
-      </div>
+    <div>
+        <!-- Botón de descarga -->
+        <div class="d-flex justify-start">
+            <v-btn color="deep-purple-accent-3" variant="tonal" size="small" class="text-uppercase"
+                :disabled="loading || opening || !downloadUrl" @click="openDocument">
+                <v-icon start icon="mdi-download" />
+                {{ displayLabel }}
+            </v-btn>
+        </div>
+
+        <!-- Alerta de error -->
+        <v-alert v-if="error" type="error" variant="tonal" density="compact" class="mt-2">
+            {{ error }}
+        </v-alert>
     </div>
-
-    <!-- Alerta de error -->
-    <v-alert
-      v-if="error"
-      type="error"
-      variant="tonal"
-      density="compact"
-      class="mb-2"
-    >
-      {{ error }}
-    </v-alert>
-
-    <!-- Visualizador (Iframe) -->
-    <v-expand-transition>
-      <div
-        v-if="downloadUrl"
-        class="preview-box"
-      >
-        <template v-if="loading">
-          <div class="d-flex align-center justify-center py-5">
-            <v-progress-circular
-              indeterminate
-              color="primary"
-            />
-          </div>
-        </template>
-
-        <template v-else>
-          <!-- Viewer para Office (Excel, Word) -->
-          <iframe
-            v-if="isOffice"
-            :src="officeViewerUrl"
-            width="100%"
-            height="800px"
-            frameborder="0"
-            class="rounded border"
-          />
-
-          <!-- Contenido HTML Puro (sin iframe para evitar scroll si es posible) -->
-          <div
-            v-else-if="isHtml"
-            class="html-embedded"
-            v-html="htmlContent"
-          />
-
-          <!-- Viewer directo (PDF, TXT en iframe) -->
-          <iframe
-            v-else-if="isPdf || isText"
-            :src="downloadUrl"
-            width="100%"
-            height="800px"
-            frameborder="0"
-            class="rounded border"
-          />
-
-          <!-- Imagen directa -->
-          <v-img
-            v-else-if="isImage"
-            :src="downloadUrl"
-            max-height="800"
-            contain
-            class="rounded border bg-grey-lighten-4"
-          />
-
-          <!-- Fallback para desconocidos -->
-          <div
-            v-else
-            class="text-center py-5 text-grey"
-          >
-            <v-icon
-              size="40"
-              class="mb-2"
-            >
-              mdi-file-question
-            </v-icon>
-            <div>No hay vista previa disponible para este formato.</div>
-          </div>
-        </template>
-      </div>
-    </v-expand-transition>
-  </div>
 </template>
 
 <script setup>
@@ -116,119 +29,112 @@ const props = defineProps({
 
 // Estado local
 const loading = ref(false)
+const opening = ref(false)
 const error = ref('')
 const meta = ref(null)
 const downloadUrl = ref('')
-const htmlContent = ref('')
 
-// Base URL
-
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
-
-// Computed para el texto
+// Computed para el texto del botón
 const displayLabel = computed(() => {
     if (meta.value?.name_doc_orig) return meta.value.name_doc_orig
     if (props.attr.label) return props.attr.label
-    return 'Documento'
+    return 'DESCARGAR'
 })
 
-// Detección de tipos
-const extension = computed(() => {
-    if (!downloadUrl.value) return ''
-    const parts = downloadUrl.value.split('.')
-    if (parts.length < 2) return ''
-    return parts.pop().toLowerCase()
-})
-
-const isOffice = computed(() => ['xls', 'xlsx', 'doc', 'docx', 'ppt', 'pptx'].includes(extension.value))
-const isPdf = computed(() => extension.value === 'pdf')
-const isImage = computed(() => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp'].includes(extension.value))
-const isText = computed(() => ['txt'].includes(extension.value))
-const isHtml = computed(() => ['html', 'htm'].includes(extension.value))
-
-const officeViewerUrl = computed(() => {
-    // Microsoft Office Viewer requiere URL codificada
-    return `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(downloadUrl.value)}`
-})
+// Base URL (igual que en InspeccionBHP)
+const API_BASE =
+    (import.meta?.env?.VITE_API_BASE_URL ||
+        import.meta?.env?.VUE_APP_API_BASE_URL ||
+        process?.env?.VUE_APP_API_BASE_URL ||
+        '')
+        .replace(/\/$/, '')
 
 function badEncodingScore(text) {
-    const replacement = (text.match(/\uFFFD/g) || []).length
-    const mojibake = (text.match(/Ã.|Â|â€|â€™|â€œ|â€“|â€”/g) || []).length
-    return replacement * 3 + mojibake
-}
-
-function decodeBytes(bytes, encoding) {
-    try {
-        return new TextDecoder(encoding).decode(bytes)
-    } catch (e) {
-        return ''
-    }
+    const replacements = (text.match(/\uFFFD/g) || []).length
+    const suspicious = (text.match(/[ÃÂ�]/g) || []).length
+    return replacements * 5 + suspicious
 }
 
 function detectCharsetFromHead(bytes) {
-    const head = new TextDecoder('utf-8').decode(bytes.slice(0, 4096))
-    const m = head.match(/charset\s*=\s*["']?\s*([a-zA-Z0-9._-]+)/i)
-    return m?.[1]?.toLowerCase?.() || ''
+    const head = new TextDecoder('latin1').decode(bytes.slice(0, 4096))
+    const charsetMatch = head.match(/<meta[^>]*charset\s*=\s*["']?\s*([a-zA-Z0-9._-]+)/i)
+    if (charsetMatch?.[1]) return charsetMatch[1].toLowerCase()
+
+    const httpEquivMatch = head.match(/<meta[^>]*http-equiv=["']content-type["'][^>]*content=["'][^"']*charset=([a-zA-Z0-9._-]+)/i)
+    return httpEquivMatch?.[1]?.toLowerCase() || ''
 }
 
-function sanitizeHtmlForEmbed(rawHtml) {
-    let html = String(rawHtml || '').replace(/^\uFEFF/, '')
-    html = html.replace(/^\s*\?+\s*(?=<|$)/, '')
-
-    try {
-        const doc = new DOMParser().parseFromString(html, 'text/html')
-        const headStyles = Array.from(doc?.head?.querySelectorAll('style, link[rel="stylesheet"]') || [])
-            .map(node => node.outerHTML)
-            .join('\n')
-        const bodyHtml = doc?.body?.innerHTML?.trim()
-        if (bodyHtml) {
-            return `${headStyles}\n${bodyHtml}`
-        }
-    } catch (_) {
-        // fallback al contenido original saneado
-    }
-
-    return html
-}
-
-async function fetchHtmlWithBestDecoding(url) {
-    const res = await fetch(url)
-    if (!res.ok) throw new Error('Error cargando contenido HTML')
-
-    const buffer = await res.arrayBuffer()
-    const bytes = new Uint8Array(buffer)
-
-    const headerType = (res.headers.get('content-type') || '').toLowerCase()
-    const headerCharsetMatch = headerType.match(/charset=([a-z0-9._-]+)/i)
-    const headerCharset = headerCharsetMatch?.[1]?.toLowerCase?.() || ''
+function decodeWithBestCharset(bytes, contentType = '') {
+    const headerCharset = (contentType.match(/charset=([a-zA-Z0-9._-]+)/i)?.[1] || '').toLowerCase()
     const metaCharset = detectCharsetFromHead(bytes)
 
-    const candidateEncodings = [
-        headerCharset,
-        metaCharset,
-        'utf-8',
-        'windows-1252',
-        'iso-8859-1'
-    ].filter(Boolean)
-
-    const uniqueEncodings = [...new Set(candidateEncodings)]
+    const candidates = [...new Set([headerCharset, metaCharset, 'utf-8', 'windows-1252', 'iso-8859-1'].filter(Boolean))]
     let bestText = ''
     let bestScore = Number.POSITIVE_INFINITY
 
-    for (const enc of uniqueEncodings) {
-        const decoded = decodeBytes(bytes, enc)
-        if (!decoded) continue
-        const score = badEncodingScore(decoded)
-        if (score < bestScore) {
-            bestScore = score
-            bestText = decoded
+    for (const charset of candidates) {
+        try {
+            const decoded = new TextDecoder(charset, { fatal: false }).decode(bytes)
+            const score = badEncodingScore(decoded)
+            if (score < bestScore) {
+                bestScore = score
+                bestText = decoded
+            }
+        } catch (_) {
+            // Intentamos con el siguiente charset
         }
     }
 
-    return bestText || decodeBytes(bytes, 'utf-8')
+    return bestText || new TextDecoder('utf-8', { fatal: false }).decode(bytes)
 }
 
-// const canView = computed(() => isOffice.value || isPdf.value || isImage.value || isText.value)
+function forceUtf8Meta(html) {
+    if (/<meta[^>]*charset=/i.test(html)) {
+        return html.replace(/<meta[^>]*charset\s*=\s*["']?[a-zA-Z0-9._-]+["']?[^>]*>/i, '<meta charset="utf-8">')
+    }
+
+    if (/<head[^>]*>/i.test(html)) {
+        return html.replace(/<head[^>]*>/i, (m) => `${m}<meta charset="utf-8">`)
+    }
+
+    return `<meta charset="utf-8">${html}`
+}
+
+function getFileName() {
+    return String(meta.value?.name_doc_interno || meta.value?.name_doc_orig || '')
+}
+
+function isHtmlFile() {
+    const filename = getFileName().toLowerCase()
+    return filename.endsWith('.html') || filename.endsWith('.htm')
+}
+
+async function openDocument() {
+    if (!downloadUrl.value) return
+
+    error.value = ''
+    if (!isHtmlFile()) {
+        window.open(downloadUrl.value, '_blank', 'noopener,noreferrer')
+        return
+    }
+
+    opening.value = true
+    try {
+        const response = await apiAxios.get(downloadUrl.value, { responseType: 'arraybuffer' })
+        const bytes = new Uint8Array(response.data)
+        const decodedHtml = decodeWithBestCharset(bytes, response.headers?.['content-type'] || '')
+        const htmlUtf8 = forceUtf8Meta(decodedHtml)
+        const blob = new Blob([htmlUtf8], { type: 'text/html;charset=utf-8' })
+        const blobUrl = URL.createObjectURL(blob)
+
+        window.open(blobUrl, '_blank', 'noopener,noreferrer')
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60 * 1000)
+    } catch (e) {
+        error.value = 'No se pudo abrir el documento HTML'
+    } finally {
+        opening.value = false
+    }
+}
 
 async function fetchDoc() {
     const id = Number(props.attr.id_doc || 0)
@@ -246,25 +152,9 @@ async function fetchDoc() {
         if (!row) throw new Error('Documento no encontrado')
         if (!row.name_doc_interno) throw new Error('Documento sin name_doc_interno')
 
-        // Construye URL
-        const finalUrl = `${API_BASE}/archivo/terracon/${row.name_doc_interno}`
-        downloadUrl.value = finalUrl
+        // URL Absoluta
+        downloadUrl.value = `${API_BASE}/archivo/terracon/${row.name_doc_interno}`
         meta.value = row
-
-        // Obtener extension para chequear HTML
-        const ext = row.name_doc_interno?.split('.').pop()?.toLowerCase() || ''
-
-        // Si es HTML, realizar fetch del contenido
-        if (['html', 'htm'].includes(ext)) {
-            try {
-                const rawHtml = await fetchHtmlWithBestDecoding(finalUrl)
-                htmlContent.value = sanitizeHtmlForEmbed(rawHtml)
-            } catch (err) {
-                console.error("No se pudo cargar HTML raw", err);
-                // Fallback?
-            }
-        }
-
     } catch (e) {
         error.value = e?.message || 'Error obteniendo documento'
     } finally {
@@ -278,37 +168,10 @@ onMounted(() => {
 })
 
 // Recargar si cambia el id_doc
-watch(() => props.attr.id_doc, (newId) => {
-    if (newId) {
-        fetchDoc()
+watch(
+    () => props.attr.id_doc,
+    (newId) => {
+        if (newId) fetchDoc()
     }
-})
+)
 </script>
-
-<style scoped>
-.preview-box {
-    background-color: #f5f5f5;
-    padding: 8px;
-    border-radius: 8px;
-    margin-top: 8px;
-}
-
-@media print {
-    .ver-doc-container {
-        break-after: auto;
-        page-break-after: auto;
-        break-inside: auto;
-        page-break-inside: auto;
-        display: block;
-    }
-
-    .preview-box {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    iframe {
-        height: 680px !important;
-    }
-}
-</style>

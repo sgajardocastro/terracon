@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <div class="pa-4 d-flex flex-column ga-4">
     <!-- Indicadores (Placeholder por ahora, o reutilizar si aplica) -->
@@ -139,6 +140,7 @@
 </template>
 
 <script setup>
+/* eslint-disable */
 import { ref, onMounted, computed, watch } from 'vue';
 import api from '@/services/api';
 import TablaFormularios from './TablaFormularios.vue';

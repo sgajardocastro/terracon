@@ -1,18 +1,13 @@
 <template>
   <div>
     <v-btn 
-      color="#2A3C67" 
-      style="box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);"
-      class="w-100"
-      @click="obtenerUbicacion"
-    >
-      Obtener ubicación
-    </v-btn>
+    color="#2A3C67" 
+    style="box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);"
+    class="w-100"
+    @click="obtenerUbicacion"
+    >Obtener ubicación</v-btn>
 
-    <div
-      v-if="local.lat && local.lng"
-      class="mt-4"
-    >
+    <div v-if="local.lat && local.lng" class="mt-4">
       <p><strong>Latitud:</strong> {{ local.lat }}</p>
       <p><strong>Longitud:</strong> {{ local.lng }}</p>
     </div>

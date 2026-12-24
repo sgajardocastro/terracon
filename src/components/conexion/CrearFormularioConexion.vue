@@ -182,9 +182,10 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, nextTick } from 'vue';
+/* eslint-disable */
+import { ref, watch, computed } from 'vue';
 import api from '@/services/api';
-import { useUserDetailStore } from "@/stores/userDetail";
+import { useUserDetailStore } from '@/store/userDetail';
 
 const userDetailStore = useUserDetailStore();
 

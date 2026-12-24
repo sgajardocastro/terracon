@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terracon - Parte de Producción Diaria ENAP - Propuesta de diseño v1</title>
+<style>
+:root{--navy:#0f2a43;--navy2:#1b3f63;--accent:#f28c28;--ok:#1f9d63;--warn:#e0a100;--bad:#d64545;--bg:#eef2f6;--card:#fff;--ink:#16222e;--mut:#6b7a89;--line:#e1e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#dfe7f0,#f6f8fb);color:var(--ink);min-height:100vh;padding:24px}
+.wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}}
+.notes h1{font-size:22px;color:var(--navy);margin-bottom:6px}
+.notes p.sub{color:var(--mut);margin-bottom:18px;font-size:14px}
+.note{background:#fff;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13.5px;box-shadow:0 2px 8px rgba(15,42,67,.06)}
+.note b{color:var(--navy)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f0f8;color:var(--navy2);margin:2px 3px 0 0;font-weight:600}
+.phone{width:390px;max-width:100%;height:800px;background:#000;border-radius:44px;padding:10px;box-shadow:0 30px 60px rgba(15,42,67,.35);margin:auto;position:sticky;top:16px}
+.screen{background:var(--bg);border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:16px 18px 14px}
+.top .row{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.5px;font-size:15px}.logo span{color:var(--accent)}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15);font-weight:600}
+.top h2{font-size:18px;margin:10px 0 2px}
+.top small{opacity:.8;font-size:12px}
+.prog{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:58%;background:var(--accent);border-radius:9px;transition:width .4s}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;min-width:68px;border:0;background:none;padding:10px 4px 8px;font-size:11px;color:var(--mut);font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button .ic{display:block;font-size:17px;margin-bottom:2px}
+.tabs button.on{color:var(--navy);border-color:var(--accent)}
+.body{flex:1;overflow-y:auto;padding:14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(15,42,67,.07)}
+.card h3{font-size:13px;color:var(--navy);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:11px;color:var(--mut);font-weight:600;display:block;margin-bottom:3px}
+.f{background:#f5f8fb;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;min-height:38px;display:flex;align-items:center;justify-content:space-between}
+.f.lock{background:#eef3f8;color:var(--navy2);font-weight:600}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.c-ok{background:#e0f5ec;color:var(--ok)}.c-w{background:#fff3d1;color:#9a7000}.c-n{background:#e8f0f8;color:var(--navy2)}
+.worker{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.worker:last-child{border:0}
+.av{width:36px;height:36px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.worker .n{flex:1;font-size:13px;font-weight:600}.worker .n small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.hh{display:flex;align-items:center;gap:6px}
+.hh button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.hh b{min-width:26px;text-align:center;font-size:13px}
+.act{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.act .h{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}
+.act .code{background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;margin-right:6px}
+.bar{height:8px;background:#e6edf3;border-radius:9px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#59c98f)}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.add{width:100%;border:2px dashed #b9c7d6;background:none;color:var(--navy2);padding:11px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.ph span{width:100%;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:9.5px;padding:14px 5px 4px;font-weight:600}
+.ph.a{background:linear-gradient(135deg,#8a6a4a,#4d3a28)}.ph.b{background:linear-gradient(135deg,#5b7a8c,#2b4150)}.ph.c{background:linear-gradient(135deg,#7c8a5a,#3f4a28)}.ph.d{background:linear-gradient(135deg,#a07a5a,#5a3f2b)}
+.ph.new{background:#fff;border:2px dashed var(--accent);color:var(--accent);justify-content:center;align-items:center;flex-direction:column;font-weight:700;font-size:11px;cursor:pointer}
+.ph.new b{font-size:26px;line-height:1}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cats .chip{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--mut)}.cats .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cam{display:flex;gap:8px;margin-bottom:10px}
+.cam button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:13px;cursor:pointer}
+.cam .p{background:var(--accent);color:#fff}.cam .s{background:#e8f0f8;color:var(--navy2)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.item:last-child{border:0}.item small{color:var(--mut);display:block;font-size:11px}
+.sign{height:110px;border:2px dashed #b9c7d6;border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center;margin:10px 0}
+.pin{display:flex;gap:8px;justify-content:center;margin:8px 0}.pin i{width:42px;height:48px;border-radius:12px;background:#f5f8fb;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--navy)}
+.cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:10px 0 0}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:14px;font-weight:800;background:linear-gradient(135deg,var(--accent),#ff a53a);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(242,140,40,.35)}
+.btn.sec{background:var(--navy);box-shadow:none}
+.alert{background:#fff3d1;border:1px solid #f1d98a;color:#7a5a00;border-radius:12px;padding:9px 11px;font-size:12px;margin-bottom:12px;display:flex;gap:8px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi div{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(15,42,67,.06)}
+.kpi b{display:block;font-size:18px;color:var(--navy)}.kpi small{font-size:10px;color:var(--mut)}
+.sum td{padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--line)}.sum td:last-child{text-align:right;font-weight:700}
+.sum{width:100%;border-collapse:collapse}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside class="notes">
+  <h1>Parte de Producción Diaria (PPD) - ENAP</h1>
+  <p class="sub">Propuesta de diseño v1 - PWA móvil para Supervisor de Terreno. Navega por las pestañas dentro del teléfono.</p>
+
+  <div class="note"><b>Un solo actor firma.</b> Solo el Supervisor firma (FES con PIN), según acuerdo del 13-Nov. La cuadrilla no firma.</div>
+  <div class="note"><b>Fotos integradas.</b> Cámara o galería, compresión en el equipo, categoría, fecha/hora y pie de foto. Reemplaza el WhatsApp + pegado manual en Excel.</div>
+  <div class="note"><b>Alerta no restrictiva 10:00.</b> Aviso de PPD pendiente del día anterior; no bloquea el trabajo (acuerdo 13-Oct).</div>
+  <div class="note"><b>Avance en metros lineales.</b> Cada actividad registra cantidad del día vs. acumulado vs. Gantt. La fórmula final de comparación sigue pendiente de definir con Nicolás.</div>
+  <div class="note"><b>Origen de los campos:</b> Excel TPI-OTC-PRT-ENA02-18 (mano de obra, HH, actividades AAPP/TTCC/GGOO/AACC/FFDD, 26 materiales, equipos y camiones) y prototipo beta de Nicolás (especialidad, soldadura, END, maquinaria, fotos).</div>
+  <p style="margin-top:10px">
+    <span class="tag">Mobile first</span><span class="tag">Autoguardado offline</span><span class="tag">PDF automático</span><span class="tag">Firma FES</span><span class="tag">Gantt Santa Margarita</span>
+  </p>
+  <div class="note" style="border-color:var(--navy2);margin-top:14px"><b>Preguntas abiertas:</b><br>1. Fotos mínimas obligatorias por día.<br>2. Campos de soldadura y END: copiar de prototipo de Nicolás.<br>3. Si el catálogo de actividades se filtra por especialidad.<br>4. Si el PDF mantiene el formato del Excel o se rediseña.</div>
+</aside>
+
+<main>
+<div class="phone"><div class="screen">
+  <div class="top">
+    <div class="row"><div class="logo">TERRA<span>CON</span></div><span class="badge">Borrador - autoguardado 11:42</span></div>
+    <h2>Parte de Producción Diaria</h2>
+    <small>ENAP Oleoducto Hualpén - San Fernando &middot; Faena Santa Margarita</small>
+    <div class="prog"><i id="pg"></i></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-p="0"><span class="ic">&#128203;</span>General</button>
+    <button data-p="1"><span class="ic">&#128119;</span>Dotación</button>
+    <button data-p="2"><span class="ic">&#9881;</span>Actividades</button>
+    <button data-p="3"><span class="ic">&#128247;</span>Fotos</button>
+    <button data-p="4"><span class="ic">&#128668;</span>Equipos</button>
+    <button data-p="5"><span class="ic">&#9997;</span>Firma</button>
+  </div>
+  <div class="body">
+
+  <!-- GENERAL -->
+  <div class="pane on" data-i="0">
+    <div class="alert"><span>&#9200;</span><span>Recordatorio: el PPD del 16-Nov sigue sin firmar. (Alerta no restrictiva)</span></div>
+    <div class="kpi"><div><b>7</b><small>Personas hoy</b></small></div><div><b>63 HH</b><small>Horas totales</small></div><div><b>38 m</b><small>Avance del día</small></div></div>
+    <div class="card"><h3>Datos de la jornada <span class="chip c-w">Borrador</span></h3>
+      <div class="grid2">
+        <div><label>Fecha</label><div class="f lock">17-11-2026</div></div>
+        <div><label>N° de parte</label><div class="f lock">PPD-0042</div></div>
+        <div><label>Faena</label><div class="f lock">Santa Margarita</div></div>
+        <div><label>Especialidad</label><div class="f">Mecánica / Piping <span>&#9662;</span></div></div>
+        <div><label>Supervisor</label><div class="f lock">Juan Pablo Pérez</div></div>
+        <div><label>Turno</label><div class="f">08:00 - 18:00 <span>&#9662;</span></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Condiciones del día</h3>
+      <div class="grid2">
+        <div><label>Clima</label><div class="f">Despejado <span>&#9662;</span></div></div>
+        <div><label>Charla de seguridad</label><div class="f"><span class="chip c-ok">Realizada</span></div></div>
+      </div>
+      <div style="margin-top:10px"><label>Observaciones generales</label><div class="f" style="min-height:60px;align-items:flex-start;color:var(--mut)">Escribe o dicta por voz...</div></div>
+    </div>
+  </div>
+
+  <!-- DOTACION -->
+  <div class="pane" data-i="1">
+    <div class="card"><h3>Mano de obra <span class="chip c-n">7 personas</span></h3>
+      <div class="worker"><div class="av">JP</div><div class="n">Juan Pablo Pérez<small>Supervisor &middot; Mecánica</small></div><div class="hh"><button>-</button><b>10</b><button>+</button></div></div>
+      <div class="worker"><div class="av">MR</div><div class="n">Marco Rojas<small>Soldador 1ra &middot; Piping</small></div><div class="hh"><button>-</button><b>10</b><button>+</button></div></div>
+      <div class="worker"><div class="av">LC</div><div class="n">Luis Contreras<small>Armador &middot; Piping</small></div><div class="hh"><button>-</button><b>10</b><button>+</button></div></div>
+      <div class="worker"><div class="av">PS</div><div class="n">Pedro Soto<small>Operador retroexcavadora</small></div><div class="hh"><button>-</button><b>9</b><button>+</button></div></div>
+      <div class="worker"><div class="av">DM</div><div class="n">Diego Muñoz<small>Ayudante</small></div><div class="hh"><button>-</button><b>8</b><button>+</button></div></div>
+      <div class="worker"><div class="av">HA</div><div class="n">Hugo Araya<small>Ayudante</small></div><div class="hh"><button>-</button><b>8</b><button>+</button></div></div>
+      <div class="worker"><div class="av">RT</div><div class="n">Rodrigo Torres<small>Prevencionista</small></div><div class="hh"><button>-</button><b>8</b><button>+</button></div></div>
+      <button class="add" style="margin-top:8px">+ Agregar persona (buscar por nombre)</button>
+    </div>
+    <p style="font-size:11px;color:var(--mut);text-align:center">Los trabajadores no firman. Solo se registran horas.</p>
+  </div>
+
+  <!-- ACTIVIDADES -->
+  <div class="pane" data-i="2">
+    <div class="card"><h3>Actividades ejecutadas <span class="chip c-n">3</span></h3>
+      <div class="act"><div class="h"><span><span class="code">AAPP-03</span>Excavación de zanja</span><span>22 m</span></div>
+        <div class="bar"><i style="width:64%"></i></div><div class="meta"><span>Acum. 320 / 500 m</span><span>Gantt: 60%</span></div></div>
+      <div class="act"><div class="h"><span><span class="code">TTCC-07</span>Soldadura de unión</span><span>8 uniones</span></div>
+        <div class="bar"><i style="width:41%"></i></div><div class="meta"><span>Acum. 33 / 80</span><span>Gantt: 45%</span></div></div>
+      <div class="act"><div class="h"><span><span class="code">GGOO-01</span>Revestimiento de unión</span><span>16 m</span></div>
+        <div class="bar"><i style="width:28%"></i></div><div class="meta"><span>Acum. 140 / 500 m</span><span>Gantt: 30%</span></div></div>
+      <button class="add" style="margin-top:6px">+ Agregar actividad del catálogo</button>
+    </div>
+    <div class="card"><h3>Ensayos y no conformidades</h3>
+      <div class="item"><span>END - Radiografía (RT)<small>Uniones ensayadas hoy</small></span><b>4</b></div>
+      <div class="item"><span>No conformidades<small>Umbral en definición (Felipe / Nicolás)</small></span><span class="chip c-ok">0</span></div>
+    </div>
+  </div>
+
+  <!-- FOTOS -->
+  <div class="pane" data-i="3">
+    <div class="card"><h3>Registro fotográfico <span class="chip c-n">4 fotos</span></h3>
+      <div class="cam"><button class="p">&#128247; Tomar foto</button><button class="s">&#128444; Galería</button></div>
+      <div class="cats"><span class="chip on">Todas</span><span class="chip">Zanja</span><span class="chip">Soldadura</span><span class="chip">Revestimiento</span><span class="chip">Seguridad</span></div>
+      <div class="photos">
+        <div class="ph a"><span>Zanja km 12+300<br>10:12</span></div>
+        <div class="ph b"><span>Soldadura J-33<br>11:05</span></div>
+        <div class="ph c"><span>Revest. J-31<br>12:40</span></div>
+        <div class="ph d"><span>Charla seguridad<br>08:10</span></div>
+        <div class="ph new"><b>+</b>Agregar</div>
+      </div>
+      <p style="font-size:11px;color:var(--mut);margin-top:10px">Cada foto guarda fecha, hora, coordenadas y categoría. Se comprimen en el equipo y se suben aunque haya mala señal.</p>
+    </div>
+  </div>
+
+  <!-- EQUIPOS -->
+  <div class="pane" data-i="4">
+    <div class="card"><h3>Maquinaria y camiones</h3>
+      <div class="item"><span>Retroexcavadora CAT 420<small>8 hrs &middot; Op. Pedro Soto</small></span><span class="chip c-ok">Operativa</span></div>
+      <div class="item"><span>Camión tolva<small>3 viajes</small></span><b>3</b></div>
+      <div class="item"><span>Equipo de soldar Lincoln<small>10 hrs</small></span><span class="chip c-ok">Operativa</span></div>
+      <button class="add" style="margin-top:8px">+ Agregar equipo</button>
+    </div>
+    <div class="card"><h3>Insumos y materiales <span class="chip c-n">de 26 ítems</span></h3>
+      <div class="item"><span>Electrodo E7018 3/32<small>kg</small></span><b>12</b></div>
+      <div class="item"><span>Cinta de revestimiento<small>rollos</small></span><b>3</b></div>
+      <div class="item"><span>Disco de corte 7"<small>unid.</small></span><b>6</b></div>
+      <button class="add" style="margin-top:8px">+ Agregar material</button>
+    </div>
+  </div>
+
+  <!-- FIRMA -->
+  <div class="pane" data-i="5">
+    <div class="card"><h3>Resumen de la jornada</h3>
+      <table class="sum">
+        <tr><td>Personas / HH</td><td>7 / 63 HH</td></tr>
+        <tr><td>Actividades</td><td>3</td></tr>
+        <tr><td>Avance lineal del día</td><td>38 m</td></tr>
+        <tr><td>Fotografías</td><td>4</td></tr>
+        <tr><td>Equipos / camiones</td><td>3</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>Firma de cierre - Supervisor <span class="chip c-w">Pendiente</span></h3>
+      <p style="font-size:12px;color:var(--mut)">Juan Pablo Pérez firma con su PIN FES. Al firmar, el parte se bloquea y se genera el PDF.</p>
+      <div class="pin"><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i></div>
+    </div>
+  </div>
+
+  </div>
+  <div style="padding:0 14px 14px;background:var(--bg)">
+    <button class="btn" id="next">Siguiente &rarr;</button>
+  </div>
+</div></div>
+</main>
+</div>
+
+<script>
+const tabs=[...document.querySelectorAll('#tabs button')],panes=[...document.querySelectorAll('.pane')],pg=document.getElementById('pg'),nx=document.getElementById('next');
+let cur=0;
+function go(i){cur=i;tabs.forEach((t,k)=>t.classList.toggle('on',k===i));panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+ pg.style.width=((i+1)/6*100)+'%';nx.textContent=i===5?'Firmar y cerrar parte':'Siguiente \u2192';nx.className='btn'+(i===5?' sec':'');
+ document.querySelector('.body').scrollTop=0;}
+tabs.forEach((t,k)=>t.onclick=()=>go(k));
+nx.onclick=()=>{if(cur<5)go(cur+1);else alert('Maqueta: aquí se solicita el PIN FES y se genera el PDF.');};
+document.querySelectorAll('.hh').forEach(h=>{const b=h.querySelector('b');h.children[0].onclick=()=>b.textContent=Math.max(0,+b.textContent-1);h.children[2].onclick=()=>b.textContent=Math.min(14,+b.textContent+1);});
+document.querySelectorAll('.cats .chip').forEach(c=>c.onclick=()=>{c.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+go(0);
+</script>
+</body>
+</html>

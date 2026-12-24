@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import apiAxios from '@/services/api'
 import { DateTime } from 'luxon'
-import { useUserDetailStore } from '@/stores/userDetail'
+import { useUserDetailStore } from '@/store/userDetail'
 
 /* eslint-disable */
 

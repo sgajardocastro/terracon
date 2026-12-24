@@ -1,0 +1,4382 @@
+[
+  {
+    "id_tarea": 301,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.1",
+    "nombre_tarea": "Primera Mantención de servidumbre",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-01-05",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 302,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 301,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.1.1",
+    "nombre_tarea": "Oleoducto Q - CC PK 0 a PK 22",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-01-14T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-01-05",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-12",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-13",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-01-14",
+        "value": 2
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 305,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 301,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.1.4",
+    "nombre_tarea": "Oleoducto MA - AAMB PK 0 a PK 17",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-01-12T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-01-05",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-12",
+        "value": 3
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 306,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.2",
+    "nombre_tarea": "Segunda Mantención de servidumbre",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-01-05",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 309,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 306,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.2.3",
+    "nombre_tarea": "Oleoducto SF - MA PK 0 a PK 133",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-04-01T03:00:00.000Z",
+    "fecha_fin_plan": "2026-05-18T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "5",
+        "fecha": "2026-04-01",
+        "value": 5
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-02",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-03",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-06",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-07",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-08",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-09",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-10",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-13",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-14",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-15",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-16",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-17",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-20",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-21",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-22",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-23",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-24",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-27",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-28",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-29",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-30",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-01",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-04",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-05",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-06",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-07",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-08",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-11",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-12",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-13",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-14",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-05-15",
+        "value": 4
+      },
+      {
+        "real": "2",
+        "fecha": "2026-05-18",
+        "value": 2
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 310,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 306,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.2.4",
+    "nombre_tarea": "Oleoducto MA - AAMB PK 0 a PK 17",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-04-01T03:00:00.000Z",
+    "fecha_fin_plan": "2026-04-08T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-04-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-08",
+        "value": 3
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 311,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.3",
+    "nombre_tarea": "Tercera Mantención de servidumbre",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-01-05",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 307,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 306,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.2.1",
+    "nombre_tarea": "Oleoducto Q - CC PK 0 a PK 22",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-04-01T03:00:00.000Z",
+    "fecha_fin_plan": "2026-04-10T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-04-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-09",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-04-10",
+        "value": 2
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-06",
+        "linea": "LPG",
+        "value": 4,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "008+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "008+000",
+        "longitud": 0,
+        "pkInicio": "007+000",
+        "pk_final": "008+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "007+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 1,
+        "observaciones": "Extracción  agua cámara santa Julia norte",
+        "horas_traslado": 1,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 4,
+        "horas_realizadas": 4,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 4,
+        "horas_planificadas": 4,
+        "totalHorasActividad": 4
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 300,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": null,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1",
+    "nombre_tarea": "Contrato Mantención Servidumbre Sonacol",
+    "nivel": 1,
+    "equipos_json": [],
+    "unidad": "",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 304,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 301,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.1.3",
+    "nombre_tarea": "Oleoducto SF - MA PK 0 a PK 133",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-02-19T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "5",
+        "fecha": "2026-01-05",
+        "value": 5
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-06",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-07",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-08",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-09",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-12",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-13",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-14",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-15",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-16",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-19",
+        "linea": "",
+        "value": 4,
+        "id_user": 58,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 280,
+        "pkAvanceDiario": "4",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": "4"
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-20",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-21",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-22",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-23",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-26",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-27",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-28",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-29",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-01-30",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-02",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-03",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-04",
+        "value": 4
+      },
+      {
+        "real": "1",
+        "fecha": "2026-02-05",
+        "value": 1
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-06",
+        "value": 4
+      },
+      {
+        "real": "5",
+        "fecha": "2026-02-09",
+        "value": 5
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-10",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-11",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-12",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-13",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-16",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-17",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-18",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-02-19",
+        "value": 4
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 303,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 301,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.1.2",
+    "nombre_tarea": "Oleoducto CC - MA PK 0 a PK 135",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-02-03T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "5",
+        "fecha": "2026-01-05",
+        "value": 5
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-12",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-14",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-15",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-19",
+        "linea": "",
+        "value": 3,
+        "id_user": 58,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 279,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-26",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-29",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-30",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-02-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-02-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-02-04",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-02-05",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-02-06",
+        "value": 2
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-10",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-14",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-15",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-17",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-24",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-29",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-30",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-05-01",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-05-04",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-05-05",
+        "value": 2
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-10",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-14",
+        "value": 3
+      },
+      {
+        "real": "6",
+        "fecha": "2026-07-15",
+        "value": 6
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-17",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-24",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-29",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-30",
+        "linea": "LPG",
+        "value": 3,
+        "nombre": "Supervisor Obra SupAp",
+        "pk_fin": "022+000",
+        "id_user": 58,
+        "latitud": -36.61719533788247,
+        "pkFinal": "022+000",
+        "longitud": -72.11489967839715,
+        "pkInicio": "001+000",
+        "pk_final": "022+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "001+000",
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "horas_traslado": 2,
+        "pkAvanceDiario": "21",
+        "horasRealizadas": 5,
+        "horas_realizadas": 5,
+        "pk_avance_diario": "21",
+        "horasPlanificadas": 3,
+        "horas_planificadas": 3,
+        "totalHorasActividad": 5
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-31",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-03",
+        "value": 2
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-13",
+        "linea": "",
+        "value": 4,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "CCM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 442,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-14",
+        "linea": "",
+        "value": 3,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "CCM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 452,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-15",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-16",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-19",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-20",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-21",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-22",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-23",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-26",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-27",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-28",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-29",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-30",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-02",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-03",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-04",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-05",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-06",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-09",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-10",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-11",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-12",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-13",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-16",
+        "value": 2
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 316,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.4",
+    "nombre_tarea": "Cuarta Mantención de servidumbre",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-01-05",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 321,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.5",
+    "nombre_tarea": "Mantención de Cámaras SONACOL",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-03-02",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 322,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 321,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.5.1",
+    "nombre_tarea": "Primera Mantención de Cámaras SONACOL (MARZO)",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-03-02T03:00:00.000Z",
+    "fecha_fin_plan": "2026-03-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "9",
+        "fecha": "2026-03-02",
+        "value": 9
+      },
+      {
+        "real": "12",
+        "fecha": "2026-03-03",
+        "value": 12
+      },
+      {
+        "real": "9",
+        "fecha": "2026-03-04",
+        "value": 9
+      },
+      {
+        "real": "10",
+        "fecha": "2026-03-05",
+        "value": 10
+      },
+      {
+        "real": "9",
+        "fecha": "2026-03-06",
+        "value": 9
+      },
+      {
+        "real": "8",
+        "fecha": "2026-03-09",
+        "value": 8
+      },
+      {
+        "real": "5",
+        "fecha": "2026-03-10",
+        "value": 5
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-11",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-12",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-17",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-18",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-19",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-24",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-25",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-26",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-30",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-03-31",
+        "value": 3
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 324,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 300,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.6",
+    "nombre_tarea": "Limpieza Canal Interior y exterior Curavi",
+    "nivel": 2,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-01-05T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-31T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-06-01",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 325,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 324,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.6.1",
+    "nombre_tarea": "1er Limpieza Canal Interior",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-06-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-06-03T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-06-01",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 326,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 324,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.6.2",
+    "nombre_tarea": "2da Limpieza Canal Interior",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-12-01T03:00:00.000Z",
+    "fecha_fin_plan": "2026-12-03T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "0",
+        "fecha": "2026-12-01",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 317,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 316,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.4.1",
+    "nombre_tarea": "Oleoducto Q - CC PK 0 a PK 22",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-13T03:00:00.000Z",
+    "fecha_fin_plan": "2026-09-12T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "0",
+        "fecha": "2026-09-05",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-06",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-09",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-12",
+        "value": 2
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-01",
+        "linea": "",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 304,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-02",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "003+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "002+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 414,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-05",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "004+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "003+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 420,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-06",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "005+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "004+000",
+        "horasTraslado": 1,
+        "observaciones": "Por lluvias en el sector no se realizó mantención servidumbre.",
+        "horas_traslado": 1,
+        "id_ppd_detalle": 425,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 5,
+        "horas_realizadas": 5,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-08",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "007+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "006+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 434,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-14",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "005+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "004+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 454,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-16",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "006+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "005+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 459,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1"
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 327,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 324,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.6.3",
+    "nombre_tarea": "Limpieza Canal Exterior",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-09-04T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 314,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 311,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.3.3",
+    "nombre_tarea": "Oleoducto SF - MA PK 0 a PK 133",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-07-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-08-17T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "5",
+        "fecha": "2026-07-01",
+        "value": 5
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-02",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-03",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-06",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-07",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-08",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-09",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-10",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-13",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-14",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-15",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-16",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-17",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-20",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-21",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-22",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-23",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-24",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-27",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-28",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-29",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-30",
+        "value": 4,
+        "nombre": "Supervisor Obra SupAp",
+        "id_user": 58,
+        "latitud": -36.61719533788247,
+        "longitud": -72.11489967839715,
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "horas_traslado": 2,
+        "pkAvanceDiario": "4",
+        "pk_avance_diario": "4",
+        "horasPlanificadas": 4,
+        "horas_planificadas": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-31",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-08-03",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-08-04",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-08-05",
+        "linea": "PL",
+        "value": 4,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "039+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "039+000",
+        "longitud": 0,
+        "pkInicio": "036+000",
+        "pk_final": "039+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "036+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Limpieza Servidumbre",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "3",
+        "horasPlanificadas": 4,
+        "horas_planificadas": 4,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-06",
+        "linea": "PL",
+        "value": 0,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "078+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "078+000",
+        "longitud": 0,
+        "pkInicio": "076+000",
+        "pk_final": "078+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "076+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 0,
+        "horas_traslado": 0,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 5,
+        "horas_realizadas": 5,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 5
+      },
+      {
+        "real": "0",
+        "fecha": "2026-08-07",
+        "value": 4,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "id_user": 206,
+        "latitud": 0,
+        "longitud": 0,
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "horas_traslado": 2,
+        "pkAvanceDiario": "0",
+        "pk_avance_diario": "0",
+        "horasPlanificadas": 4,
+        "horas_planificadas": 4
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 315,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 311,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.3.4",
+    "nombre_tarea": "Oleoducto MA - AAMB PK 0 a PK 17",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-06-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-06-08T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-06-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-06-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-06-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-06-04",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-06-05",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-06-08",
+        "value": 3
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 313,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 311,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.3.2",
+    "nombre_tarea": "Oleoducto CC - MA PK 0 a PK 135",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-07-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-07-31T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-08-05",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "128+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "128+000",
+        "longitud": 0,
+        "pkInicio": "127+000",
+        "pk_final": "128+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "127+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 127+000 al PK 128+000",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "3",
+        "fecha": "2026-08-06",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "088+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "088+000",
+        "longitud": 0,
+        "pkInicio": "091+000",
+        "pk_final": "088+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "091+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 091+000 al PK 088+000",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 7,
+        "horas_realizadas": 7,
+        "pk_avance_diario": "3",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 7
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-07",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "095+000",
+        "id_user": 58,
+        "latitud": 0,
+        "pkFinal": "095+000",
+        "longitud": 0,
+        "pkInicio": "094+000",
+        "pk_final": "095+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "094+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 094+000 al PK 095+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 287,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-10",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "088+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "088+000",
+        "longitud": 0,
+        "pkInicio": "086+000",
+        "pk_final": "088+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "086+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 086+000 al PK 088+000",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-11",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Supervisor Obra SupAp",
+        "pk_fin": "092+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "092+000",
+        "longitud": 0,
+        "pkInicio": "094+000",
+        "pk_final": "092+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "094+000",
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 094+000 al PK 092+000. Pendiente entre el PK 091+000 al PK 092+000 por falta de permiso para acceder",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 229,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-13",
+        "linea": "LPG-PL",
+        "value": 1,
+        "nombre": "Supervisor Obra SupAp",
+        "pk_fin": "083+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "083+000",
+        "longitud": 0,
+        "pkInicio": "081+000",
+        "pk_final": "083+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "081+000",
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 081+000 al PK 083+000. Pendiente por falta de acceso desde PK 081+000 al PK 080+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 254,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 1,
+        "horas_planificadas": 1,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-14",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 58,
+        "pk_final": "079+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "080+000",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre oleoducto CCMA desde PK 080+000 al PK 079+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 306,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-24",
+        "linea": "LPG-PL",
+        "value": 0,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "039+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "039+000",
+        "longitud": 0,
+        "pkInicio": "037+000",
+        "pk_final": "039+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "037+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Se realiza reparación de tranquera acceso a servidumbre pk 38",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 4,
+        "horas_realizadas": 4,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 4
+      },
+      {
+        "real": "1",
+        "fecha": "2026-09-28",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "041+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "040+000",
+        "horasTraslado": 1,
+        "observaciones": "Limpieza de cámaras oleoducto CCMA \n* Cámara Perales Oriente ",
+        "horas_traslado": 1,
+        "id_ppd_detalle": 388,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 7,
+        "horas_realizadas": 7,
+        "pk_avance_diario": "1"
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 320,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 316,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.4.4",
+    "nombre_tarea": "Oleoducto MA - AAMB PK 0 a PK 17",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-09-08T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "0",
+        "fecha": "2026-09-01",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-02",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-05",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-06",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-08",
+        "linea": "",
+        "value": 3,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 345,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "4",
+        "fecha": "2026-10-05",
+        "linea": "PL",
+        "value": 2,
+        "id_user": 206,
+        "pk_final": "013+000",
+        "oleoducto": "MAAMB",
+        "pk_inicio": "017+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 429,
+        "pkAvanceDiario": "4",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "4"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-10-06",
+        "linea": "PL",
+        "value": 0,
+        "id_user": 206,
+        "pk_final": "012+000",
+        "oleoducto": "MAAMB",
+        "pk_inicio": "013+000",
+        "horasTraslado": 2,
+        "observaciones": "Se realiza desmalezado se avanza 1 km por estar patrulla con un solo Operario además de malas condiciones climáticas ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 430,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "6",
+        "fecha": "2026-10-07",
+        "linea": "PL",
+        "value": 0,
+        "id_user": 206,
+        "pk_final": "006+000",
+        "oleoducto": "MAAMB",
+        "pk_inicio": "012+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 431,
+        "pkAvanceDiario": "6",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "6"
+      },
+      {
+        "real": "4",
+        "fecha": "2026-10-08",
+        "linea": "PL",
+        "value": 0,
+        "id_user": 206,
+        "pk_final": "002+000",
+        "oleoducto": "MAAMB",
+        "pk_inicio": "006+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 439,
+        "pkAvanceDiario": "4",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "4"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-09",
+        "linea": "PL",
+        "value": 0,
+        "id_user": 206,
+        "pk_final": "000+000",
+        "oleoducto": "MAAMB",
+        "pk_inicio": "002+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 440,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2"
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 323,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 321,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.5.2",
+    "nombre_tarea": "Segunda Mantencion de Camaras SONACOL (Octubre)",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "UN",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-10-03T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "0",
+        "fecha": "2026-09-01",
+        "value": 9
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-02",
+        "value": 12
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-05",
+        "value": 9
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-06",
+        "value": 7
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-08",
+        "linea": "",
+        "value": 9,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 346,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-09",
+        "value": 7
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-12",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-13",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-14",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-15",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-16",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-19",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-20",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-21",
+        "value": 1
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-22",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-23",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-26",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-27",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-28",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-29",
+        "linea": "",
+        "value": 3,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 393,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-30",
+        "linea": "",
+        "value": 2,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 401,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-02",
+        "linea": "",
+        "value": 2,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 413,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-03",
+        "value": 1
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 312,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 311,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.3.1",
+    "nombre_tarea": "Oleoducto Q - CC PK 0 a PK 22",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-07-01T04:00:00.000Z",
+    "fecha_fin_plan": "2026-07-10T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "4",
+        "fecha": "2026-07-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-09",
+        "value": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-07-10",
+        "value": 2
+      },
+      {
+        "dia": "2026-07-30",
+        "date": "2026-07-30",
+        "real": "1",
+        "fecha": "2026-07-30",
+        "value": 1
+      },
+      {
+        "real": "3",
+        "fecha": "2026-08-06",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "003+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "003+000",
+        "longitud": 0,
+        "pkInicio": "000+000",
+        "pk_final": "003+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "000+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "3",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 8
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-07",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "004+000",
+        "id_user": 58,
+        "latitud": 0,
+        "pkFinal": "004+000",
+        "longitud": 0,
+        "pkInicio": "003+000",
+        "pk_final": "004+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "003+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 286,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-10",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "006+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "006+000",
+        "longitud": 0,
+        "pkInicio": "004+000",
+        "pk_final": "006+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "004+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 1,
+        "observaciones": "Desmalezado de servidumbre PK4 A PK6",
+        "horas_traslado": 1,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-11",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Supervisor Obra SupAp",
+        "pk_fin": "007+000",
+        "id_user": 206,
+        "latitud": -33.51848383798571,
+        "pkFinal": "007+000",
+        "longitud": -70.63837559263874,
+        "pkInicio": "006+000",
+        "pk_final": "007+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "006+000",
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre exceso de maleza",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 228,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-13",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 206,
+        "pk_final": "008+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "007+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre exceso de maleza ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 295,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-14",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 58,
+        "pk_final": "009+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "008+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre exceso de maleza ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 305,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 5,
+        "horas_realizadas": 5,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-18",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "013+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "013+000",
+        "longitud": 0,
+        "pkInicio": "012+000",
+        "pk_final": "013+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "012+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-24",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "011+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "011+000",
+        "longitud": 0,
+        "pkInicio": "010+000",
+        "pk_final": "011+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "010+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 1,
+        "observaciones": "Desmalezado de servidumbre",
+        "horas_traslado": 1,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-26",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "012+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "012+000",
+        "longitud": 0,
+        "pkInicio": "011+000",
+        "pk_final": "012+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "011+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 1,
+        "observaciones": "Por lluvias en el sector no se realiza mantención servidumbre",
+        "horas_traslado": 1,
+        "id_ppd_detalle": 329,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-27",
+        "linea": "LPG",
+        "value": 0,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "017+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "017+000",
+        "longitud": 0,
+        "pkInicio": "016+000",
+        "pk_final": "017+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "016+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 328,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 0,
+        "horas_planificadas": 0,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-28",
+        "linea": "LPG",
+        "value": 2,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "018+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "018+000",
+        "longitud": 0,
+        "pkInicio": "017+000",
+        "pk_final": "018+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "017+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 325,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 2,
+        "horas_planificadas": 2,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "1",
+        "fecha": "2026-09-01",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "012+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "011+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 386,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-09-04",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "021+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "019+000",
+        "horasTraslado": 2,
+        "observaciones": "Mantención servidumbre PK 19 a PK 20 .\nNo aparece por el PK 20 en el listado de lean global .",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 379,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "1",
+        "fecha": "2026-09-08",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "019+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "018+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 342,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "9",
+        "fecha": "2026-09-15",
+        "linea": "LPG",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "021+000",
+        "oleoducto": "QCC",
+        "pk_inicio": "021+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado de servidumbre \n PK 20 A PK 21 Q-CC \n*Observacion en la app*\n- No figura el PK 20",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 356,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": ""
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 319,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 316,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.4.3",
+    "nombre_tarea": "Oleoducto SF - MA PK 0 a PK 133",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-13T03:00:00.000Z",
+    "fecha_fin_plan": "2026-10-17T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "0",
+        "fecha": "2026-09-01",
+        "linea": "PL",
+        "value": 5,
+        "id_user": 124,
+        "pk_final": "046+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "048+000",
+        "horasTraslado": 2,
+        "observaciones": "Se realiza extracción de agua en camara río claro sur .",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 331,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-05",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-06",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-09",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-12",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-13",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-14",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-15",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-16",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-19",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-20",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-21",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-22",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-23",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-26",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-27",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-28",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-29",
+        "linea": "",
+        "value": 4,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 392,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-09-30",
+        "linea": "",
+        "value": 4,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 400,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-01",
+        "linea": "PL",
+        "value": 8,
+        "id_user": 118,
+        "pk_final": "003+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "000+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 405,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-02",
+        "linea": "",
+        "value": 4,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 412,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-03",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-04",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-05",
+        "linea": "PL",
+        "value": 8,
+        "id_user": 119,
+        "pk_final": "009+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "006+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 418,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-06",
+        "linea": "",
+        "value": 4,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "SFM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 422,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-07",
+        "linea": "PL",
+        "value": 8,
+        "id_user": 119,
+        "pk_final": "015+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "012+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 428,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-08",
+        "linea": "PL",
+        "value": 0,
+        "id_user": 119,
+        "pk_final": "018+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "015+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 433,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 8,
+        "horas_realizadas": 8,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-09",
+        "linea": "",
+        "value": 4,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "SFM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 436,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-10",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-11",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-12",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-13",
+        "linea": "",
+        "value": 4,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "SFM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 444,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-16",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-17",
+        "value": 2
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-19",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "024+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "021+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 461,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-20",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "089+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "087+000",
+        "horasTraslado": 2,
+        "observaciones": "Se realizó avance de 2 pk por motivos de lluvia ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 465,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "52",
+        "fecha": "2026-10-21",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "052+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "000+000",
+        "horasTraslado": 2,
+        "observaciones": "Recorrido inspección cursos de agua ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 471,
+        "pkAvanceDiario": "52",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "52"
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-22",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "027+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "024+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 477,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "6",
+        "fecha": "2026-10-23",
+        "linea": "PL",
+        "value": 6,
+        "id_user": 119,
+        "pk_final": "092+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "092+000",
+        "horasTraslado": 2,
+        "observaciones": "Compra de materiales, posterior fabricación de cemento para ducto de drenaje sector camara Champa ",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 481,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-26",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "030+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "027+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 484,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "3",
+        "fecha": "2026-10-27",
+        "linea": "PL",
+        "value": 9,
+        "id_user": 119,
+        "pk_final": "033+000",
+        "oleoducto": "SFM",
+        "pk_inicio": "030+000",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 486,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "3"
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 318,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 316,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.4.2",
+    "nombre_tarea": "Oleoducto CC - MA PK 0 a PK 135",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-09-13T03:00:00.000Z",
+    "fecha_fin_plan": "2026-10-09T03:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "1",
+        "fecha": "2026-10-02",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "132+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "131+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 131+000 al PK 132+000.\nAbundante vegetación y maleza en el sector",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 411,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "1"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-05",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "015+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "013+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 013+000 al PK 015+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 417,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-06",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "017+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "015+000",
+        "horasTraslado": 2,
+        "observaciones": "No se realiza desmalezado servidumbre oleoducto CCMA desde Pk 015+000 al Pk 017+000, por condiciones climáticas desfavorables en el sector\n",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 421,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-13",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 124,
+        "pk_final": "017+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "015+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 015+000 al PK 017+000.",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 441,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-14",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "019+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "017+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 017+000 al PK 019+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 451,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-16",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "021+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "019+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 019+000 al PK 021+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 457,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "2",
+        "fecha": "2026-10-19",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "023+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "021+000",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre oleoducto CCMA desde PK 021+000 al PK 023+000",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 460,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2"
+      },
+      {
+        "real": "35",
+        "fecha": "2026-10-21",
+        "linea": "LPG-PL",
+        "value": 0,
+        "id_user": 118,
+        "pk_final": "065+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "100+000",
+        "horasTraslado": 2,
+        "observaciones": "Apoyo recorrido de inspección oleoducto CCMA, desde PK 100+000 al PK 065+000. por condiciones climáticas de lluvia.\nRevisión de canales, ríos y esteros",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 470,
+        "pkAvanceDiario": "35",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "35"
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  },
+  {
+    "id_tarea": 308,
+    "id_gantt": null,
+    "id_proyecto": 1,
+    "id_tarea_padre": 306,
+    "id_tarea_predesesora": null,
+    "codigo_edt": "1.2.2",
+    "nombre_tarea": "Oleoducto CC - MA PK 0 a PK 135",
+    "nivel": 3,
+    "equipos_json": [],
+    "unidad": "PK",
+    "cantidad_objetivo": "0",
+    "cantidad_avance": "0",
+    "cantidad_avance_pct": "0",
+    "ponderado": "0",
+    "avance_ponderado_pct": "0",
+    "fecha_ini_plan": "2026-04-01T03:00:00.000Z",
+    "fecha_fin_plan": "2026-04-29T04:00:00.000Z",
+    "fecha_ini_real": null,
+    "fecha_fin_real": null,
+    "json_data": [
+      {
+        "real": "5",
+        "fecha": "2026-01-05",
+        "value": 5
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-12",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-14",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-15",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-19",
+        "linea": "",
+        "value": 3,
+        "id_user": 58,
+        "pk_final": "",
+        "oleoducto": "N/A",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 281,
+        "pkAvanceDiario": "3",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": "3"
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-26",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-29",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-01-30",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-02-02",
+        "value": 3
+      },
+      {
+        "real": "1",
+        "fecha": "2026-02-03",
+        "value": 1
+      },
+      {
+        "real": "4",
+        "fecha": "2026-04-01",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-02",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-10",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-14",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-15",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-16",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-17",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-24",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-04-29",
+        "value": 3
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-01",
+        "value": 4
+      },
+      {
+        "real": "4",
+        "fecha": "2026-07-02",
+        "value": 4
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-03",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-06",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-07",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-08",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-09",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-10",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-13",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-14",
+        "value": 3
+      },
+      {
+        "real": "1",
+        "fecha": "2026-07-15",
+        "value": 1
+      },
+      {
+        "real": "1",
+        "fecha": "2026-07-16",
+        "value": 1
+      },
+      {
+        "real": "1",
+        "fecha": "2026-07-17",
+        "value": 1
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-20",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-21",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-22",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-23",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-24",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-27",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-28",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-29",
+        "value": 3
+      },
+      {
+        "real": "3",
+        "fecha": "2026-07-30",
+        "value": 3,
+        "nombre": "Supervisor Obra SupAp",
+        "id_user": 58,
+        "latitud": -36.61719533788247,
+        "longitud": -72.11489967839715,
+        "nombre_user": "Supervisor Obra SupAp",
+        "horasTraslado": 2,
+        "horas_traslado": 2,
+        "pkAvanceDiario": "3",
+        "pk_avance_diario": "3",
+        "horasPlanificadas": 3,
+        "horas_planificadas": 3
+      },
+      {
+        "real": "2",
+        "fecha": "2026-07-31",
+        "value": 2
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-05",
+        "linea": "LPG-PL",
+        "value": 9,
+        "nombre": "Miguel Ignacio Meneses González",
+        "pk_fin": "059+000",
+        "id_user": 124,
+        "latitud": 0,
+        "pkFinal": "059+000",
+        "longitud": 0,
+        "pkInicio": "057+000",
+        "pk_final": "059+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "057+000",
+        "nombre_user": "Miguel Ignacio Meneses González",
+        "horasTraslado": 2,
+        "observaciones": "Se realiza mantención servidumbre desmalezado pintura de hitos , y el  la reposición de hito en mal estado pk 57+100",
+        "horas_traslado": 2,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 9,
+        "horas_realizadas": 9,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 9,
+        "horas_planificadas": 9,
+        "totalHorasActividad": 9
+      },
+      {
+        "real": "1",
+        "fecha": "2026-08-06",
+        "linea": "LPG-PL",
+        "value": 5,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "060+000",
+        "id_user": 206,
+        "latitud": 0,
+        "pkFinal": "060+000",
+        "longitud": 0,
+        "pkInicio": "059+000",
+        "pk_final": "060+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "059+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 1,
+        "observaciones": "Desmalezado servidumbre",
+        "horas_traslado": 1,
+        "pkAvanceDiario": "1",
+        "horasRealizadas": 5,
+        "horas_realizadas": 5,
+        "pk_avance_diario": "1",
+        "horasPlanificadas": 5,
+        "horas_planificadas": 5,
+        "totalHorasActividad": 5
+      },
+      {
+        "real": "2",
+        "fecha": "2026-08-07",
+        "linea": "LPG-PL",
+        "value": 6,
+        "nombre": "Jonathan Antonio Pastene Toledo",
+        "pk_fin": "065+000",
+        "id_user": 58,
+        "latitud": 0,
+        "pkFinal": "065+000",
+        "longitud": 0,
+        "pkInicio": "063+000",
+        "pk_final": "065+000",
+        "oleoducto": "CCM",
+        "pk_inicio": "063+000",
+        "nombre_user": "Jonathan Antonio Pastene Toledo",
+        "horasTraslado": 2,
+        "observaciones": "Desmalezado servidumbre",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 285,
+        "pkAvanceDiario": "2",
+        "horasRealizadas": 6,
+        "horas_realizadas": 6,
+        "pk_avance_diario": "2",
+        "horasPlanificadas": 6,
+        "horas_planificadas": 6,
+        "totalHorasActividad": 6
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-12",
+        "value": 4
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-13",
+        "linea": "",
+        "value": 3,
+        "id_user": 124,
+        "pk_final": "",
+        "oleoducto": "CCM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 443,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-14",
+        "linea": "",
+        "value": 3,
+        "id_user": 118,
+        "pk_final": "",
+        "oleoducto": "CCM",
+        "pk_inicio": "",
+        "horasTraslado": 2,
+        "observaciones": "",
+        "horas_traslado": 2,
+        "id_ppd_detalle": 453,
+        "pkAvanceDiario": "",
+        "horasRealizadas": 0,
+        "horas_realizadas": 0,
+        "pk_avance_diario": ""
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-15",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-16",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-19",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-20",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-21",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-22",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-23",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-26",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-27",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-28",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-29",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-10-30",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-02",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-03",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-04",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-05",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-06",
+        "value": 3
+      },
+      {
+        "real": "0",
+        "fecha": "2026-11-09",
+        "value": 3
+      }
+    ],
+    "metadata": null,
+    "created_at": "2026-08-05T01:18:47.204Z"
+  }
+]

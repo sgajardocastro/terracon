@@ -1,0 +1,22 @@
+/* v4: inicio, navegación, historial */
+.back{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;min-height:40px}
+.home{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.inhome .home{display:flex}
+.screen.inhome>.top,.screen.inhome>.tabs,.screen.inhome>.body{display:none}
+.hbody{flex:1;overflow-y:auto;padding:12px}
+.nav{display:flex;background:#fff;border-top:1px solid var(--line)}
+.nav button{flex:1;border:0;background:none;padding:10px 4px 12px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;min-height:56px;border-top:3px solid transparent}
+.nav button.on{color:var(--navy);border-color:var(--accent)}
+.strip{display:flex;gap:6px;margin-bottom:12px}
+.strip button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 0;font-size:10.5px;font-weight:700;color:var(--mut);cursor:pointer;min-height:54px}
+.strip button b{display:block;font-size:15px;color:var(--navy)}
+.strip .sg{border-color:#a9dfc4;background:#f0fbf5}.strip .pd{border-color:#f1d98a;background:#fff8e1}
+.strip .td{background:var(--navy);border-color:var(--navy);color:#fff}.strip .td b{color:#fff}.strip .nn{opacity:.55}
+.hrow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:0 2px 8px rgba(15,42,67,.06);border-left:5px solid #d5dde6;cursor:pointer;min-height:64px}
+.hrow.signed{border-left-color:var(--ok)}.hrow.pending{border-left-color:var(--accent)}.hrow.today{border-left-color:var(--navy)}.hrow.none{opacity:.6;cursor:default}
+.hrow .d{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--navy)}
+.hrow .d small{display:block;font-weight:600;color:var(--mut);font-size:11px;margin-top:2px}
+.hrow .pdf{border:1px solid #b9c7d6;background:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;color:var(--navy2);cursor:pointer;min-height:40px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;margin:8px 0}
+.bars div{flex:1;text-align:center;font-size:10px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:linear-gradient(var(--accent),#f6b266);border-radius:6px 6px 0 0;margin-bottom:3px}

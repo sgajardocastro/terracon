@@ -1,23 +1,57 @@
 // src/services/api.js
-import axios from 'axios';
+import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
-  // aquí mismo puedes setear headers comunes, timeouts, etc.
-});
+  baseURL: process.env.VUE_APP_API_BASE_URL
+})
 
-// (opcional) interceptor para token
-api.interceptors.request.use(config => {
-  // Asegurar que si el baseURL tiene /api, las URLs absolutas no se lo salten (evitando duplicar /api)
-  if (config.baseURL && config.baseURL.endsWith('/api') && config.url.startsWith('/') && !config.url.startsWith('/api/')) {
-    config.url = config.url.substring(1);
+function shouldTouchConexionRealtime(config = {}) {
+  const method = String(config.method || '').toLowerCase()
+  if (!['post', 'put', 'patch'].includes(method)) return false
+
+  const url = String(config.url || '')
+  if (!url) return false
+  if (url.includes('/realtime/conexion/touch')) return false
+
+  if (url.includes('/survey/UpdSurveyEstado')) return true
+  if (url.includes('/survey/UpdSurveyAsignaciones')) return true
+  if (url.includes('/survey/UpdUserFlow')) return true
+  if (url.includes('/survey/UpdFechaEjecFin/')) return true
+
+  return /^\/?survey\/\d+/.test(url)
+}
+
+function extractSurveyIdFromConfig(config = {}) {
+  try {
+    const url = String(config.url || '')
+    const byPath = url.match(/\/survey\/(\d+)/)
+    if (byPath) return Number(byPath[1]) || null
+
+    const data = config?.data
+    if (!data) return null
+    const obj = typeof data === 'string' ? JSON.parse(data) : data
+    const id = Number(obj?.id_survey || 0)
+    return id > 0 ? id : null
+  } catch {
+    return null
   }
+}
 
-  const token = localStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+api.interceptors.response.use(
+  (response) => {
+    if (shouldTouchConexionRealtime(response?.config)) {
+      const idSurvey = extractSurveyIdFromConfig(response?.config)
+      api.post('/realtime/conexion/touch', {
+        eventName: 'pwa.survey.updated',
+        id_survey: idSurvey
+      }).catch((err) => {
+        console.error('No se pudo tocar la version realtime de conexion:', err)
+      })
+    }
 
-export default api;
+    return response
+  },
+  (error) => Promise.reject(error)
+)
+
+export default api

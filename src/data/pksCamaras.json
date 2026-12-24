@@ -1,0 +1,614 @@
+﻿[
+    {
+        "camara":  "Las Garzas LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "2+525"
+    },
+    {
+        "camara":  "Las Garzas PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "2+200"
+    },
+    {
+        "camara":  "Santa Julia Norte PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "6+900"
+    },
+    {
+        "camara":  "Santa Julia Norte LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "7+570"
+    },
+    {
+        "camara":  "Santa Julia Sur PL ",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "7+650"
+    },
+    {
+        "camara":  "Santa Julia Sur LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "8+300"
+    },
+    {
+        "camara":  "Mantagua Norte PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "10+750"
+    },
+    {
+        "camara":  "Mantagua Norte LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "11+450"
+    },
+    {
+        "camara":  "Mantagua Sur PL ",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "11+180"
+    },
+    {
+        "camara":  "Mantagua Sur LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "11+900"
+    },
+    {
+        "camara":  "Santa Luisa 10\u0027\u0027 PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "14+960"
+    },
+    {
+        "camara":  "Santa Luisa 10\u0027\u0027 LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "15+000"
+    },
+    {
+        "camara":  "Aconcagua Norte PL ",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "17+860"
+    },
+    {
+        "camara":  "Aconcagua Norte LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "18+600"
+    },
+    {
+        "camara":  "Aconcagua Sur LPG",
+        "oleoducto":  "QCC",
+        "linea":  "LPG",
+        "pk":  "18+600"
+    },
+    {
+        "camara":  "La Jarilla PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "19+060"
+    },
+    {
+        "camara":  "Copec Concon PL",
+        "oleoducto":  "QCC",
+        "linea":  "PL",
+        "pk":  "19+800"
+    },
+    {
+        "camara":  "Zanjon De La Aguada ",
+        "oleoducto":  "MAAMB",
+        "linea":  "PL",
+        "pk":  "5+080"
+    },
+    {
+        "camara":  "Pajaritos",
+        "oleoducto":  "MAAMB",
+        "linea":  "PL",
+        "pk":  "5+800"
+    },
+    {
+        "camara":  "Mapocho sur ",
+        "oleoducto":  "MAAMB",
+        "linea":  "PL",
+        "pk":  "15+420"
+    },
+    {
+        "camara":  "Mapocho Norte",
+        "oleoducto":  "MAAMB",
+        "linea":  "PL",
+        "pk":  "15+600"
+    },
+    {
+        "camara":  "Los Perales Poniente LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "40+200"
+    },
+    {
+        "camara":  "Los Perales Poniente PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "40+200"
+    },
+    {
+        "camara":  "Los Perales Oriente LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "40+580"
+    },
+    {
+        "camara":  "Los Perales Oriente PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "40+580"
+    },
+    {
+        "camara":  "Veramonte - Zapata PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "69+100"
+    },
+    {
+        "camara":  "Veramonte - Zapata LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "71+270"
+    },
+    {
+        "camara":  "Veramonte - Zapata LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "71+270"
+    },
+    {
+        "camara":  "Cumbre Zapata PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "72+470"
+    },
+    {
+        "camara":  "Cumbre Zapata LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "72+470"
+    },
+    {
+        "camara":  "San Jose LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "74+740"
+    },
+    {
+        "camara":  "San Jose PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "74+740"
+    },
+    {
+        "camara":  "La Fragua LPG ",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "81+390"
+    },
+    {
+        "camara":  "La Fragua PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "81+390"
+    },
+    {
+        "camara":  "Puangue Poniente LPG ",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "93+570"
+    },
+    {
+        "camara":  "Puangue Poniente PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "93+570"
+    },
+    {
+        "camara":  "Santa Ines LPG ",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "103+800"
+    },
+    {
+        "camara":  "Santa Ines PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "103+800"
+    },
+    {
+        "camara":  "Pataguilla LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "106+438"
+    },
+    {
+        "camara":  "Pataguilla PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "106+438"
+    },
+    {
+        "camara":  "Mapocho Oriente LPG (Retencion)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "125+700"
+    },
+    {
+        "camara":  "Mapocho Oriente PL (Retencion)",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "125+700"
+    },
+    {
+        "camara":  "Pollos King LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "129+300"
+    },
+    {
+        "camara":  "Pollos King PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "129+300"
+    },
+    {
+        "camara":  "Santa Marta (Las Industrias)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG-PL",
+        "pk":  "134+100"
+    },
+    {
+        "camara":  "Acueducto PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "22+070"
+    },
+    {
+        "camara":  "Acueducto LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "22+070"
+    },
+    {
+        "camara":  "Puangue Oriente LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "94+060"
+    },
+    {
+        "camara":  "Puangue Oriente PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "94+060"
+    },
+    {
+        "camara":  "Barriga LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "112+060"
+    },
+    {
+        "camara":  "Barriga PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "112+060"
+    },
+    {
+        "camara":  "Quebrada Escobares PL (troncal Limache)",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "28+360"
+    },
+    {
+        "camara":  "Quebrada Escobares LPG (Troncal limache)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "28+360"
+    },
+    {
+        "camara":  "Reñaca Alto LPG (lado norte) (Sin Operación)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "7+620"
+    },
+    {
+        "camara":  "Reñaca Alto PL(lado sur)",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "7+710"
+    },
+    {
+        "camara":  "Los Claveles LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "9+525"
+    },
+    {
+        "camara":  "Quebrada El Condor LPG (Lado ConCon)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "10+480"
+    },
+    {
+        "camara":  "Quebrada El Condor PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "10+480"
+    },
+    {
+        "camara":  "Santa Monica LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "113+800"
+    },
+    {
+        "camara":  "Santa Monica PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "113+800"
+    },
+    {
+        "camara":  "Mapocho Poniente LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "123+360"
+    },
+    {
+        "camara":  "Mapocho Poniente PL ",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "123+360"
+    },
+    {
+        "camara":  "Mapocho Oriente LPG (Bloqueo)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "125+700"
+    },
+    {
+        "camara":  "Mapocho Oriente PL ( Bloqueo)",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "125+700"
+    },
+    {
+        "camara":  "Quebrada El Condor LPG (Lado Maipu)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "10+480"
+    },
+    {
+        "camara":  "La Cantera LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "4+100"
+    },
+    {
+        "camara":  "La Cantera PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "4+100"
+    },
+    {
+        "camara":  "La Cantera LPG (Sin Operación)",
+        "oleoducto":  "CCM",
+        "linea":  "La Cantera LPG (Sin Operación)",
+        "pk":  "La C LPG (Sin Operación)"
+    },
+    {
+        "camara":  "Los Pavos LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "97+800"
+    },
+    {
+        "camara":  "Reñaca Alto PL (lado norte)",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "7+620"
+    },
+    {
+        "camara":  "Reñaca Alto LPG (lado sur) (Sin Operación)",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "7+710"
+    },
+    {
+        "camara":  "La Vega LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "60+590"
+    },
+    {
+        "camara":  "La Vega PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "60+590"
+    },
+    {
+        "camara":  "El Principal LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "50+747"
+    },
+    {
+        "camara":  "El Principal PL",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "50+747"
+    },
+    {
+        "camara":  "Lo Moscosos PL-LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG-PL",
+        "pk":  "32+800"
+    },
+    {
+        "camara":  "El Durazno LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "34+180"
+    },
+    {
+        "camara":  "El Durazno PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "34+180"
+    },
+    {
+        "camara":  "Lo Orozco PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "34+560"
+    },
+    {
+        "camara":  "Lo Orozco LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "34+560"
+    },
+    {
+        "camara":  "Carena LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "111+100"
+    },
+    {
+        "camara":  "Carena PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "111+370"
+    },
+    {
+        "camara":  "Pozo Azul LPG",
+        "oleoducto":  "CCM",
+        "linea":  "LPG",
+        "pk":  "42+380"
+    },
+    {
+        "camara":  "Pozo Azul PL",
+        "oleoducto":  "CCM",
+        "linea":  "PL",
+        "pk":  "42+380"
+    },
+    {
+        "camara":  "Antivero Sur ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "000+000"
+    },
+    {
+        "camara":  "Maipo Sur",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "103+170"
+    },
+    {
+        "camara":  "Cámara Rectificador Lonquen (Lonquen SUR)",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "110+000"
+    },
+    {
+        "camara":  "San Fco. De Mostazal",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "75+000"
+    },
+    {
+        "camara":  "Cuarta Hijuelas",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "64+900"
+    },
+    {
+        "camara":  "Camino Lonquen Norte",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "122+300"
+    },
+    {
+        "camara":  "Cachapoal Norte",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "52+300"
+    },
+    {
+        "camara":  "Champa ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "92+600"
+    },
+    {
+        "camara":  "Aguila Sur ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "85+040"
+    },
+    {
+        "camara":  "Cachapoal Sur",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "49+350"
+    },
+    {
+        "camara":  "California",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "38+000"
+    },
+    {
+        "camara":  "Rio Claro Norte",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "25+360"
+    },
+    {
+        "camara":  "Rio Claro Sur ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "24+530"
+    },
+    {
+        "camara":  "Pelequen ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "16+800"
+    },
+    {
+        "camara":  "Antivero Norte ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "1+400"
+    },
+    {
+        "camara":  "Derivacion COMAP",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "00+050"
+    },
+    {
+        "camara":  "Santa Marta (Interior Planta Copec) ",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "134+100"
+    },
+    {
+        "camara":  "Maipo Norte",
+        "oleoducto":  "SFM",
+        "linea":  "PL",
+        "pk":  "105+160"
+    }
+]

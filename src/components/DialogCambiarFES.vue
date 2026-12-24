@@ -5,15 +5,14 @@
   >
     <v-card>
       <v-card-title class="text-h6">
-        Cambiar contraseña FES
+        Cambiar contrasena FES
       </v-card-title>
 
       <v-card-text>
-        Ingresa tu nueva clave FES de 4 dígitos, confírmala.
+        Ingresa tu nueva clave FES de 4 digitos y confirma.
       </v-card-text>
 
       <v-card-text>
-        <!-- NUEVA FES -->
         <div class="mb-2">
           Nueva FES
         </div>
@@ -25,7 +24,6 @@
           class="fes-otp-mask"
         />
 
-        <!-- CONFIRMAR FES -->
         <div class="mt-4 mb-2">
           Confirmar FES
         </div>
@@ -37,7 +35,6 @@
           class="fes-otp-mask"
         />
 
-        <!-- MENSAJES -->
         <v-alert
           v-if="error"
           type="error"
@@ -78,8 +75,8 @@
 
 <script setup>
 import { computed, ref, watch } from 'vue'
-import apiAxios from '@/services/api';
-import { useUserDetailStore } from '@/stores/userDetail'
+import apiAxios from '@/services/api'
+import { useUserDetailStore } from '@/store/userDetail'
 
 const props = defineProps({
   modelValue: {
@@ -89,7 +86,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'fes-cambiada'])
-
 const userDetailStore = useUserDetailStore()
 
 const internalModel = computed({
@@ -99,9 +95,6 @@ const internalModel = computed({
 
 const nuevaFes = ref('')
 const confirmarFes = ref('')
-const passSistema = ref('')
-const verPass = ref(false)
-
 const loading = ref(false)
 const error = ref('')
 const exito = ref('')
@@ -110,8 +103,6 @@ watch(internalModel, (val) => {
   if (val) {
     nuevaFes.value = ''
     confirmarFes.value = ''
-    passSistema.value = ''
-    verPass.value = false
     error.value = ''
     exito.value = ''
   }
@@ -122,8 +113,7 @@ async function hashSHA256 (texto) {
   const data = encoder.encode(texto)
   const hashBuffer = await crypto.subtle.digest('SHA-256', data)
   const hashArray = Array.from(new Uint8Array(hashBuffer))
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-  return hashHex
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
 const cerrar = () => {
@@ -140,7 +130,7 @@ const guardar = async () => {
   }
 
   if (nuevaFes.value.length !== 4 || confirmarFes.value.length !== 4) {
-    error.value = 'La FES debe tener 4 dígitos.'
+    error.value = 'La FES debe tener 4 digitos.'
     return
   }
 
@@ -153,21 +143,16 @@ const guardar = async () => {
     loading.value = true
     const hash = await hashSHA256(nuevaFes.value)
 
-    const payload = {
+    await apiAxios.put('/usuarios/updPassFes', {
       id_user: userDetailStore.userDetail.id_user,
       pass_fes: hash
-    }
+    })
 
-    await apiAxios.put(
-      '/usuarios/updPassFes',
-      payload
-    )
-
-    exito.value = 'Contraseña FES actualizada correctamente.'
+    exito.value = 'Contrasena FES actualizada correctamente.'
     emit('fes-cambiada')
     internalModel.value = false
   } catch (e) {
-    console.error('❌ Error al actualizar FES:', e)
+    console.error('Error al actualizar FES:', e)
     error.value = e?.response?.data?.error || 'No se pudo actualizar la FES.'
   } finally {
     loading.value = false

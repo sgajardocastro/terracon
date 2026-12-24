@@ -1,0 +1,90 @@
+[
+  {
+    "idTemplate": 65,
+    "codigo": "TPI-MAM-REG-001",
+    "nombre": "Inspección Bodega Suspel",
+    "idSurvey": 6208,
+    "pdfPath": "/u05/LeanDocs/terracon/6208-20261019_120450.pdf",
+    "uuid": "09e9031a-a020-4336-b1ed-481d8c2455c1.pdf",
+    "idDoc": 42181,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\65_TPI-MAM-REG-001_Inspecci_n_Bodega_Suspel.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/09e9031a-a020-4336-b1ed-481d8c2455c1.pdf"
+  },
+  {
+    "idTemplate": 66,
+    "codigo": "TPI-MAM-REG-002",
+    "nombre": "Inspección Auditoria Medio Ambiente",
+    "idSurvey": 6209,
+    "pdfPath": "/u05/LeanDocs/terracon/6209-20261019_120504.pdf",
+    "uuid": "d4a77364-b449-4402-8862-7150a94f5b0c.pdf",
+    "idDoc": 42182,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\66_TPI-MAM-REG-002_Inspecci_n_Auditoria_Medio_Ambiente.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/d4a77364-b449-4402-8862-7150a94f5b0c.pdf"
+  },
+  {
+    "idTemplate": 67,
+    "codigo": "TPI-MAM-REG-003",
+    "nombre": "Inspección de Grupos Electrógenos",
+    "idSurvey": 6210,
+    "pdfPath": "/u05/LeanDocs/terracon/6210-20261019_120518.pdf",
+    "uuid": "95d871f9-39c5-40ee-bd4c-e183172612e5.pdf",
+    "idDoc": 42183,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\67_TPI-MAM-REG-003_Inspeccio_n_de_Grupos_Electro_genos.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/95d871f9-39c5-40ee-bd4c-e183172612e5.pdf"
+  },
+  {
+    "idTemplate": 68,
+    "codigo": "TPI-MAM-REG-005",
+    "nombre": "Inspección Medio Ambiente",
+    "idSurvey": 6211,
+    "pdfPath": "/u05/LeanDocs/terracon/6211-20261019_120532.pdf",
+    "uuid": "281db815-468e-47ff-8de3-4f7dbfb1b268.pdf",
+    "idDoc": 42184,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\68_TPI-MAM-REG-005_Inspeccio_n_Medio_Ambiente.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/281db815-468e-47ff-8de3-4f7dbfb1b268.pdf"
+  },
+  {
+    "idTemplate": 69,
+    "codigo": "TPI-MAM-REG-006",
+    "nombre": "Inspección Bodega Respel",
+    "idSurvey": 6212,
+    "pdfPath": "/u05/LeanDocs/terracon/6212-20261019_120547.pdf",
+    "uuid": "a76b6e21-82ff-4d1a-9136-c1c60914e6dc.pdf",
+    "idDoc": 42185,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\69_TPI-MAM-REG-006_Inspecci_n_Bodega_Respel.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/a76b6e21-82ff-4d1a-9136-c1c60914e6dc.pdf"
+  },
+  {
+    "idTemplate": 70,
+    "codigo": "TPI-MAM-REG-007",
+    "nombre": "Registro de Carga diaria combustible",
+    "idSurvey": 6213,
+    "pdfPath": "/u05/LeanDocs/terracon/6213-20261019_120601.pdf",
+    "uuid": "efc14fc6-7bc5-4cb7-af16-71f152193c58.pdf",
+    "idDoc": 42186,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\70_TPI-MAM-REG-007_Registro_de_Carga_diaria_combustible.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/efc14fc6-7bc5-4cb7-af16-71f152193c58.pdf"
+  },
+  {
+    "idTemplate": 71,
+    "codigo": "TPI-MAM-REG-009",
+    "nombre": "Inspección de Visita a Terreno",
+    "idSurvey": 6214,
+    "pdfPath": "/u05/LeanDocs/terracon/6214-20261019_120616.pdf",
+    "uuid": "1dc3bc76-4d56-4f23-aeae-9f94816f3e4d.pdf",
+    "idDoc": 42187,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\71_TPI-MAM-REG-009_Inspeccio_n_de_Visita_a_Terreno.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/1dc3bc76-4d56-4f23-aeae-9f94816f3e4d.pdf"
+  },
+  {
+    "idTemplate": 73,
+    "codigo": "TPI-MAM-REG-011",
+    "nombre": "Registro Incidente Ambiental",
+    "idSurvey": 6215,
+    "pdfPath": "/u05/LeanDocs/terracon/6215-20261019_120629.pdf",
+    "uuid": "a864f0e2-dea7-43be-98e5-ce04f3dc0695.pdf",
+    "idDoc": 42188,
+    "localFile": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\gestion\\muestras_medio_ambiente\\73_TPI-MAM-REG-011_Registro_Incidente_Ambiental.pdf",
+    "url": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/a864f0e2-dea7-43be-98e5-ce04f3dc0695.pdf"
+  }
+]

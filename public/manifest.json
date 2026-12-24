@@ -1,0 +1,33 @@
+{
+    "name": "LEANSURVEY - TERRACON",
+    "short_name": "LeanSurvey",
+    "theme_color": "#4DBA87",
+    "icons": [
+        {
+            "src": "./img/icons/logoTerracon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./img/icons/logoTerracon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "./img/icons/logoTerracon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "./img/icons/logoTerracon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#000000",
+    "version": "1.0.8"
+}

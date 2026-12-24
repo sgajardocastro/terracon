@@ -1,0 +1,21 @@
+const { NodeSSH } = require('../lg-terracon-main/node_modules/node-ssh');
+const path = require('path');
+const ssh = new NodeSSH();
+const base = '/home/nodeadmin/proyectos/lean-services-qa';
+const loc = path.join(__dirname, '../scratch/backend_qa_copy');
+(async () => {
+  await ssh.connect({ host: 'servidor.leanglobal.cl', port: 1295, username: 'root', password: 'lgbl2025.' });
+  const sh = async (c) => { const r = await ssh.execCommand(c); return (r.stdout + (r.stderr ? '\n' + r.stderr : '')).trim(); };
+  console.log('backup:', await sh(`cp -p ${base}/src/routes/index.js ${base}/src/routes/index.js.bak_ppdenap_20261118 && ls -l ${base}/src/routes/index.js.bak_ppdenap_20261118`));
+  await ssh.putFile(path.join(loc, 'controllers/ppdEnapController.js'), `${base}/src/controllers/ppdEnapController.js`);
+  await ssh.putFile(path.join(loc, 'routes/ppdEnapRoutes.js'), `${base}/src/routes/ppdEnapRoutes.js`);
+  await ssh.putFile(path.join(loc, 'routes/index.js'), `${base}/src/routes/index.js`);
+  console.log('perm:', await sh(`chown nodeadmin:nodeadmin ${base}/src/controllers/ppdEnapController.js ${base}/src/routes/ppdEnapRoutes.js ${base}/src/routes/index.js; chmod 644 ${base}/src/controllers/ppdEnapController.js ${base}/src/routes/ppdEnapRoutes.js ${base}/src/routes/index.js`));
+  console.log('sintaxis servidor:', await sh(`cd ${base} && node --check src/controllers/ppdEnapController.js && node --check src/routes/ppdEnapRoutes.js && node --check src/routes/index.js && echo OK`));
+  console.log('restart:', (await sh(`su nodeadmin -c "pm2 restart lean-services-qa" 2>&1 | tail -5`)));
+  await new Promise(r => setTimeout(r, 6000));
+  console.log('health:', await sh(`curl -s -m 10 -o /dev/null -w "%{http_code}" http://localhost:3003/api/ppd-enap/maestro`));
+  console.log('maestro (primeros bytes):', (await sh(`curl -s -m 10 http://localhost:3003/api/ppd-enap/maestro | head -c 200`)));
+  console.log('pm2:', await sh(`su nodeadmin -c "pm2 list" 2>&1 | grep lean-services-qa`));
+  ssh.dispose();
+})().catch(e => { console.error(e); process.exit(1); });

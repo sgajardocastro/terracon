@@ -1,0 +1,734 @@
+
+------=_NextPart_002_00ED_01DD54EF.4605B900
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Sergio:
+
+=20
+
+Reenv=EDo informaci=F3n para la implementaci=F3n del nuevo contrato de =
+Mantenci=F3n
+Mayor ENAP. Favor coordinemos reuni=F3n para revisar estos antecedentes =
+y
+gestionar reuni=F3n con el equipo del proyecto.
+
+Gracias.
+
+=20
+
+Saludos cordiales,
+
+
+
+=20
+
+De: Nicolas Gandara <ngandara@terracon.cl>=20
+Enviado el: lunes, 5 de octubre de 2026 15:32
+Para: fjulio@terracon.cl
+CC: lortiz@terracon.cl; llopez@terracon.cl; 'Cristian Aguilera'
+<caguilera@terracon.cl>
+Asunto: RE: Implementaci=F3n Plataforma Lean Global
+
+=20
+
+Estimados,
+
+Junto con saludar, y de acuerdo con lo conversado en la reuni=F3n =
+sostenida
+respecto a la implementaci=F3n de los m=F3dulos de Calidad y Avance en =
+la
+plataforma Lean Global, informo que se adjunta la documentaci=F3n =
+solicitada
+para continuar con el proceso.
+
+Se env=EDan los siguientes antecedentes:
+
+*	Datos para el enrolamiento
+*	Definici=F3n de roles y flujos de aprobaci=F3n.
+*	Listado de protocolos considerados para las actividades mec=E1nicas y
+civiles.
+*	Cartas Gantt correspondientes a las cuatro faenas actualmente en
+ejecuci=F3n.
+
+Con estos antecedentes, quedamos disponibles para continuar con la =
+revisi=F3n
+y coordinaci=F3n de la pr=F3xima reuni=F3n.
+
+Saludos cordiales,
+
+Nicol=E1s G=E1ndara
+
+=20
+
+=20
+
+
+
+=20
+
+De: fjulio@terracon.cl <mailto:fjulio@terracon.cl>  <fjulio@terracon.cl
+<mailto:fjulio@terracon.cl> >=20
+Enviado el: jueves, 1 de octubre de 2026 10:43
+Para: caguilera@terracon.cl <mailto:caguilera@terracon.cl> ;
+ngandara@terracon.cl <mailto:ngandara@terracon.cl> ; 'ilopez'
+<llopez@terracon.cl <mailto:llopez@terracon.cl> >
+CC: 'Cristi=E1n V=E1squez M.' <cvasquez@terracon.cl
+<mailto:cvasquez@terracon.cl> >; 'Sergio Gajardo'
+<sergio.gajardo@leanglobal.cl <mailto:sergio.gajardo@leanglobal.cl> >
+Asunto: Implementaci=F3n Plataforma Lean Global
+
+=20
+
+Buenos d=EDas,
+
+=20
+
+De acuerdo a la reuni=F3n sostenida ayer respecto a la implementaci=F3n =
+de los
+m=F3dulo de calidad y avance en la plataforma Lean Global, les comento =
+c=F3mo
+seguiremos avanzando:
+
+=20
+
+1.	Enrolamiento:
+
+=20
+
+Necesitamos enrolar al personal que tendr=E1 manejo de la plataforma en =
+los
+distintos niveles de la operaci=F3n (ejecuci=F3n, revisi=F3n, =
+validaci=F3n,
+control), para esto necesitamos los siguientes datos:
+
+*	Nombre completo
+*	Correo
+*	Tel=E9fono
+*	Rut
+
+=20
+
+Enviar los datos de Lorena L=F3pez, Nicol=E1s G=E1ndara y Cristi=E1n =
+Aguilera para
+enrolarlos y capacitarlos en el uso de la plataforma
+
+=20
+
+2.	Roles y Flujos de Aprobaci=F3n:
+
+=20
+
+Se deben definir los roles del personal enrolado, considerando los =
+niveles
+de cada usuario.
+
+=20
+
+Ej. M=F3dulo de Calidad
+
+
+Protocolo
+
+Ejecutor
+
+Aprobador
+
+Validador
+
+
+Calicatas
+
+David Lobos
+
+Luciano Ortiz
+
+Lorena Lopez
+
+Nicol=E1s G=E1ndara
+
+Cristi=E1n Aguilera
+
+ITO ENAP
+
+=20
+
+Ej. M=F3dulo de Avances
+
+
+Registro
+
+Ejecutor
+
+Aprobador
+
+=20
+
+
+Parte Diario de Producci=F3n
+
+David Lobos
+
+Luciano Ortiz
+
+Lorena Lopez
+
+Nicol=E1s G=E1ndara
+
+Cristi=E1n Aguilera
+
+ITO ENAP
+
+=20
+
+3.	Estructura M=F3dulo de Calidad
+
+=20
+
+Se solicita enviar listado de protocolos considerados para el desarrollo =
+de
+las actividades mec=E1nicas y civiles
+
+=20
+
+4.	Estructura M=F3dulo de Avance
+
+=20
+
+Se solicita enviar carta Gantt en Excel de las 4 faenas actuales.
+Posteriormente se debe revisar las partidas protocolizables para definir =
+una
+Gantt simplificada para ir dando avances a trav=E9s del Parte Diario de
+Producci=F3n.
+
+=20
+
+Con esto generaremos una nueva reuni=F3n para poder mostrar la =
+plataforma y
+poder avanzar en el proceso de gesti=F3n documental.
+
+=20
+
+Cualquier duda, quedamos atentos.
+
+Saludos cordiales,
+
+
+
+=20
+
+
+------=_NextPart_002_00ED_01DD54EF.4605B900
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Diso-8859-1">
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta name=3DGenerator =
+content=3D"Microsoft Word 15 (filtered medium)"><!--[if =
+!mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#467886;
+	text-decoration:underline;}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{mso-style-priority:34;
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-ligatures:standardcontextual;
+	mso-fareast-language:EN-US;}
+span.EstiloCorreo21
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:70.85pt 3.0cm 70.85pt 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+/* List Definitions */
+@list l0
+	{mso-list-id:795947468;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-349778404 1444198978 873070595 873070597 =
+873070593 873070595 873070597 873070593 873070595 873070597;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:-;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:"Aptos",sans-serif;
+	mso-fareast-font-family:Aptos;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:"Courier New";}
+@list l0:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Wingdings;}
+@list l0:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Symbol;}
+@list l0:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:"Courier New";}
+@list l0:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Wingdings;}
+@list l0:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Symbol;}
+@list l0:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:"Courier New";}
+@list l0:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	font-family:Wingdings;}
+@list l1
+	{mso-list-id:832835968;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-749327212 873070607 873070617 873070619 =
+873070607 873070617 873070619 873070607 873070617 873070619;}
+@list l1:level1
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level2
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l1:level4
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l1:level7
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l2
+	{mso-list-id:1123960172;
+	mso-list-template-ids:554064304;}
+@list l2:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:36.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Symbol;}
+@list l2:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:72.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:"Courier New";
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:108.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:144.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:180.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:216.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:252.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:288.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+@list l2:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:324.0pt;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;
+	mso-ansi-font-size:10.0pt;
+	font-family:Wingdings;}
+ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DES-CL =
+link=3D"#467886" vlink=3D"#96607D" style=3D'word-wrap:break-word'><div =
+class=3DWordSection1><p class=3DMsoNormal>Sergio:<o:p></o:p></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Reenv=EDo =
+informaci=F3n para la implementaci=F3n del nuevo contrato de =
+Mantenci=F3n Mayor ENAP. Favor coordinemos reuni=F3n para revisar estos =
+antecedentes y gestionar reuni=F3n con el equipo del =
+proyecto.<o:p></o:p></p><p class=3DMsoNormal>Gracias.<o:p></o:p></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Saludos =
+cordiales,<o:p></o:p></p><div><p class=3DMsoNormal><span =
+style=3D'mso-ligatures:none;mso-fareast-language:ES-CL'><img width=3D427 =
+height=3D139 style=3D'width:4.4479in;height:1.4479in' =
+id=3D"Imagen_x0020_312342955" =
+src=3D"cid:image005.jpg@01DD54DE.0B74A690"><img width=3D440 height=3D120 =
+style=3D'width:4.5833in;height:1.25in' id=3D"Imagen_x0020_1249923549" =
+src=3D"cid:image004.gif@01DD54DE.0B74A690"></span><span =
+style=3D'mso-fareast-language:ES-CL'><o:p></o:p></span></p></div><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><div><div =
+style=3D'border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm'><p class=3DMsoNormal><b><span lang=3DES =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>De:</span></b><span lang=3DES =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'> Nicolas Gandara =
+&lt;ngandara@terracon.cl&gt; <br><b>Enviado el:</b> lunes, 5 de octubre =
+de 2026 15:32<br><b>Para:</b> fjulio@terracon.cl<br><b>CC:</b> =
+lortiz@terracon.cl; llopez@terracon.cl; 'Cristian Aguilera' =
+&lt;caguilera@terracon.cl&gt;<br><b>Asunto:</b> RE: Implementaci=F3n =
+Plataforma Lean Global<o:p></o:p></span></p></div></div><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Estimados,<o:p></o:p></span></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Junto con saludar, y de acuerdo con lo =
+conversado en la reuni=F3n sostenida respecto a la implementaci=F3n de =
+los m=F3dulos de Calidad y Avance en la plataforma Lean Global, informo =
+que se adjunta la documentaci=F3n solicitada para continuar con el =
+proceso.<o:p></o:p></span></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Se env=EDan los siguientes =
+antecedentes:<o:p></o:p></span></p><ul type=3Ddisc><li class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;mso-list:l2 =
+level1 lfo1'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Datos para el =
+enrolamiento<o:p></o:p></span></li><li class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;mso-list:l2 =
+level1 lfo1'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Definici=F3n de roles y flujos de =
+aprobaci=F3n.<o:p></o:p></span></li><li class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;mso-list:l2 =
+level1 lfo1'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Listado de protocolos considerados para =
+las actividades mec=E1nicas y civiles.<o:p></o:p></span></li><li =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;mso-list:l2 =
+level1 lfo1'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Cartas Gantt correspondientes a las =
+cuatro faenas actualmente en ejecuci=F3n.<o:p></o:p></span></li></ul><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Con estos antecedentes, quedamos =
+disponibles para continuar con la revisi=F3n y coordinaci=F3n de la =
+pr=F3xima reuni=F3n.<o:p></o:p></span></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Saludos =
+cordiales,<o:p></o:p></span></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>Nicol=E1s =
+G=E1ndara<o:p></o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'><o:p>&nbsp;</=
+o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'><o:p>&nbsp;</=
+o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'><img width=3D356 height=3D139 =
+style=3D'width:3.7083in;height:1.4479in' id=3D"Imagen_x0020_3" =
+src=3D"cid:image003.jpg@01DD54DE.0B74A690"><img width=3D440 height=3D120 =
+style=3D'width:4.5833in;height:1.25in' id=3D"Imagen_x0020_4" =
+src=3D"cid:image004.gif@01DD54DE.0B74A690"></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'><o:p></o:p></span></p><p =
+class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'><o:p>&nbsp;</=
+o:p></span></p><div style=3D'border:none;border-top:solid #E1E1E1 =
+1.0pt;padding:3.0pt 0cm 0cm 0cm'><p class=3DMsoNormal><b><span =
+lang=3DES-MX =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'>De:</span></b><span lang=3DES-MX =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-ligatures:=
+none;mso-fareast-language:ES-CL'> <a =
+href=3D"mailto:fjulio@terracon.cl">fjulio@terracon.cl</a> &lt;<a =
+href=3D"mailto:fjulio@terracon.cl">fjulio@terracon.cl</a>&gt; =
+<br><b>Enviado el:</b> jueves, 1 de octubre de 2026 =
+10:43<br><b>Para:</b> <a =
+href=3D"mailto:caguilera@terracon.cl">caguilera@terracon.cl</a>; <a =
+href=3D"mailto:ngandara@terracon.cl">ngandara@terracon.cl</a>; 'ilopez' =
+&lt;<a =
+href=3D"mailto:llopez@terracon.cl">llopez@terracon.cl</a>&gt;<br><b>CC:</=
+b> 'Cristi=E1n V=E1squez M.' &lt;<a =
+href=3D"mailto:cvasquez@terracon.cl">cvasquez@terracon.cl</a>&gt;; =
+'Sergio Gajardo' &lt;<a =
+href=3D"mailto:sergio.gajardo@leanglobal.cl">sergio.gajardo@leanglobal.cl=
+</a>&gt;<br><b>Asunto:</b> Implementaci=F3n Plataforma Lean =
+Global<o:p></o:p></span></p></div><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Buenos =
+d=EDas,<o:p></o:p></p><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal>De acuerdo a la reuni=F3n sostenida ayer respecto a la =
+implementaci=F3n de los m=F3dulo de calidad y avance en la plataforma =
+Lean Global, les comento c=F3mo seguiremos avanzando:<o:p></o:p></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><ol style=3D'margin-top:0cm' =
+start=3D1 type=3D1><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l1 level1 =
+lfo2'>Enrolamiento:<o:p></o:p></li></ol><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Necesitamos =
+enrolar al personal que tendr=E1 manejo de la plataforma en los =
+distintos niveles de la operaci=F3n (ejecuci=F3n, revisi=F3n, =
+validaci=F3n, control), para esto necesitamos los siguientes =
+datos:<o:p></o:p></p><ul style=3D'margin-top:0cm' type=3Ddisc><li =
+class=3DMsoListParagraph style=3D'margin-left:0cm;mso-list:l0 level1 =
+lfo3'>Nombre completo<o:p></o:p></li><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l0 level1 =
+lfo3'>Correo<o:p></o:p></li><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l0 level1 =
+lfo3'>Tel=E9fono<o:p></o:p></li><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l0 level1 =
+lfo3'>Rut<o:p></o:p></li></ul><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal><b>Enviar =
+los datos de Lorena L=F3pez, Nicol=E1s G=E1ndara y Cristi=E1n Aguilera =
+para enrolarlos y capacitarlos en el uso de la =
+plataforma<o:p></o:p></b></p><p =
+class=3DMsoNormal><b><o:p>&nbsp;</o:p></b></p><ol =
+style=3D'margin-top:0cm' start=3D2 type=3D1><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l1 level1 lfo2'>Roles y Flujos de =
+Aprobaci=F3n:<o:p></o:p></li></ol><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Se deben =
+definir los roles del personal enrolado, considerando los niveles de =
+cada usuario.<o:p></o:p></p><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal>Ej. M=F3dulo de Calidad<o:p></o:p></p><table =
+class=3DMsoNormalTable border=3D0 cellspacing=3D0 cellpadding=3D0 =
+style=3D'border-collapse:collapse'><tr><td width=3D147 valign=3Dtop =
+style=3D'width:110.35pt;border:solid windowtext 1.0pt;padding:0cm 5.4pt =
+0cm 5.4pt'><p class=3DMsoNormal>Protocolo<o:p></o:p></p></td><td =
+width=3D147 valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Ejecutor<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Aprobador<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Validador<o:p></o:p></p></td></tr><tr><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Calicatas<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>David Lobos<o:p></o:p></p></td><td =
+width=3D147 valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>Luciano Ortiz<o:p></o:p></p><p =
+class=3DMsoNormal>Lorena Lopez<o:p></o:p></p><p =
+class=3DMsoNormal>Nicol=E1s G=E1ndara<o:p></o:p></p><p =
+class=3DMsoNormal>Cristi=E1n Aguilera<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>ITO =
+ENAP<o:p></o:p></p></td></tr></table><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Ej. M=F3dulo =
+de Avances<o:p></o:p></p><table class=3DMsoNormalTable border=3D0 =
+cellspacing=3D0 cellpadding=3D0 =
+style=3D'border-collapse:collapse'><tr><td width=3D147 valign=3Dtop =
+style=3D'width:110.35pt;border:solid windowtext 1.0pt;padding:0cm 5.4pt =
+0cm 5.4pt'><p class=3DMsoNormal>Registro<o:p></o:p></p></td><td =
+width=3D147 valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Ejecutor<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Aprobador<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-left:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p></td></tr><tr><td width=3D147 =
+valign=3Dtop style=3D'width:110.35pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt'><p =
+class=3DMsoNormal>Parte Diario de Producci=F3n<o:p></o:p></p></td><td =
+width=3D147 valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>David Lobos<o:p></o:p></p></td><td =
+width=3D147 valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>Luciano Ortiz<o:p></o:p></p><p =
+class=3DMsoNormal>Lorena Lopez<o:p></o:p></p><p =
+class=3DMsoNormal>Nicol=E1s G=E1ndara<o:p></o:p></p><p =
+class=3DMsoNormal>Cristi=E1n Aguilera<o:p></o:p></p></td><td width=3D147 =
+valign=3Dtop =
+style=3D'width:110.35pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt'><p class=3DMsoNormal>ITO =
+ENAP<o:p></o:p></p></td></tr></table><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><ol style=3D'margin-top:0cm' =
+start=3D3 type=3D1><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l1 level1 lfo2'>Estructura M=F3dulo de =
+Calidad<o:p></o:p></li></ol><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal>Se solicita enviar listado de protocolos considerados =
+para el desarrollo de las actividades mec=E1nicas y =
+civiles<o:p></o:p></p><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><ol =
+style=3D'margin-top:0cm' start=3D4 type=3D1><li class=3DMsoListParagraph =
+style=3D'margin-left:0cm;mso-list:l1 level1 lfo2'>Estructura M=F3dulo de =
+Avance<o:p></o:p></li></ol><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal>Se solicita enviar carta Gantt en Excel de las 4 =
+faenas actuales. Posteriormente se debe revisar las partidas =
+protocolizables para definir una Gantt simplificada para ir dando =
+avances a trav=E9s del Parte Diario de Producci=F3n.<o:p></o:p></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Con esto =
+generaremos una nueva reuni=F3n para poder mostrar la plataforma y poder =
+avanzar en el proceso de gesti=F3n documental.<o:p></o:p></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>Cualquier =
+duda, quedamos atentos.<o:p></o:p></p><p class=3DMsoNormal>Saludos =
+cordiales,<o:p></o:p></p><p class=3DMsoNormal><span =
+style=3D'mso-ligatures:none;mso-fareast-language:ES-CL'><img border=3D0 =
+width=3D427 height=3D139 style=3D'width:4.4479in;height:1.4479in' =
+id=3D"Imagen_x0020_1" src=3D"cid:image005.jpg@01DD54DE.0B74A690"><img =
+border=3D0 width=3D440 height=3D120 =
+style=3D'width:4.5833in;height:1.25in' id=3D"Imagen_x0020_2" =
+src=3D"cid:image004.gif@01DD54DE.0B74A690"></span><span =
+style=3D'mso-fareast-language:ES-CL'><o:p></o:p></span></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p></div></body></html>
+------=_NextPart_002_00ED_01DD54EF.4605B900--
+

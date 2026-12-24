@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terracon - Parte de Producción Diaria ENAP - Propuesta de diseño v2 (matriz trabajador x actividad)</title>
+<style>
+:root{--navy:#0f2a43;--navy2:#1b3f63;--accent:#f28c28;--ok:#1f9d63;--warn:#b27d00;--bad:#d64545;--bg:#eef2f6;--card:#fff;--ink:#16222e;--mut:#5d6b79;--line:#e1e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#dfe7f0,#f6f8fb);color:var(--ink);min-height:100vh;padding:24px}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:start}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}body{padding:0}.notes{padding:14px}.phone{border-radius:0!important;height:100vh!important;padding:0!important;width:100%!important;position:static!important}.screen{border-radius:0!important}}
+.notes h1{font-size:22px;color:var(--navy);margin-bottom:6px}
+.notes p.sub{color:var(--mut);margin-bottom:14px;font-size:14px}
+.note{background:#fff;border-left:4px solid var(--accent);border-radius:10px;padding:11px 13px;margin-bottom:10px;font-size:13px;box-shadow:0 2px 8px rgba(15,42,67,.06)}
+.note b{color:var(--navy)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f0f8;color:var(--navy2);margin:2px 3px 0 0;font-weight:600}
+.phone{width:390px;max-width:100%;height:820px;background:#000;border-radius:44px;padding:10px;box-shadow:0 30px 60px rgba(15,42,67,.35);margin:auto;position:sticky;top:16px}
+.screen{background:var(--bg);border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.top{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px 10px}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:15px}.logo span{color:var(--accent)}
+.badge{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:700;border:0;color:#fff;cursor:pointer}
+.badge.off{background:var(--accent)}
+.top h2{font-size:17px;margin:8px 0 1px}
+.top small{opacity:.85;font-size:11.5px}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;min-width:62px;border:0;background:none;padding:9px 4px 7px;font-size:11.5px;color:var(--mut);font-weight:700;cursor:pointer;border-bottom:4px solid transparent;position:relative;min-height:46px}
+.tabs button.on{color:var(--navy);border-color:var(--accent)}
+.tabs .dot{position:absolute;top:4px;right:8px;min-width:16px;height:16px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 3px}
+.tabs .dot.w{background:var(--accent)}
+.body{flex:1;overflow-y:auto;padding:12px;padding-bottom:20px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:13px;margin-bottom:11px;box-shadow:0 2px 10px rgba(15,42,67,.07)}
+.card h3{font-size:12.5px;color:var(--navy);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.4px}
+label{font-size:11.5px;color:var(--mut);font-weight:700;display:block;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;background:#f5f8fb;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;min-height:44px;color:var(--ink);font-family:inherit}
+.f{background:#eef3f8;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;min-height:44px;display:flex;align-items:center;color:var(--navy2);font-weight:700}
+.chip{display:inline-flex;align-items:center;padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:700;gap:4px}
+.c-ok{background:#e0f5ec;color:#157a4c}.c-w{background:#fff0c9;color:#7a5600}.c-b{background:#fde4e4;color:#a92f2f}.c-n{background:#e8f0f8;color:var(--navy2)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
+.kpi div{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;box-shadow:0 2px 8px rgba(15,42,67,.06)}
+.kpi b{display:block;font-size:17px;color:var(--navy)}.kpi small{font-size:10.5px;color:var(--mut);font-weight:600}
+.alert{border-radius:12px;padding:9px 11px;font-size:12.5px;margin-bottom:10px;display:flex;gap:8px;line-height:1.35}
+.alert.w{background:#fff3d1;border:1px solid #f1d98a;color:#6e5000}
+.alert.b{background:#fde8e8;border:1px solid #f1b4b4;color:#8e2323}
+.alert.ok{background:#e0f5ec;border:1px solid #a9dfc4;color:#146a43}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-size:14.5px;font-weight:800;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(242,140,40,.35);min-height:52px}
+.btn.sec{background:var(--navy);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--navy2);border:2px solid #b9c7d6;box-shadow:none}
+.btn:disabled{background:#b9c3ce;box-shadow:none;cursor:not-allowed}
+.btn.sm{padding:9px 12px;font-size:12.5px;min-height:44px;width:auto;border-radius:12px;box-shadow:none}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+/* Actividades */
+.act{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(15,42,67,.07);border:2px solid transparent;overflow:hidden}
+.act.warn{border-color:#f1d98a}.act.bad{border-color:#f1b4b4}
+.act .hd{display:flex;gap:10px;align-items:center;padding:12px;cursor:pointer;min-height:64px}
+.act .n{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.act .t{flex:1;min-width:0}
+.act .t b{font-size:13px;display:block;line-height:1.25}
+.act .t small{font-size:11.5px;color:var(--mut)}
+.code{background:var(--navy2);color:#fff;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:700;margin-right:5px;letter-spacing:.3px}
+.act .hh{text-align:right;flex:none}.act .hh b{font-size:17px;color:var(--navy);display:block}.act .hh small{font-size:10.5px;color:var(--mut);font-weight:700}
+.act .bd{display:none;padding:0 12px 12px;border-top:1px solid var(--line)}
+.act.open .bd{display:block}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#f5f8fb;border:2px solid #c3d0de;border-radius:12px;padding:10px 12px;min-height:56px;font-size:13px;color:var(--ink);cursor:pointer;margin:10px 0 8px}
+.sel.empty{border-color:var(--accent);color:#a35d00;font-weight:700}
+.sel span.l{font-size:11px;color:var(--mut);display:block;font-weight:700}
+.crewbar{display:flex;gap:8px;margin:6px 0 8px}
+.crewbar button{flex:1}
+.pr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border:0}
+.pr .nm{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.2}.pr .nm small{display:block;font-weight:600;color:var(--mut);font-size:11px}
+.pr .nm small.ov{color:var(--bad)}.pr .nm small.fr{color:var(--warn)}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid #b9c7d6;background:#fff;font-size:22px;font-weight:700;color:var(--navy);cursor:pointer}
+.step input{width:56px;text-align:center;font-weight:800;font-size:16px;padding:6px 2px;min-height:44px}
+.step small{font-size:10.5px;color:var(--mut);font-weight:700;margin-left:2px;width:22px}
+.rm{width:36px;height:44px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;flex:none}
+.addp{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.addp button{border:1px solid #b9c7d6;background:#fff;border-radius:99px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--navy2);cursor:pointer;min-height:44px}
+.addp button small{color:var(--mut);font-weight:600}
+.addp button.full{opacity:.45}
+.addb{width:100%;border:2px dashed #b9c7d6;background:none;color:var(--navy2);padding:13px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;min-height:50px;margin-bottom:10px}
+.link{border:0;background:none;color:var(--bad);font-weight:700;font-size:12.5px;cursor:pointer;padding:10px 4px;min-height:44px}
+/* sheet */
+.sheet{position:absolute;inset:0;background:rgba(10,25,40,.55);display:none;flex-direction:column;justify-content:flex-end;z-index:20}
+.sheet.on{display:flex}
+.sheet .in{background:#fff;border-radius:22px 22px 0 0;max-height:88%;display:flex;flex-direction:column}
+.sheet .sh{padding:14px 14px 8px}.sheet .sh h4{font-size:15px;color:var(--navy);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.sheet .sb{overflow-y:auto;padding:0 14px 14px}
+.procs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.procs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;min-height:40px}
+.procs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gp{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:6px;cursor:pointer;min-height:52px;font-size:13px}
+.opt.dis{opacity:.45;cursor:not-allowed;background:#f1f4f7}
+.opt small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.opt:active{background:#fff3e2}
+/* matrix */
+.mx{overflow:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+table.m{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+table.m th,table.m td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);white-space:nowrap}
+table.m thead th{background:var(--navy);color:#fff;position:sticky;top:0;z-index:2;font-size:11px;font-weight:700}
+table.m thead th small{display:block;font-weight:600;opacity:.8;font-size:9.5px}
+table.m .s{position:sticky;left:0;background:#fff;text-align:left;z-index:1;min-width:104px;max-width:104px;white-space:normal;line-height:1.15;font-weight:700}
+table.m thead .s{background:var(--navy);z-index:3}
+table.m .s small{display:block;font-weight:600;color:var(--mut);font-size:10px}
+table.m td.c{cursor:pointer;font-weight:700;min-width:44px;height:44px}
+table.m td.c.v{background:#e8f0f8;color:var(--navy)}
+table.m td.t{font-weight:800}
+table.m td.ok{background:#e0f5ec;color:#157a4c}table.m td.lo{background:#fff0c9;color:#7a5600}table.m td.hi{background:#fde4e4;color:#a92f2f}
+table.m tfoot td{background:#f5f8fb;font-weight:800}
+table.m td.z{color:#b0bac4;font-weight:400}
+/* resources */
+.it{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.it:last-child{border:0}.it span{flex:1}
+.cat{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cat button{border:1px solid #b9c7d6;background:#fff;border-radius:99px;padding:9px 11px;font-size:12px;font-weight:700;color:var(--navy2);cursor:pointer;min-height:42px}
+.cat button.used{background:#e8f0f8;opacity:.5}
+.pin{display:flex;gap:8px;justify-content:center;margin:10px 0}.pin input{width:52px;height:56px;text-align:center;font-size:22px;font-weight:800;border-radius:12px;padding:0}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--navy);color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.on{opacity:1}
+.fx{margin-top:6px;font-size:12px;color:var(--mut)}
+.ph{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;font-size:12.5px}
+.ph i{width:48px;height:48px;border-radius:10px;flex:none}
+.sumline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.sumline b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<aside class="notes">
+  <h1>Parte de Producción Diaria (PPD) - ENAP</h1>
+  <p class="sub">Propuesta v2 - matriz trabajador x actividad. Prueba en el teléfono: abre una actividad, agrega personal, usa "Toda la cuadrilla" y revisa la pestaña Matriz.</p>
+  <div class="note"><b>Corrección sobre v1.</b> Las actividades ya no son una lista común: cada actividad del día tiene su propio personal y sus propias Horas hombre (HH). Es la misma estructura del Excel (hoja 01).</div>
+  <div class="note"><b>Códigos reales.</b> El selector usa el maestro de la hoja "Actvidades de proceso" del Excel TPI-OTC-PRT-ENA02-18: 74 códigos en 19 procesos (ej. AAPP001, CCFF001, TTCC001, FFDD001). Se escriben sin guion, como en el Excel.</div>
+  <div class="note"><b>Horas siempre con etiqueta.</b> "Horas hombre (HH)" por persona y actividad. Cada persona muestra "Jornada: asignadas / disponibles".</div>
+  <div class="note"><b>Validación en vivo.</b> Rojo: persona con más HH que la jornada, actividad sin código. Ámbar: persona con HH sin asignar, actividad sin personal. El botón de firma se bloquea solo con errores rojos.</div>
+  <div class="note"><b>Offline.</b> Todo se guarda en el equipo al instante. Pulsa el indicador superior para simular "Sin señal".</div>
+  <div class="note"><b>Datos de ejemplo.</b> Nombres inventados salvo el Supervisor. Trabajador 3 tiene solo 5 HH (3 HH libres) y la actividad 5 no tiene personal, para ver las alertas.</div>
+  <p style="margin-top:8px"><span class="tag">Mobile first</span><span class="tag">Una mano</span><span class="tag">Objetivos de toque 44 px</span><span class="tag">Autoguardado</span><span class="tag">Firma FES solo Supervisor</span></p>
+  <div class="note" style="border-color:var(--navy2);margin-top:12px"><b>Preguntas abiertas:</b> ver sección 6 de PPD_UX_Propuesta_Matriz.md (jornada en HH, tope de actividades, repetir códigos, horas libres al firmar, unidades de avance, vínculo equipos-actividad).</div>
+</aside>
+
+<main>
+<div class="phone"><div class="screen" id="scr">
+  <div class="top">
+    <div class="row"><div class="logo">TERRA<span>CON</span></div>
+      <button class="badge" id="net" onclick="toggleNet()">Guardado en el equipo 11:42</button></div>
+    <h2>Parte de Producción Diaria</h2>
+    <small>ENAP Hualpén - San Fernando &middot; Faena Santa Margarita &middot; 17-Nov-2026</small>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-p="0">Jornada</button>
+    <button data-p="1">Actividades<span class="dot" id="d1" style="display:none"></span></button>
+    <button data-p="2">Matriz<span class="dot" id="d2" style="display:none"></span></button>
+    <button data-p="3">Recursos</button>
+    <button data-p="4">Fotos</button>
+    <button data-p="5">Firma<span class="dot" id="d5" style="display:none"></span></button>
+  </div>
+  <div class="body" id="body">
+
+  <!-- JORNADA -->
+  <div class="pane on" data-i="0">
+    <div class="kpi">
+      <div><b id="k_pers">0</b><small>Personas presentes</small></div>
+      <div><b id="k_hh">0</b><small>Horas hombre (HH)</small></div>
+      <div><b id="k_act">0</b><small>Actividades del día</small></div>
+    </div>
+    <div class="card">
+      <h3>Datos de la jornada</h3>
+      <div class="grid2">
+        <div><label>Faena</label><div class="f">Santa Margarita</div></div>
+        <div><label>Supervisor</label><div class="f">Juan Pablo Pérez</div></div>
+        <div><label>Hora de inicio</label><input type="time" value="08:00"></div>
+        <div><label>Hora de término</label><input type="time" value="17:30"></div>
+      </div>
+      <div style="margin-top:10px"><label>Jornada de referencia por persona (HH)</label>
+        <div class="step" style="justify-content:flex-start"><button onclick="setJ(-0.5)">&minus;</button><input type="number" id="jor" value="8" step="0.5" inputmode="decimal" onchange="setJ(0,this.value)"><small>HH</small><button onclick="setJ(0.5)">+</button></div>
+        <div class="fx">Valor por defecto para validar. Se puede cambiar por jornada.</div></div>
+    </div>
+    <div class="card">
+      <h3>Personal presente hoy <span class="chip c-n" id="pcount"></span></h3>
+      <div class="fx" style="margin:-4px 0 6px">Precargado con la dotación del último PPD. Desmarca a quien no vino.</div>
+      <div id="presence"></div>
+    </div>
+    <button class="btn" onclick="go(1)">Siguiente: Actividades</button>
+  </div>
+
+  <!-- ACTIVIDADES -->
+  <div class="pane" data-i="1">
+    <div id="aalerts"></div>
+    <div id="acts"></div>
+    <button class="addb" onclick="addAct()">+ Agregar actividad del día</button>
+    <div class="fx" style="text-align:center">Máximo 10 actividades por parte (igual que el Excel).</div>
+  </div>
+
+  <!-- MATRIZ -->
+  <div class="pane" data-i="2">
+    <div class="alert ok" style="background:#e8f0f8;border-color:#c3d0de;color:var(--navy2)"><span>Vista resumen. Cada celda son <b>Horas hombre (HH)</b> de la persona en esa actividad. Toca una celda para editarla en su actividad.</span></div>
+    <div class="mx"><table class="m" id="mx"></table></div>
+    <div class="fx" style="margin:8px 2px">Verde: jornada completa. Ámbar: HH libres. Rojo: sobre la jornada. Desliza hacia el lado para ver todas las actividades.</div>
+    <div id="mxsum"></div>
+  </div>
+
+  <!-- RECURSOS -->
+  <div class="pane" data-i="3">
+    <div class="alert w" style="background:#e8f0f8;border-color:#c3d0de;color:var(--navy2)"><span>Como en la hoja 02 del Excel, equipos y materiales se registran para <b>todo el día</b>, sin separar por actividad (ver pregunta abierta).</span></div>
+    <div class="card"><h3>Equipos, herramientas y fletes</h3><div id="r_eq"></div><div class="cat" id="c_eq"></div></div>
+    <div class="card"><h3>Materiales e insumos de trabajo</h3><div id="r_ma"></div><div class="cat" id="c_ma"></div></div>
+    <div class="card"><h3>Observaciones de equipos, herramientas y materiales</h3><textarea rows="2" placeholder="Ej.: Excavadora con falla a las 15:00"></textarea></div>
+  </div>
+
+  <!-- FOTOS -->
+  <div class="pane" data-i="4">
+    <div class="row2" style="margin-bottom:10px"><button class="btn" onclick="toast('Abre la cámara (simulado)')">Tomar foto</button><button class="btn sec" onclick="toast('Abre la galería (simulado)')">Galería</button></div>
+    <div class="card"><h3>Fotos del día (3)</h3>
+      <div class="ph"><i style="background:linear-gradient(135deg,#8a6a4a,#4d3a28)"></i><div><b>Excavación de zanja</b><br>10:12 &middot; Actividad 2 &middot; CCFF001</div></div>
+      <div class="ph"><i style="background:linear-gradient(135deg,#5b7a8c,#2b4150)"></i><div><b>Grateado del oleoducto</b><br>13:40 &middot; Actividad 4 &middot; CCFF003</div></div>
+      <div class="ph"><i style="background:linear-gradient(135deg,#7c8a5a,#3f4a28)"></i><div><b>Acopio de materiales</b><br>16:05 &middot; Sin actividad asociada</div></div>
+      <div class="fx">La actividad asociada a cada foto es opcional y se elige de las actividades de este parte.</div>
+    </div>
+    <div class="card"><h3>Observaciones de proceso</h3><textarea rows="3" placeholder="Observaciones de la jornada"></textarea></div>
+  </div>
+
+  <!-- FIRMA -->
+  <div class="pane" data-i="5">
+    <div id="sg_alerts"></div>
+    <div class="card"><h3>Resumen del parte</h3><div id="sg_sum"></div></div>
+    <div class="card" id="sg_card"><h3>Firma del Supervisor (FES con PIN)</h3>
+      <div class="fx">Firma solo el Supervisor de Terreno. La cuadrilla no firma (acuerdo 13-Nov).</div>
+      <div class="pin"><input type="number" inputmode="numeric" placeholder="-" oninput="this.value=this.value.slice(0,1)"><input type="number" inputmode="numeric" placeholder="-" oninput="this.value=this.value.slice(0,1)"><input type="number" inputmode="numeric" placeholder="-" oninput="this.value=this.value.slice(0,1)"><input type="number" inputmode="numeric" placeholder="-" oninput="this.value=this.value.slice(0,1)"></div>
+      <button class="btn" id="signbtn" onclick="doSign()">Firmar y enviar parte</button>
+      <div class="fx" style="text-align:center;margin-top:8px" id="signhint"></div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- selector de actividad -->
+  <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+    <div class="in">
+      <div class="sh"><h4><span id="sh_t">Elegir actividad</span><button class="link" style="color:var(--navy2)" onclick="closeSheet()">Cerrar</button></h4>
+        <input type="text" id="q" placeholder="Buscar por código o nombre (ej. CCFF001, zanja)" oninput="renderSheet()">
+        <div class="procs" id="procs"></div></div>
+      <div class="sb" id="sh_b"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div></div>
+</main>
+</div>
+
+<script>
+/* Maestro leído de la hoja 'Actvidades de proceso' (74 códigos, 19 procesos). c=código p=proceso a=actividad operativa k=la actividad contempla */
+const MASTER=[{"c":"AAPP001","p":"Actividades previas","a":"Inicio faena","k":["Charla 5 minutos","Firma de documentos - Charla 5 min; Controles críticos","Generación documentos diarios del proceso","Permiso de trabajo"]},{"c":"IIFF001","p":"Instalación de faena","a":"Movimientos de materiales","k":["Pertigas","Chocos 4x4","Barreras duras","Maderas","Jaulas - estaciones de emergencia","Andamios"]},{"c":"IIFF002","p":"Instalación de faena","a":"Traslado de contenedores","k":["Contenedor de oficina","Contenedor de cambio","Contenedor de herramientas","Baños químicos"]},{"c":"IIFF003","p":"Instalación de faena","a":"Traslado de excavadora","k":["Excavadora con cama baja"]},{"c":"IIFF004","p":"Instalación de faena","a":"Limpieza zona IIFF","k":["Movimiento de tierras IIFF","Caminos de acceso IIFF"]},{"c":"IIFF005","p":"Instalación de faena","a":"Habilitación IIFF","k":["Ubicación de contenedores","Ubicación de materiales"]},{"c":"IIOO001","p":"Inspección oleoducto","a":"Ubicación oleoducto","k":["Apoyo ITO con detector de flujo","Estacas de ubicación","Demarcación con cal"]},{"c":"IIOO002","p":"Inspección oleoducto","a":"Calicatas de inspección","k":["Calicatas","Cierre perimetral calicatas"]},{"c":"CCFF001","p":"Construcción faena","a":"Excavación de zanja","k":["Excavación mecánica","instalación de pertigas","Instalación de pasa manos","Instalación de tecles y eslingas 1m","Instalación cierres duros zanja","Carga combustible excavadora"]},{"c":"CCFF002","p":"Construcción faena","a":"Proceso de retiro de brea","k":["Retiro de brea","Plataforma de trabajo - Planchas OSB","Instalación malla sombra"]},{"c":"CCFF003","p":"Construcción faena","a":"Proceso de grateado","k":["Limpieza mecánica con grata oleoducto","Plataforma de trabajo - Planchas OSB"]},{"c":"CCFF004","p":"Construcción faena","a":"Operación span oleoducto","k":["Retiro pintura span","Limpieza mecánica con grata span","Lijado span","Retiro dados de hormigón span"]},{"c":"CCFF005","p":"Construcción faena","a":"Plataformas de trabajo oleoducto - Andamios","k":["Movimientos de andamios en IIFF","Instalación de andamio","Desinstalación de andamio"]},{"c":"IIDD001","p":"Inspección directa","a":"Inspección oleoducto","k":["Potencial catódico","Rugosidad","Espesor oleoducto"]},{"c":"IIDD002","p":"Inspección directa","a":"Inspección zanja","k":["Ph","Resistividad"]},{"c":"EEOO001","p":"Evaluación Oleoducto","a":"Apoyo empresa evaluadora oleoducto","k":["Revisión con END cordones","Revisión visual oleoducto","Plataforma de trabajo - Planchas OSB"]},{"c":"EEOO002","p":"Evaluación Oleoducto","a":"Apoyo Soldadura","k":["Plataforma de trabajo - Planchas OSB","Cualquier solicitud que requiera piping"]},{"c":"EEOO003","p":"Evaluación Oleoducto","a":"Apoyo empresa evaluadora camisas","k":["Revisión camisas con END","Plataforma de trabajo - Planchas OSB"]},{"c":"EEOO004","p":"Evaluación Oleoducto","a":"Apoyo instalación manta CR CU2","k":["Plataforma de trabajo - Planchas OSB","Cualquier solicitud que requiera supervisor"]},{"c":"RRFF001","p":"Revestimiento en frío","a":"Primer","k":["Pintado oleoducto con primer"]},{"c":"RRFF002","p":"Revestimiento en frío","a":"Cinta 665 Int","k":["Instalación cinta negra"]},{"c":"RRFF003","p":"Revestimiento en frío","a":"Cinta 665 Ext","k":["Instalación cinta blanca"]},{"c":"RRFF004","p":"Revestimiento en frío","a":"Inspección detector de poros","k":["Uso equipo spy"]},{"c":"RRFF005","p":"Revestimiento en frío","a":"trabajos preliminares manta","k":["Corte manta rock shield o MP1500 o MP4000"]},{"c":"RRFF006","p":"Revestimiento en frío","a":"Instalación manta rock shield o MP1500 o MP4000","k":["Manta"]},{"c":"RRFF007","p":"Revestimiento en frío","a":"Instalación manta termo contraible","k":["PXAR"]},{"c":"BBEE001","p":"Bajada elástica","a":"Apoyo bajada elástica","k":["Bajada de la cañeria a piso"]},{"c":"BBEE002","p":"Bajada elástica","a":"Retiro de materiales de zanja","k":["Chocos 4x4","Pertigas","Tecles cadena 3kg"]},{"c":"BBEE003","p":"Bajada elástica","a":"Apoyo topografía","k":["Topografía"]},{"c":"NNZZ001","p":"Normalización zanja","a":"Primera capa tapado zanja","k":["Uso de excavadora tapado","Instalación cinta advertencia"]},{"c":"NNZZ002","p":"Normalización zanja","a":"Segunda capa tapado zanja","k":["Uso de excavadora tapado","Instalación cinta advertencia","Uso placa o rodillo compactador"]},{"c":"NNZZ003","p":"Normalización zanja","a":"Tercera capa tapado zanja","k":["Uso de excavadora tapado","Uso placa o rodillo compactador"]},{"c":"NNZZ004","p":"Normalización zanja","a":"Normalización de zanja","k":["Ultimas mejoras de predio en franja servidumbre"]},{"c":"NNZZ005","p":"Normalización zanja","a":"Orden y aseo desinstalación de faena","k":["Movimientos de materiales a IIFF","Orden de materiales para nuevo destino"]},{"c":"NNZZ006","p":"Normalización zanja","a":"Instalación over pipe","k":[]},{"c":"AAZZ001","p":"Agotamiento de zanja","a":"Traslado de equipos","k":["Movimientos de lugar geográfico","Carga descarga equipos"]},{"c":"AAZZ002","p":"Agotamiento de zanja","a":"Instalación de equipos","k":["Movimientos de equipos a zanja","Instalación de peinetas","Conexiones eléctricas - cable"]},{"c":"AAZZ003","p":"Agotamiento de zanja","a":"Canalización y pozos de ataque","k":["Uso de excavadora para pozos de ataque","Uso maestros para realizar canalización"]},{"c":"AAZZ004","p":"Agotamiento de zanja","a":"Trabajos de agotamiento de zanja","k":["Cuando por agua en zanja no se puede trabajar en los","procesos operativos"]},{"c":"PPRR001","p":"Puente provisorio","a":"Traslado de materiales","k":["Carga descarga materiales y pertigas"]},{"c":"PPRR002","p":"Puente provisorio","a":"Instalación puente provisorio","k":["Uso excavadora mejora zona puente","Instalación de tubos y tablonees en franja servidumbre","Instalaciónn cierre perimetral puente"]},{"c":"PPRR003","p":"Puente provisorio","a":"Desinstalación puente provisorio","k":["Movimiento de tubos","Movimientos de tablones","Mejoras zona de intervención puente provisorio"]},{"c":"CCPP001","p":"Cierre perimetral","a":"Traslado de materiales","k":["Carga descarga de polienes, mallas, etc"]},{"c":"CCPP002","p":"Cierre perimetral","a":"Instalación cierre perimetral","k":["Instalación de polines","Instalación de alambre pua","Instalación de cualquier malla requerida por mandante","Uso maquinaria - pala - barreno para realizar hoyos"]},{"c":"CCPP003","p":"Cierre perimetral","a":"Retiro cierre perimetral","k":["Retiro de alambre y polines","Normalización hoyos","Traslado de materiales a IIFF","Uso de excavadora mejoras zona de cierre perimetral"]},{"c":"OOAA001","p":"Obra de arte","a":"Mejoras zona de instalación obra de arte","k":["Uso excavadora mejora zona","Nivelación terreno","Uso de nivel topográfico"]},{"c":"OOAA002","p":"Obra de arte","a":"Moldajes loza","k":["Movimiento de materiales","Armado de moldajes","Instalación de polietileno en terreno","Intalación malla acma"]},{"c":"OOAA003","p":"Obra de arte","a":"Moldajes muro","k":["Movimiento de materiales","Armado de moldajes","Instalación de polietileno en terreno","Intalación malla acma"]},{"c":"OOAA004","p":"Obra de arte","a":"Hormigonado","k":["Movimiento de cemento - arena - gravilla","Uso de trompo concretero ó camión mixer","Aplicación de cemento en obra de arte - muros; loza"]},{"c":"OOAA005","p":"Obra de arte","a":"Descimbrado","k":["Retiro de moldajes obra de arte","Orden de materiales de moldajes en IIFF"]},{"c":"TTCC001","p":"Tubos corrugados franja","a":"By pass canal","k":["Uso de excavadora ubicación nuevo canal provisorio","Instalación de polietileno"]},{"c":"TTCC002","p":"Tubos corrugados franja","a":"Traslado tubos corrugados","k":["Traslado de tubos corrugados","Izaje de tubos en IIFF"]},{"c":"TTCC003","p":"Tubos corrugados franja","a":"Instalación tubo corrugado","k":["Ensamblaje tubos corrugados","Izaje de tubos a by pass canal","Instalación de polietileno","Soporte tubo corrugado - pertigas - Alzaprimas"]},{"c":"TTCC004","p":"Tubos corrugados franja","a":"Estructuras by pass canal","k":["Armado de estructura de maderas","Movimientos de materiales"]},{"c":"TTCC005","p":"Tubos corrugados franja","a":"Desinstalación tubo corrugado","k":["Retiro de tubos corrugados con excavadora","Movimiento de tierras en canal existente","Retiro estructuras"]},{"c":"TTCC006","p":"Tubos corrugados franja","a":"Normalización canal","k":["Uso de excavadora en restitución de canal","Normalización by pass de canal"]},{"c":"GGOO001","p":"Granallado","a":"Movimiento de equipos e insumos","k":["Movimiento de compresor","Traslado de granalla"]},{"c":"GGOO002","p":"Granallado","a":"Limpieza oleoducto","k":["Proceso de granallado"]},{"c":"AAFF001","p":"Adicional faena","a":"Trabajos solicitado por mandante en faena","k":["Toda actividad que sea para propietario debe ir en","parte de producción independiente - en observaciones","se indicará a cual corresponde el trabajo realizado"]},{"c":"AAFF002","p":"Adicional Enap","a":"Trabajos solicitados por mandante en planta Enap","k":["Trabajos planta Enap"]},{"c":"AACC001","p":"Actividades complementarias","a":"Mejoras faena","k":["Arreglo zona de acopio materiales","Remarcación con cal","Mejoras zona sustancias peligrosas","Mejoras zonas generadores","Arreglo caminos"]},{"c":"AACC002","p":"Actividades complementarias","a":"Traslado personal","k":["Domicilio","Alojamiento","Centro médico"]},{"c":"AACC003","p":"Actividades complementarias","a":"Mejoras tierras de zanja","k":["Tapado de tierras de zanja","Movimiento de tierras de zanja con excavadora"]},{"c":"AACC004","p":"Actividades complementarias","a":"Mantención equipos, camioneta y maquinaria","k":["Excavadora con cama baja","Herramientas eléctricas","Camioneta","Generadores"]},{"c":"AACC005","p":"Actividades complementarias","a":"Logistica faena","k":["Busqueda de materiales de faena","Descarga de materiales de faena","Busqueda de combustible para estanque de faena"]},{"c":"AACC006","p":"Actividades complementarias","a":"Maquinaria de faena sin movimiento","k":["Utilizar cuando maquinaria se encuentra detenida a la espera"]},{"c":"FFDD001","p":"Faena detenida","a":"Faena sin actividades - por condiciones climáticas","k":[]},{"c":"FFDD002","p":"Faena detenida","a":"Faena sin actividades - por falta de inspector técnico","k":[]},{"c":"FFDD003","p":"Faena detenida","a":"Faena sin actividades - por falta materiales","k":[]},{"c":"FFDD004","p":"Faena detenida","a":"Faena sin actividades - por falla equipo ó maquinaria","k":[]},{"c":"FFDD005","p":"Faena detenida","a":"Faena sin actividades - por indefiniciones de proceso","k":[]},{"c":"FFDD006","p":"Faena detenida","a":"Faena sin actividades - por solicitud de mandante","k":[]},{"c":"FFDD007","p":"Faena detenida","a":"Faena sin actividades - por charla de capacitación","k":[]},{"c":"FFDD008","p":"Faena detenida","a":"Faena sin actividades - por falta de permisos","k":[]}];
+
+/* Catálogos de la hoja 02 del Excel */
+const EQUIP=["Camioneta","Excavadora","Camión pluma","Retroexcavadora","Camión cama baja","Camión 3/4","Placa o rodillo compactador","Generador (KVA)","Esmeril angular 7\"","Esmeril angular 4 1/2\"","Taladro","Sierra eléctrica","Bomba sumergible 3\"","Bomba sumergible 4\"","Bomba sumergible 6\"","Moto bomba"];
+const MATER=["Primer","Cinta INT 665","Cinta EXT 665","Termocontraible","Rock Shield","Papel Film","Gratas 4 1/2\"","Gratas 7\"","Sacos plásticos","Chocos 4x4","Pertigas","Eslinga 2m","Tecles cadena 3ton","Andamio (cuerpos)","Polines 3\" a 4\"","Alambre púa","Pino 2x3","Pino 2x2","Estabilizado","Bolones","Arena","Barreras duras"];
+
+/* Estado de ejemplo */
+const S={
+  jornada:8, maxAct:10, signed:false, online:true,
+  workers:[
+    {id:1,n:"Juan Pablo Pérez",c:"Supervisor",on:true},
+    {id:2,n:"Trabajador 2",c:"APR",on:true},
+    {id:3,n:"Trabajador 3",c:"M1",on:true},
+    {id:4,n:"Trabajador 4",c:"M1",on:true},
+    {id:5,n:"Trabajador 5",c:"M1",on:true},
+    {id:6,n:"Trabajador 6",c:"M1",on:true},
+    {id:7,n:"Trabajador 7",c:"M1",on:true},
+    {id:8,n:"Trabajador 8",c:"Op EXC",on:true}
+  ],
+  acts:[
+    {code:"AAPP001",av:"",hh:{1:8}},
+    {code:"CCFF001",av:"12",hh:{2:4,4:8,8:8}},
+    {code:"CCFF002",av:"",hh:{6:4}},
+    {code:"CCFF003",av:"26",hh:{2:4,6:4,7:8}},
+    {code:"RRFF002",av:"",hh:{}},
+    {code:"RRFF001",av:"",hh:{3:5,5:8}}
+  ],
+  eq:{"Excavadora":1,"Camioneta":2,"Camión pluma":1},
+  ma:{"Pertigas":6,"Chocos 4x4":10},
+  open:0
+};
+const M={}; MASTER.forEach(m=>M[m.c]=m);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const pres=()=>S.workers.filter(w=>w.on);
+const personTot=id=>S.acts.reduce((t,a)=>t+(a.hh[id]||0),0);
+const actTot=a=>Object.keys(a.hh).reduce((t,id)=>{const w=S.workers.find(x=>x.id==id);return t+(w&&w.on?a.hh[id]:0)},0);
+const actN=a=>Object.keys(a.hh).filter(id=>{const w=S.workers.find(x=>x.id==id);return w&&w.on&&a.hh[id]>0}).length;
+
+function validate(){
+  const errs=[],warns=[];
+  pres().forEach(w=>{const t=personTot(w.id);
+    if(t>S.jornada) errs.push({k:'over',t:`${w.n} (${w.c}) tiene ${fmt(t)} HH y la jornada es de ${fmt(S.jornada)} HH. Sobran ${fmt(t-S.jornada)} HH.`,go:2});
+    else if(t<S.jornada) warns.push({k:'free',t:`${w.n} (${w.c}): faltan ${fmt(S.jornada-t)} HH por asignar (${fmt(t)} de ${fmt(S.jornada)} HH).`,go:2});
+  });
+  S.acts.forEach((a,i)=>{
+    if(!a.code) errs.push({k:'nocode',t:`Actividad ${i+1}: falta elegir el código de actividad.`,go:1,i});
+    else if(actN(a)===0) warns.push({k:'nopeople',t:`Actividad ${i+1} (${a.code}): sin personal asignado.`,go:1,i});
+  });
+  return {errs,warns};
+}
+
+/* ---------- Jornada ---------- */
+function renderPresence(){
+  $('presence').innerHTML=S.workers.map(w=>`<div class="pr"><div class="nm">${esc(w.n)}<small>${esc(w.c)}</small></div>
+   <button class="btn sm ${w.on?'sec':'ghost'}" style="min-width:104px" onclick="togglePres(${w.id})">${w.on?'Presente':'Ausente'}</button></div>`).join('');
+  $('pcount').textContent=pres().length+' de '+S.workers.length;
+}
+function togglePres(id){const w=S.workers.find(x=>x.id==id);w.on=!w.on;
+  if(!w.on&&personTot(id)>0){toast(`${w.n} quedó ausente: se ocultan sus ${fmt(personTot(id))} HH`)}
+  save();renderAll();}
+function setJ(d,v){S.jornada=Math.max(1,v!==undefined&&v!==''&&d===0?parseFloat(v):S.jornada+d);$('jor').value=S.jornada;save();renderAll();}
+
+/* ---------- Actividades ---------- */
+function renderActs(){
+  const {errs,warns}=validate();
+  $('acts').innerHTML=S.acts.map((a,i)=>{
+    const m=M[a.code]; const tot=actTot(a), n=actN(a);
+    const st=!a.code?'bad':(n===0?'warn':'');
+    const ids=Object.keys(a.hh).filter(id=>{const w=S.workers.find(x=>x.id==id);return w&&w.on});
+    const avail=pres().filter(w=>!(w.id in a.hh));
+    return `<div class="act ${st} ${S.open===i?'open':''}" id="act${i}">
+     <div class="hd" onclick="toggleAct(${i})"><div class="n">${i+1}</div>
+      <div class="t">${m?`<b><span class="code">${a.code}</span>${esc(m.a)}</b><small>${esc(m.p)} &middot; ${n} ${n==1?'persona':'personas'}</small>`:`<b style="color:#a35d00">Elegir código de actividad</b><small>Sin código</small>`}</div>
+      <div class="hh"><b>${fmt(tot)}</b><small>HH</small></div></div>
+     <div class="bd">
+      <button class="sel ${m?'':'empty'}" onclick="openSheet(${i})"><div><span class="l">Actividad ${i+1} (del maestro)</span>${m?`<span class="code">${a.code}</span>${esc(m.a)}`:'Toca para elegir del maestro de actividades'}</div><b>&#9662;</b></button>
+      ${m&&m.k.length?`<div class="fx" style="margin:-2px 0 8px">Contempla: ${esc(m.k.slice(0,3).join(' / '))}${m.k.length>3?'...':''}</div>`:''}
+      <div class="grid2" style="margin-bottom:6px"><div><label>Avance del día (m)</label><input type="number" inputmode="decimal" value="${esc(a.av)}" placeholder="0" onchange="S.acts[${i}].av=this.value;save()"></div>
+        <div><label>Avance acumulado (m)</label><div class="f">Automático</div></div></div>
+      <label style="margin-top:8px">Personal en esta actividad y sus Horas hombre (HH)</label>
+      <div class="crewbar"><button class="btn sm sec" onclick="allCrew(${i})">Toda la cuadrilla</button><button class="btn sm ghost" onclick="clearCrew(${i})">Quitar a todos</button></div>
+      ${ids.length?ids.map(id=>{const w=S.workers.find(x=>x.id==id);const t=personTot(w.id);const free=S.jornada-t;
+        const cls=t>S.jornada?'ov':(free>0?'fr':'');
+        const msg=t>S.jornada?`Jornada: ${fmt(t)} de ${fmt(S.jornada)} HH (sobran ${fmt(t-S.jornada)})`:(free>0?`Jornada: ${fmt(t)} de ${fmt(S.jornada)} HH (libres ${fmt(free)})`:`Jornada completa: ${fmt(t)} de ${fmt(S.jornada)} HH`);
+        return `<div class="pr"><div class="nm">${esc(w.n)}<small>${esc(w.c)}</small><small class="${cls}">${msg}</small></div>
+        <div class="step"><button onclick="bump(${i},${w.id},-0.5)">&minus;</button><input type="number" step="0.5" min="0" inputmode="decimal" value="${a.hh[w.id]}" onchange="setHH(${i},${w.id},this.value)"><small>HH</small><button onclick="bump(${i},${w.id},0.5)">+</button></div>
+        <button class="rm" title="Quitar" onclick="rmP(${i},${w.id})">&#10005;</button></div>`}).join(''):`<div class="fx" style="padding:8px 0">Nadie asignado todavía.</div>`}
+      ${avail.length?`<div class="fx" style="margin-top:8px">Agregar persona (se asignan sus HH libres):</div><div class="addp">${avail.map(w=>{const fr=Math.max(0,S.jornada-personTot(w.id));return `<button class="${fr<=0?'full':''}" onclick="addP(${i},${w.id})">${esc(w.n)} <small>${esc(w.c)} &middot; libres ${fmt(fr)} HH</small></button>`}).join('')}</div>`:''}
+      <div style="text-align:right"><button class="link" onclick="delAct(${i})">Eliminar actividad ${i+1}</button></div>
+     </div></div>`}).join('');
+  const pill=[];
+  errs.filter(e=>e.go===1).forEach(e=>pill.push(`<div class="alert b"><span>${esc(e.t)}</span></div>`));
+  warns.filter(e=>e.go===1).forEach(e=>pill.push(`<div class="alert w"><span>${esc(e.t)}</span></div>`));
+  $('aalerts').innerHTML=pill.join('');
+}
+function toggleAct(i){S.open=S.open===i?-1:i;renderActs();}
+function addAct(){if(S.acts.length>=S.maxAct){toast('Máximo '+S.maxAct+' actividades');return;}S.acts.push({code:'',av:'',hh:{}});S.open=S.acts.length-1;save();renderAll();openSheet(S.open);}
+function delAct(i){if(!confirm('¿Eliminar la actividad '+(i+1)+' y sus HH asignadas?'))return;S.acts.splice(i,1);S.open=-1;save();renderAll();}
+function addP(i,id){const fr=Math.max(0,S.jornada-personTot(id));S.acts[i].hh[id]=fr>0?fr:0;save();renderAll();}
+function rmP(i,id){delete S.acts[i].hh[id];save();renderAll();}
+function bump(i,id,d){S.acts[i].hh[id]=Math.max(0,(S.acts[i].hh[id]||0)+d);save();keepScroll();}
+function setHH(i,id,v){S.acts[i].hh[id]=Math.max(0,parseFloat(v)||0);save();keepScroll();}
+function allCrew(i){let n=0;pres().forEach(w=>{if(!(w.id in S.acts[i].hh)){const fr=Math.max(0,S.jornada-personTot(w.id));if(fr>0){S.acts[i].hh[w.id]=fr;n++}}});save();renderAll();toast(n?`Se agregaron ${n} personas con sus HH libres`:'Todos ya tienen la jornada completa o están en la actividad');}
+function clearCrew(i){S.acts[i].hh={};save();renderAll();}
+function keepScroll(){const b=$('body'),y=b.scrollTop;renderAll();b.scrollTop=y;}
+
+/* ---------- Selector ---------- */
+let shI=-1,shP='Todos';
+function openSheet(i){shI=i;shP='Todos';$('q').value='';renderSheet();$('sheet').classList.add('on');}
+function closeSheet(){$('sheet').classList.remove('on');}
+function renderSheet(){
+  const procs=['Todos',...new Set(MASTER.map(m=>m.p))];
+  $('procs').innerHTML=procs.map(p=>`<button class="${p===shP?'on':''}" onclick="shP=this.dataset.p;renderSheet()" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const used={};S.acts.forEach((a,i)=>{if(a.code&&i!==shI)used[a.code]=i+1});
+  const list=MASTER.filter(m=>(shP==='Todos'||m.p===shP)&&(!q||(m.c+' '+m.a+' '+m.p+' '+m.k.join(' ')).toLowerCase().includes(q)));
+  let html='',last='';
+  list.forEach(m=>{ if(m.p!==last){html+=`<div class="gp">${esc(m.p)}</div>`;last=m.p}
+    const u=used[m.c];
+    html+=`<button class="opt ${u?'dis':''}" ${u?'':`onclick="pick('${m.c}')"`}><span class="code">${m.c}</span><span>${esc(m.a)}${u?`<small>Ya usada en la actividad ${u}</small>`:(m.k.length?`<small>${esc(m.k.slice(0,2).join(' / '))}</small>`:'')}</span></button>`;});
+  $('sh_b').innerHTML=html||'<div class="fx" style="padding:14px">Sin resultados.</div>';
+  $('sh_t').textContent='Elegir actividad '+(shI+1);
+}
+function pick(c){S.acts[shI].code=c;closeSheet();save();renderAll();}
+
+/* ---------- Matriz ---------- */
+function renderMatrix(){
+  const A=S.acts;
+  let h=`<thead><tr><th class="s">Trabajador<small>Cargo</small></th>${A.map((a,i)=>`<th>Act. ${i+1}<small>${a.code||'sin código'}</small></th>`).join('')}<th>Total HH<small>Jornada ${fmt(S.jornada)}</small></th></tr></thead><tbody>`;
+  pres().forEach(w=>{const t=personTot(w.id);const cls=t>S.jornada?'hi':(t<S.jornada?'lo':'ok');
+    h+=`<tr><td class="s">${esc(w.n)}<small>${esc(w.c)}</small></td>${A.map((a,i)=>{const v=a.hh[w.id];return v>0?`<td class="c v" onclick="goAct(${i})">${fmt(v)}</td>`:`<td class="c z" onclick="goAct(${i})">-</td>`}).join('')}<td class="t ${cls}">${fmt(t)}</td></tr>`;});
+  h+=`</tbody><tfoot><tr><td class="s">Total HH por actividad</td>${A.map(a=>`<td>${fmt(actTot(a))}</td>`).join('')}<td>${fmt(A.reduce((t,a)=>t+actTot(a),0))}</td></tr></tfoot>`;
+  $('mx').innerHTML=h;
+  const {errs,warns}=validate();
+  $('mxsum').innerHTML=errs.concat(warns).filter(e=>e.go===2||e.k==='nopeople').map(e=>`<div class="alert ${errs.includes(e)?'b':'w'}"><span>${esc(e.t)}</span></div>`).join('');
+}
+function goAct(i){S.open=i;go(1);renderActs();setTimeout(()=>{const e=$('act'+i);if(e)e.scrollIntoView({block:'start'})},30);}
+
+/* ---------- Recursos ---------- */
+function renderRes(){
+  const mk=(obj,cat,box,cbox,key)=>{
+    $(box).innerHTML=Object.keys(obj).length?Object.keys(obj).map(k=>`<div class="it"><span>${esc(k)}</span><div class="step"><button onclick="resB('${key}','${k.replace(/'/g,"\\'")}',-1)">&minus;</button><input type="number" value="${obj[k]}" inputmode="numeric" onchange="resS('${key}','${k.replace(/'/g,"\\'")}',this.value)"><small>cant.</small><button onclick="resB('${key}','${k.replace(/'/g,"\\'")}',1)">+</button></div></div>`).join(''):'<div class="fx">Nada registrado.</div>';
+    $(cbox).innerHTML=cat.map(c=>`<button class="${c in obj?'used':''}" onclick="resB('${key}','${c.replace(/'/g,"\\'")}',1)">+ ${esc(c)}</button>`).join('');
+  };
+  mk(S.eq,EQUIP,'r_eq','c_eq','eq');mk(S.ma,MATER,'r_ma','c_ma','ma');
+}
+function resB(key,k,d){const o=S[key];o[k]=(o[k]||0)+d;if(o[k]<=0)delete o[k];save();renderRes();}
+function resS(key,k,v){const o=S[key];const n=parseFloat(v)||0;if(n<=0)delete o[k];else o[k]=n;save();renderRes();}
+
+/* ---------- Firma ---------- */
+function renderSign(){
+  const {errs,warns}=validate();
+  const tot=S.acts.reduce((t,a)=>t+actTot(a),0);
+  $('sg_alerts').innerHTML=errs.map(e=>`<div class="alert b"><span>${esc(e.t)}</span></div>`).join('')+warns.map(e=>`<div class="alert w"><span>${esc(e.t)}</span></div>`).join('')+(!errs.length&&!warns.length?'<div class="alert ok"><span>Todo en orden. Listo para firmar.</span></div>':'');
+  $('sg_sum').innerHTML=`<div class="sumline"><span>Personas presentes</span><b>${pres().length}</b></div><div class="sumline"><span>Horas hombre (HH) totales</span><b>${fmt(tot)}</b></div><div class="sumline"><span>Actividades del día</span><b>${S.acts.length}</b></div><div class="sumline"><span>Equipos / materiales registrados</span><b>${Object.keys(S.eq).length} / ${Object.keys(S.ma).length}</b></div>`;
+  const b=$('signbtn');b.disabled=errs.length>0||S.signed;
+  $('signhint').textContent=S.signed?'Parte firmado y enviado (simulado).':(errs.length?`Corrige ${errs.length} error${errs.length>1?'es':''} en rojo para firmar.`:(warns.length?'Hay avisos en ámbar: se puede firmar igual.':''));
+}
+function doSign(){S.signed=true;save();renderSign();toast(S.online?'Parte firmado y enviado':'Sin señal: firmado, se enviará al recuperar conexión');}
+
+/* ---------- Común ---------- */
+function renderDots(){
+  const {errs,warns}=validate();
+  const set=(id,e,w)=>{const d=$(id);const n=e||w;d.style.display=n?'block':'none';d.textContent=n;d.className='dot'+(e?'':' w')};
+  const e1=errs.filter(e=>e.go===1).length,w1=warns.filter(e=>e.go===1).length;
+  set('d1',e1,w1);set('d2',errs.filter(e=>e.go===2).length,warns.filter(e=>e.go===2).length);set('d5',errs.length,0);
+}
+function renderKpi(){$('k_pers').textContent=pres().length;$('k_hh').textContent=fmt(S.acts.reduce((t,a)=>t+actTot(a),0));$('k_act').textContent=S.acts.length;}
+function renderAll(){renderPresence();renderActs();renderMatrix();renderRes();renderSign();renderDots();renderKpi();}
+function go(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p==p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.dataset.i==p));$('body').scrollTop=0;}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400);}
+function save(){const n=$('net');const d=new Date();const hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  n.textContent=S.online?('Guardado en el equipo '+hh):('Sin señal - guardado local '+hh);}
+function toggleNet(){S.online=!S.online;$('net').classList.toggle('off',!S.online);save();toast(S.online?'Conexión recuperada: sincronizando...':'Modo sin señal: todo queda en el equipo');}
+renderAll();
+</script>
+</body>
+</html>

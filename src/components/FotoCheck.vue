@@ -1,29 +1,14 @@
 <template>
   <div class="p-4">
     <div style="display: flex; gap: 1rem;">
-      <div
-        style="flex: 1;"
-        class="font-weight-medium mb-1"
-      >
+      <div style="flex: 1;" class="font-weight-medium mb-1">
         {{ localLabel }}
       </div>
       <div style="flex: 2;">
-        <v-btn-toggle
-          v-model="checkActivo"
-          mandatory
-          density="compact"
-          class="mb-2"
-          @update:model-value="(val) => {
-            emit('update:modelValue', val)
-          }"
-        >
-          <v-btn
-            v-for="option in options"
-            :key="option.id"
-            :value="option.id"
-            size="small"
-            class="me-2"
-          >
+        <v-btn-toggle v-model="checkActivo" mandatory density="compact" class="mb-2" @update:model-value="(val) => {
+          emit('update:modelValue', val)
+        }">
+          <v-btn v-for="option in options" :key="option.id" :value="option.id" size="small" class="me-2">
             {{ option.label }}
           </v-btn>
         </v-btn-toggle>
@@ -32,66 +17,61 @@
 
     <div v-if="galeria">
       <br>
-      <v-btn
-        icon
-        :disabled="!!galeria.length"
-        class="mb-3"
-        @click="triggerInput"
-      >
+      <v-btn icon @click="triggerInput" :disabled="props.bloquearFoto" class="mb-3">
         <v-icon>mdi-camera</v-icon>
       </v-btn>
 
-      <input
-        ref="fileInput"
-        type="file"
-        accept="image/*"
-        capture="environment"
-        hidden
-        @change="onFileChange"
-      >
+      <input ref="fileInput" type="file" accept="image/*" capture="environment" @change="onFileChange" hidden />
 
-      <div
-        v-if="galeria.length"
-        class="mb-3"
-      >
-        <v-img
-          :src="galeria[0].url || galeria[0].base64"
-          aspect-ratio="1"
-          cover
-          class="rounded-lg"
+      <div v-if="galeria.length" class="mb-3 d-flex flex-wrap" style="gap: 8px;">
+        <div
+          v-for="(foto, idx) in galeria"
+          :key="`foto-check-${idx}`"
+          style="position: relative; width: 96px; height: 96px;"
         >
-          <template #default>
-            <v-btn
-              icon
-              size="small"
-              color="red"
-              class="ma-2"
-              style="position: absolute; top: 0; right: 0; z-index: 2;"
-              @click.stop="removeImage"
-            >
-              <v-icon>mdi-close</v-icon>
-            </v-btn>
-          </template>
-        </v-img>
+          <v-img
+            :src="foto.url || foto.base64"
+            cover
+            class="rounded-lg foto-check-thumb"
+            width="96"
+            height="96"
+            @click="openPreview(foto.url || foto.base64)"
+          />
+          <v-btn
+            icon
+            size="x-small"
+            color="red"
+            style="position: absolute; top: 2px; right: 2px; z-index: 2;"
+            @click.stop="removeImage(idx)"
+          >
+            <v-icon size="14">mdi-close</v-icon>
+          </v-btn>
+        </div>
       </div>
     </div>
 
-    <v-textarea
-      v-if="props.observacion !== undefined"
-      v-model="localObs"
-      label="Comentario"
-      rows="2"
-      auto-grow
-      variant="outlined"
-      hide-details
-      class="bg-white"
-    />
+    <v-textarea v-if="props.observacion !== undefined" v-model="localObs" label="Comentario" rows="2" auto-grow
+      variant="outlined" hide-details class="bg-white" />
+
+    <v-dialog v-model="previewOpen" max-width="820">
+      <v-card class="preview-card">
+        <v-card-actions class="justify-end py-2">
+          <v-btn icon="mdi-close" variant="text" @click="previewOpen = false" />
+        </v-card-actions>
+        <v-card-text class="pt-0">
+          <v-img :src="previewSrc" max-height="70vh" contain class="rounded" />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue'
-import apiAxios from '@/services/api';
+import apiAxios from '@/services/api'
+import { useUserDetailStore } from '@/store/userDetail'
+
+const userDetailStore = useUserDetailStore()
 
 const props = defineProps({
   label: String,
@@ -105,6 +85,10 @@ const props = defineProps({
   options: {
     type: Array,
     default: () => []
+  },
+  bloquearFoto: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -114,15 +98,25 @@ const localObs = ref(props.observacion || '')
 const localLabel = ref(props.label || '')
 const fileInput = ref(null)
 const checkActivo = ref(props.modelValue || '')
+const previewOpen = ref(false)
+const previewSrc = ref('')
 
-watch(checkActivo, (val) => {
-  emit('update:modelValue', val)
-})
+// ✅ Tomamos el baseURL real de la API (Vue CLI + axios)
+const API_BASE = (apiAxios.defaults?.baseURL || '').replace(/\/$/, '')
+console.log('[PhotoCheck] API_BASE =', API_BASE)
+
+// watches
 watch(checkActivo, (val) => emit('update:modelValue', val))
 watch(localObs, (val) => emit('update:observacion', val))
 
 function triggerInput() {
   fileInput.value?.click()
+}
+
+function openPreview(src) {
+  if (!src) return
+  previewSrc.value = src
+  previewOpen.value = true
 }
 
 async function onFileChange(event) {
@@ -146,12 +140,18 @@ async function onFileChange(event) {
         const dataArchivo = await uploadFileFromBase64(compressed, file.name, file.type)
 
         if (dataArchivo?.archivo?.name_doc_interno) {
+          const interno = dataArchivo.archivo.name_doc_interno
+
           const nuevoObjeto = {
-            base64: '',
-            url: '/archivo/' + dataArchivo.archivo.name_doc_interno,
-            nombre: dataArchivo.archivo.name_doc_interno
+            // dejamos el base64 por si la URL falla / para vista inmediata
+            base64: compressed,
+            // 🔹 URL absoluta usando el mismo backend que apiAxios
+            url: `${API_BASE}/archivo/terracon/${interno}`,
+            nombre: interno
           }
-          emit('update:galeria', [nuevoObjeto])
+
+          console.log('[PhotoCheck] URL FINAL =', nuevoObjeto.url)
+          emit('update:galeria', [...(Array.isArray(props.galeria) ? props.galeria : []), nuevoObjeto])
         } else {
           console.error('No se pudo subir el archivo correctamente.')
         }
@@ -183,12 +183,12 @@ async function uploadFileFromBase64(base64Data, originalName, mimeType) {
   formData.append('mimetype', file.type)
   formData.append('name_doc_orig', file.name)
   formData.append('name_doc_interno', '')
-  formData.append('path_doc', '/u05/LeanDocs/')
-  formData.append('id_user', 1)
+  formData.append('path_doc', '/u05/LeanDocs/terracon/')
+  formData.append('id_user', userDetailStore.userDetail?.id_user || '')
   formData.append('estado', '1')
 
   try {
-    const response = await apiAxios.post('/archivo', formData, {
+    const response = await apiAxios.post('/archivo/imagen', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -200,7 +200,20 @@ async function uploadFileFromBase64(base64Data, originalName, mimeType) {
   }
 }
 
-function removeImage() {
-  emit('update:galeria', [])
+function removeImage(index) {
+  const current = Array.isArray(props.galeria) ? [...props.galeria] : []
+  if (index < 0 || index >= current.length) return
+  current.splice(index, 1)
+  emit('update:galeria', current)
 }
 </script>
+
+<style scoped>
+.foto-check-thumb {
+  cursor: zoom-in;
+}
+
+.preview-card {
+  border-radius: 12px;
+}
+</style>

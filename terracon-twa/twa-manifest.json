@@ -1,0 +1,51 @@
+{
+  "packageId": "cl.leanglobal.pwa_lg_terracon_dev.twa",
+  "host": "servidor.leanglobal.cl",
+  "name": "LEANSURVEY - TERRACON",
+  "launcherName": "LeanSurvey",
+  "display": "fullscreen",
+  "themeColor": "#4DBA87",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#000000",
+  "enableNotifications": true,
+  "startUrl": "/pwa-terracon-qa/",
+  "iconUrl": "https://servidor.leanglobal.cl/pwa-terracon-qa/img/icons/logoTerracon.png",
+  "maskableIconUrl": "https://servidor.leanglobal.cl/pwa-terracon-qa/img/icons/logoTerracon.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "d:\\SGajardo\\Google Drive\\Antigravity\\terracon-pwa\\terracon-twa\\android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "2.0.44",
+  "appVersionCode": 2044,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://servidor.leanglobal.cl/pwa-terracon-qa/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://servidor.leanglobal.cl/pwa-terracon-qa/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "2.0.44"
+}

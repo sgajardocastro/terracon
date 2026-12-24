@@ -2,14 +2,14 @@
   <div class="pa-0">
     <!-- Header visual auxiliar -->
     <div class="d-flex align-center justify-space-between mb-2">
-      <label class="text-caption font-weight-bold ml-1 text-secondary">Fotografías del Equipo</label>
+      <label class="text-caption font-weight-bold ml-1 text-secondary">Fotos y Videos del Equipo</label>
       <v-btn
         icon="mdi-camera"
         variant="text"
         density="comfortable"
         color="primary"
         :disabled="galeria.length >= maxFotos"
-        title="Agregar Foto"
+        title="Agregar Foto o Video"
         @click="triggerInput"
       />
     </div>
@@ -17,8 +17,8 @@
     <!-- Input Oculto -->
     <v-file-input
       ref="fileInput"
-      accept="image/*"
-      label="Seleccionar fotos"
+      accept="image/*,video/*"
+      label="Seleccionar fotos o videos"
       prepend-icon="mdi-camera"
       capture="environment"
       show-size
@@ -28,6 +28,23 @@
       class="d-none"
       @change="onFileChange"
     />
+
+    <div v-if="uploading" class="mb-2">
+      <v-progress-linear indeterminate color="primary" height="4" rounded />
+      <div class="text-caption text-primary mt-1">Subiendo archivo...</div>
+    </div>
+
+    <v-alert
+      v-if="uploadError"
+      type="error"
+      variant="tonal"
+      density="compact"
+      closable
+      class="mb-2 text-caption"
+      @click:close="uploadError = ''"
+    >
+      {{ uploadError }}
+    </v-alert>
 
     <!-- Galería -->
     <v-row dense>
@@ -41,9 +58,31 @@
           class="rounded-lg overflow-hidden"
           elevation="0"
           variant="outlined"
-          style="border-color: #e2e8f0;"
+          style="border-color: #e2e8f0; position: relative;"
         >
+          <template v-if="isVideoItem(image)">
+            <div
+              class="bg-grey-darken-3 d-flex align-center justify-center"
+              style="aspect-ratio: 1; cursor: pointer; position: relative;"
+              @click.stop="verFoto(image)"
+            >
+              <video
+                :src="image.url || image.base64"
+                muted
+                preload="metadata"
+                style="width: 100%; height: 100%; object-fit: cover;"
+              />
+              <v-icon
+                color="white"
+                size="32"
+                style="position: absolute; text-shadow: 0 0 6px rgba(0,0,0,0.6);"
+              >
+                mdi-play-circle
+              </v-icon>
+            </div>
+          </template>
           <v-img
+            v-else
             :src="image.url || image.base64"
             aspect-ratio="1"
             cover
@@ -61,18 +100,18 @@
                 />
               </div>
             </template>
-
-            <!-- Botón Eliminar -->
-            <v-btn
-              icon="mdi-close"
-              size="x-small"
-              color="white"
-              variant="flat"
-              class="ma-1"
-              style="position: absolute; top: 0; right: 0; z-index: 2; background-color: rgba(0,0,0,0.5);"
-              @click.stop="removeImage(index)"
-            />
           </v-img>
+
+          <!-- Botón Eliminar -->
+          <v-btn
+            icon="mdi-close"
+            size="x-small"
+            color="white"
+            variant="flat"
+            class="ma-1"
+            style="position: absolute; top: 0; right: 0; z-index: 2; background-color: rgba(0,0,0,0.5);"
+            @click.stop="removeImage(index)"
+          />
         </v-card>
       </v-col>
 
@@ -93,7 +132,7 @@
           >
             mdi-image-plus-outline
           </v-icon>
-          <span class="text-caption text-medium-emphasis">Agregar Fotos</span>
+          <span class="text-caption text-medium-emphasis">Agregar Fotos o Videos</span>
         </div>
       </v-col>
     </v-row>
@@ -132,7 +171,16 @@
           class="d-flex align-center justify-center pa-4"
           style="min-height: 300px; background-color: #121212;"
         >
+          <video
+            v-if="isVideoItem(itemVisor)"
+            :src="urlVisor"
+            controls
+            autoplay
+            style="max-height: 75vh; max-width: 100%;"
+            class="rounded-lg"
+          />
           <v-img
+            v-else
             :src="urlVisor"
             max-height="75vh"
             contain
@@ -156,7 +204,8 @@
 <script setup>
 import { ref } from 'vue'
 import api from '@/services/api';
-import { useUserDetailStore } from "@/stores/userDetail";
+import { useUserDetailStore } from '@/store/userDetail';
+import { isVideoItem } from '@/utils/mediaType';
 
 const userDetailStore = useUserDetailStore();
 
@@ -180,30 +229,68 @@ const emit = defineEmits(['update:galeria'])
 const fileInput = ref(null)
 const dialogVisor = ref(false)
 const urlVisor = ref('')
+const itemVisor = ref(null)
+const uploading = ref(false)
+const uploadError = ref('')
+
+function isVideoFile(file) {
+    if (!file) return false
+    const mime = String(file.type || '').toLowerCase()
+    if (mime.startsWith('video/')) return true
+    const name = String(file.name || '').toLowerCase()
+    return /\.(mp4|mov|webm|ogg|m4v|3gp|avi|mkv)$/i.test(name)
+}
 
 function verFoto(image) {
     const url = image.url || image.base64
     if (url) {
         urlVisor.value = url
+        itemVisor.value = image
         dialogVisor.value = true
     }
 }
 
 async function onFileChange(event) {
-    const files = event.target.files
-    if (!files || files.length === 0) return
+    const files = event?.target?.files ? Array.from(event.target.files) : []
+    if (!files.length) return
 
-    // Procesar cada archivo seleccionado
-    for (const file of files) {
-        if (props.galeria.length >= props.maxFotos) break // Respetar límite
+    uploading.value = true
+    uploadError.value = ''
+    try {
+        // Procesar cada archivo seleccionado
+        for (const file of files) {
+            if (props.galeria.length >= props.maxFotos) break // Respetar límite
 
-        if (file.type.startsWith('image/')) {
-            await processAndUpload(file)
+            if (isVideoFile(file)) {
+                await uploadVideo(file)
+            } else if (String(file.type || '').startsWith('image/')) {
+                await processAndUpload(file)
+            }
         }
+    } finally {
+        uploading.value = false
+        if (event?.target) event.target.value = ''
     }
+}
 
-    // Limpiar input para permitir seleccionar el mismo archivo nuevamente si se desea
-    event.target.value = ''
+function agregarAGaleria(dataArchivo, file) {
+    if (dataArchivo && dataArchivo.archivo) {
+        const baseUrl = (
+            process?.env?.VUE_APP_API_BASE_URL ||
+            api?.defaults?.baseURL ||
+            ''
+        ).replace(/\/$/, '')
+        const nuevoObjeto = {
+            id_doc: dataArchivo.archivo.id_doc,
+            url: `${baseUrl}/archivo/terracon/${dataArchivo.archivo.name_doc_interno}`, // Usar URL completa del servidor
+            nombre: dataArchivo.archivo.name_doc_interno || file.name,
+            mimetype: file.type || (isVideoFile(file) ? 'video/mp4' : 'image/jpeg'),
+            tipo_doc: isVideoFile(file) ? 'EQUIPO_VIDEO' : 'EQUIPO_FOTO',
+        }
+        emit('update:galeria', [...props.galeria, nuevoObjeto])
+    } else {
+        uploadError.value = `No se pudo subir "${file?.name || 'el archivo'}". Verifica tu conexión o el tamaño del archivo.`
+    }
 }
 
 function processAndUpload(file) {
@@ -226,22 +313,19 @@ function processAndUpload(file) {
 
                 // Subir al servidor
                 const dataArchivo = await uploadFileFromBase64(compressedDataUrl, file.name, file.type)
-
-                if (dataArchivo && dataArchivo.archivo) {
-                    const baseUrl = import.meta.env.VITE_API_BASE_URL;
-                    const nuevoObjeto = {
-                        id_doc: dataArchivo.archivo.id_doc,
-                        url: `${baseUrl}/archivo/terracon/${dataArchivo.archivo.name_doc_interno}`, // Usar URL completa del servidor
-                        nombre: dataArchivo.archivo.name_doc_interno || file.name,
-                    }
-                    emit('update:galeria', [...props.galeria, nuevoObjeto])
-                }
+                agregarAGaleria(dataArchivo, file)
                 resolve()
             }
             img.src = e.target.result
         }
         reader.readAsDataURL(file)
     })
+}
+
+async function uploadVideo(file) {
+    // Los videos se suben directo, sin pasar por el canvas de compresión (solo aplica a imágenes)
+    const dataArchivo = await enviarArchivo(file, 'EQUIPO_VIDEO')
+    agregarAGaleria(dataArchivo, file)
 }
 
 
@@ -268,10 +352,13 @@ function base64ToFile(base64, filename, mime) {
 
 async function uploadFileFromBase64(base64Data, originalName, mimeType) {
     const file = base64ToFile(base64Data, originalName, mimeType)
+    return enviarArchivo(file, 'EQUIPO_FOTO')
+}
 
+async function enviarArchivo(file, tipoDoc) {
     const formData = new FormData()
     formData.append('archivo', file)
-    formData.append('tipo_doc', 'EQUIPO_FOTO') // Distinguir tipo
+    formData.append('tipo_doc', tipoDoc) // Distinguir tipo
     formData.append('mimetype', file.type)
     formData.append('name_doc_orig', file.name)
     formData.append('name_doc_interno', '')
@@ -285,10 +372,10 @@ async function uploadFileFromBase64(base64Data, originalName, mimeType) {
                 'Content-Type': 'multipart/form-data',
             },
         })
-        console.log('Foto equipo subida:', response.data)
+        console.log('Archivo equipo subido:', response.data)
         return response.data;
     } catch (error) {
-        console.error('Error al subir foto:', error)
+        console.error('Error al subir archivo:', error)
         return null;
     }
 }

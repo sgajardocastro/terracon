@@ -1,0 +1,28 @@
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const dir = path.join(__dirname, '../ENAP/gestion/diseno');
+let h = fs.readFileSync(path.join(dir, 'PPD_Diseno_Propuesta_v4.html'), 'utf8');
+const inj = `<script>try{
+ const r=[];
+ NAV=0;renderHome();r.push('h0='+$('hbody').innerHTML.length);
+ NAV=1;renderHome();r.push('h1='+$('hbody').innerHTML.length);
+ NAV=2;renderHome();r.push('h2='+$('hbody').innerHTML.length);
+ r.push('states='+DAYS.map(d=>dayState(d)[0]).join(''));
+ const pi=DAYS.findIndex(d=>dayState(d)==='pending');
+ openDay(pi);r.push('inhome='+$('scr').classList.contains('inhome'));r.push('top='+$('pt_h').textContent);
+ r.push('errs='+validate().errs.length+' warns='+validate().warns.length);
+ const sg=DAYS.find(d=>dayState(d)==='signed');
+ const bak=S;S=sg.snap;const html=buildPdf({folio:folioOf(sg.d),fechaDoc:'a',fechaOp:fDate(sg.d),fes:'F',firmaFecha:'f',sigLat:'1',sigLon:'2',sigAcc:3,hash:'h',obs:''});S=bak;
+ r.push('pdf='+html.length+' op='+html.includes(fDate(sg.d)));
+ goHome();r.push('home2='+$('scr').classList.contains('inhome'));
+ document.title='OK '+r.join(' ');
+}catch(e){document.title='ERR '+e.message+' '+(e.stack||'').split('\\n')[1]}</script>`;
+const i = h.lastIndexOf('</body>');
+const t = path.join(dir, '_t4.html');
+fs.writeFileSync(t, h.slice(0, i) + inj + h.slice(i), 'utf8');
+const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const out = execFileSync(edge, ['--headless=new', '--disable-gpu', '--user-data-dir=' + path.join(require('os').tmpdir(), 'edge_t4'), '--virtual-time-budget=3000', '--dump-dom', 'file:///' + t.replace(/\\/g, '/').replace(/ /g, '%20')], { timeout: 40000, encoding: 'utf8' });
+const m = out.match(/<title>([^<]*)<\/title>/);
+console.log(m ? m[1] : 'sin titulo');
+fs.unlinkSync(t);

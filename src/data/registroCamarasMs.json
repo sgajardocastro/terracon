@@ -17,7 +17,7 @@
       "CCM",
       "MAAMB",
       "QCC",
-      "SFDOM"
+      "SFM"
     ],
     "lineas": [
       "LPG",
@@ -1429,289 +1429,289 @@
     {
       "id": "cam-084",
       "item": 84,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "00+000",
       "pkKm": 0,
       "nombreCamara": "Antivero Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "00+000",
         "nombreCamara": "ANTIVERO SUR",
-        "search": "SFDOM PL 00+000 ANTIVERO SUR"
+        "search": "SFM PL 00+000 ANTIVERO SUR"
       }
     },
     {
       "id": "cam-085",
       "item": 85,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "103+170",
       "pkKm": 103.17,
       "nombreCamara": "Maipo Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "103+170",
         "nombreCamara": "MAIPO SUR",
-        "search": "SFDOM PL 103+170 MAIPO SUR"
+        "search": "SFM PL 103+170 MAIPO SUR"
       }
     },
     {
       "id": "cam-086",
       "item": 86,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "110+000",
       "pkKm": 110,
       "nombreCamara": "Lonquen Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "110+000",
         "nombreCamara": "LONQUEN SUR",
-        "search": "SFDOM PL 110+000 LONQUEN SUR"
+        "search": "SFM PL 110+000 LONQUEN SUR"
       }
     },
     {
       "id": "cam-087",
       "item": 87,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "75+000",
       "pkKm": 75,
       "nombreCamara": "San Fco. De Mostazal",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "75+000",
         "nombreCamara": "SAN FCO. DE MOSTAZAL",
-        "search": "SFDOM PL 75+000 SAN FCO. DE MOSTAZAL"
+        "search": "SFM PL 75+000 SAN FCO. DE MOSTAZAL"
       }
     },
     {
       "id": "cam-088",
       "item": 88,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "64+900",
       "pkKm": 64.9,
       "nombreCamara": "Cuarta Hijuelas",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "64+900",
         "nombreCamara": "CUARTA HIJUELAS",
-        "search": "SFDOM PL 64+900 CUARTA HIJUELAS"
+        "search": "SFM PL 64+900 CUARTA HIJUELAS"
       }
     },
     {
       "id": "cam-089",
       "item": 89,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "122+300",
       "pkKm": 122.3,
       "nombreCamara": "Lonquen Norte",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "122+300",
         "nombreCamara": "LONQUEN NORTE",
-        "search": "SFDOM PL 122+300 LONQUEN NORTE"
+        "search": "SFM PL 122+300 LONQUEN NORTE"
       }
     },
     {
       "id": "cam-090",
       "item": 90,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "52+300",
       "pkKm": 52.3,
       "nombreCamara": "Cachapoal Norte",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "52+300",
         "nombreCamara": "CACHAPOAL NORTE",
-        "search": "SFDOM PL 52+300 CACHAPOAL NORTE"
+        "search": "SFM PL 52+300 CACHAPOAL NORTE"
       }
     },
     {
       "id": "cam-091",
       "item": 91,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "92+600",
       "pkKm": 92.6,
       "nombreCamara": "Champa",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "92+600",
         "nombreCamara": "CHAMPA",
-        "search": "SFDOM PL 92+600 CHAMPA"
+        "search": "SFM PL 92+600 CHAMPA"
       }
     },
     {
       "id": "cam-092",
       "item": 92,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "85+040",
       "pkKm": 85.04,
       "nombreCamara": "Aguila Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "85+040",
         "nombreCamara": "AGUILA SUR",
-        "search": "SFDOM PL 85+040 AGUILA SUR"
+        "search": "SFM PL 85+040 AGUILA SUR"
       }
     },
     {
       "id": "cam-093",
       "item": 93,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "49+350",
       "pkKm": 49.35,
       "nombreCamara": "Cachapoal Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "49+350",
         "nombreCamara": "CACHAPOAL SUR",
-        "search": "SFDOM PL 49+350 CACHAPOAL SUR"
+        "search": "SFM PL 49+350 CACHAPOAL SUR"
       }
     },
     {
       "id": "cam-094",
       "item": 94,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "38+000",
       "pkKm": 38,
       "nombreCamara": "California",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "38+000",
         "nombreCamara": "CALIFORNIA",
-        "search": "SFDOM PL 38+000 CALIFORNIA"
+        "search": "SFM PL 38+000 CALIFORNIA"
       }
     },
     {
       "id": "cam-095",
       "item": 95,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "25+360",
       "pkKm": 25.36,
       "nombreCamara": "Rio Claro Norte",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "25+360",
         "nombreCamara": "RIO CLARO NORTE",
-        "search": "SFDOM PL 25+360 RIO CLARO NORTE"
+        "search": "SFM PL 25+360 RIO CLARO NORTE"
       }
     },
     {
       "id": "cam-096",
       "item": 96,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "24+530",
       "pkKm": 24.53,
       "nombreCamara": "Rio Claro Sur",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "24+530",
         "nombreCamara": "RIO CLARO SUR",
-        "search": "SFDOM PL 24+530 RIO CLARO SUR"
+        "search": "SFM PL 24+530 RIO CLARO SUR"
       }
     },
     {
       "id": "cam-097",
       "item": 97,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "16+800",
       "pkKm": 16.8,
       "nombreCamara": "Pelequen",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "16+800",
         "nombreCamara": "PELEQUEN",
-        "search": "SFDOM PL 16+800 PELEQUEN"
+        "search": "SFM PL 16+800 PELEQUEN"
       }
     },
     {
       "id": "cam-098",
       "item": 98,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "1+400",
       "pkKm": 1.4,
       "nombreCamara": "Antivero Norte",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "1+400",
         "nombreCamara": "ANTIVERO NORTE",
-        "search": "SFDOM PL 1+400 ANTIVERO NORTE"
+        "search": "SFM PL 1+400 ANTIVERO NORTE"
       }
     },
     {
       "id": "cam-099",
       "item": 99,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "00+050",
       "pkKm": 0.05,
       "nombreCamara": "Derivacion COMAP",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "00+050",
         "nombreCamara": "DERIVACION COMAP",
-        "search": "SFDOM PL 00+050 DERIVACION COMAP"
+        "search": "SFM PL 00+050 DERIVACION COMAP"
       }
     },
     {
       "id": "cam-100",
       "item": 100,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "134+100",
       "pkKm": 134.1,
       "nombreCamara": "Interior COPEC Maipú",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "134+100",
         "nombreCamara": "INTERIOR COPEC MAIPU",
-        "search": "SFDOM PL 134+100 INTERIOR COPEC MAIPU"
+        "search": "SFM PL 134+100 INTERIOR COPEC MAIPU"
       }
     },
     {
       "id": "cam-101",
       "item": 101,
-      "oleoducto": "SFDOM",
+      "oleoducto": "SFM",
       "linea": "PL",
       "pk": "105+160",
       "pkKm": 105.16,
       "nombreCamara": "Maipo Norte",
       "keys": {
-        "oleoducto": "SFDOM",
+        "oleoducto": "SFM",
         "linea": "PL",
         "pk": "105+160",
         "nombreCamara": "MAIPO NORTE",
-        "search": "SFDOM PL 105+160 MAIPO NORTE"
+        "search": "SFM PL 105+160 MAIPO NORTE"
       }
     }
   ],
@@ -1806,7 +1806,7 @@
         "cam-082",
         "cam-083"
       ],
-      "SFDOM": [
+      "SFM": [
         "cam-084",
         "cam-085",
         "cam-086",
@@ -2279,7 +2279,7 @@
         "cam-082",
         "cam-083"
       ],
-      "SFDOM::PL": [
+      "SFM::PL": [
         "cam-084",
         "cam-085",
         "cam-086",

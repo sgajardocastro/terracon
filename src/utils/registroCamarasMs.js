@@ -13,6 +13,7 @@ const normalizePkText = (value) => normalizeCamaraFilterKey(value).replace(/\s+/
 
 const getRecordByIdMap = () => {
   if (!getRecordByIdMap.cache) {
+    console.log('[PPD2] getRecordByIdMap - total records in JSON:', registroCamarasMs.records?.length)
     getRecordByIdMap.cache = new Map(
       registroCamarasMs.records.map((record) => [record.id, record])
     )
@@ -62,11 +63,16 @@ export const filterRegistroCamarasMs = ({
     .map((id) => byId.get(id))
     .filter(Boolean)
 
-  const start = Number(pkStart)
-  const end = Number(pkEnd)
-  if (Number.isFinite(start) || Number.isFinite(end)) {
-    const min = Number.isFinite(start) ? start : -Infinity
-    const max = Number.isFinite(end) ? end : Infinity
+  console.log('[PPD2] filterRegistroCamarasMs - oleoducto:', oleoducto, 'linea:', linea, 'ids found:', ids?.length, 'records found:', records?.length)
+  if (records.length > 0) {
+    console.log('[PPD2] filterRegistroCamarasMs - first record sample:', JSON.stringify(records[0]))
+  }
+
+  const hasStart = pkStart !== null && pkStart !== undefined && pkStart !== ''
+  const hasEnd = pkEnd !== null && pkEnd !== undefined && pkEnd !== ''
+  if (hasStart || hasEnd) {
+    const min = hasStart ? Number(pkStart) : -Infinity
+    const max = hasEnd ? Number(pkEnd) : Infinity
     records = records.filter((record) =>
       Number.isFinite(record.pkKm) && record.pkKm >= min && record.pkKm <= max
     )

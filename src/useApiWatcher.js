@@ -1,6 +1,6 @@
 // useApiWatcher.js
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import apiAxios from '@/services/api';
+import axios from 'axios'
 
 /**
  * Vigila una URL de API y notifica cuando hay cambios.
@@ -16,7 +16,7 @@ export function useApiWatcher({
   maxIntervalMs = 60000,       // tope de backoff
   backoffFactor = 2,           // multiplicador del backoff
   immediate = true,            // dispara al montar
-  axiosInstance = apiAxios,
+  axiosInstance = axios,
   computeHash = (data) => JSON.stringify(data), // comparar por contenido si no hay ETag/Last-Modified
   enabled = true,              // permite encender/apagar desde fuera
 } = {}) {

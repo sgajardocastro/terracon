@@ -400,17 +400,36 @@
                       location="top"
                     >
                       <template #activator="{ props: tip }">
-                        <v-chip
+                        <div
                           v-bind="tip"
-                          size="x-small"
-                          variant="flat"
-                          class="font-weight-bold"
-                          :style="getEstadoChipStyle(getEstadoInternoConexion(item))"
+                          class="d-inline-flex align-center ga-1 cursor-pointer"
+                          @click.stop="abrirModalHistorialEstado(item)"
                         >
-                          {{ getEstadoUiLabel(getEstadoInternoConexion(item)) }}
-                        </v-chip>
+                          <v-chip
+                            size="x-small"
+                            variant="flat"
+                            class="font-weight-bold"
+                            :style="getEstadoChipStyle(getEstadoInternoConexion(item))"
+                          >
+                            {{ getEstadoUiLabel(getEstadoInternoConexion(item)) }}
+                          </v-chip>
+                          <v-icon
+                            size="13"
+                            color="blue-grey-darken-1"
+                          >
+                            mdi-history
+                          </v-icon>
+                        </div>
                       </template>
-                      <span>{{ getEstadoInternoConexion(item) }}</span>
+                      <div class="text-caption">
+                        <div class="font-weight-bold">
+                          Estado: {{ getEstadoUiLabel(getEstadoInternoConexion(item)) }}
+                        </div>
+                        <div>{{ getUltimoCambioEstadoTooltip(item) }}</div>
+                        <div class="text-grey-lighten-2 mt-1">
+                          Clic para ver historial completo
+                        </div>
+                      </div>
                     </v-tooltip>
                     <span
                       v-else
@@ -926,7 +945,14 @@
               class="rounded-lg overflow-hidden"
               width="200"
             >
+              <video
+                v-if="isVideoItem(foto)"
+                :src="foto.url"
+                controls
+                style="width: 100%; height: 200px; object-fit: cover; display: block; background: #000;"
+              />
               <a
+                v-else
                 :href="foto.url"
                 target="_blank"
               >
@@ -1050,8 +1076,8 @@
                       <v-select
                         v-else
                         v-model="flujo.id_user"
-                        :label="`Usuario (${flujo.name_rol})`"
-                        :items="usuariosPorRol(flujo.name_rol)"
+                        :label="flujo.cargo ? `Usuario (Cargo: ${flujo.cargo})` : `Usuario (${flujo.name_rol || 'Sin Rol'})`"
+                        :items="usuariosPorPaso(flujo)"
                         item-title="nombre_user"
                         item-value="id_user"
                         density="compact"
@@ -1681,9 +1707,9 @@
                         Estado
                       </v-list-item-title>
                       <v-list-item-subtitle class="text-body-2 pt-1">
-                        <!-- EDITABLE -->
+                        <!-- EDITABLE (Solo CNX-TRC-ADMIN, CNX-TRC-GTE, CNX-TRC-PLAN, CNX-TRC-XADMIN) -->
                         <div
-                          v-if="canEditAsignacionSupervisor"
+                          v-if="canEditEstadoConexion"
                           class="d-flex align-center"
                         >
                           <v-select
@@ -1713,23 +1739,48 @@
                             icon
                             size="x-small"
                             variant="flat"
+                            class="mr-1"
                             title="Guardar"
                             @click="updateEstado(detallePadre, detallePadre.estado_srv)"
                           >
                             <v-icon>mdi-content-save</v-icon>
                           </v-btn>
+                          <v-btn
+                            color="blue-grey-darken-1"
+                            icon
+                            size="x-small"
+                            variant="tonal"
+                            title="Ver historial de cambios de estado"
+                            @click="abrirModalHistorialEstado(detallePadre)"
+                          >
+                            <v-icon>mdi-history</v-icon>
+                          </v-btn>
                         </div>
 
                         <!-- READONLY -->
-                        <v-chip
+                        <div
                           v-else
-                          size="x-small"
-                          variant="flat"
-                          class="font-weight-bold"
-                          :style="getEstadoChipStyle(getEstadoInternoConexion(detallePadre))"
+                          class="d-inline-flex align-center ga-1"
                         >
-                          {{ getEstadoUiLabel(getEstadoInternoConexion(detallePadre)) }}
-                        </v-chip>
+                          <v-chip
+                            size="x-small"
+                            variant="flat"
+                            class="font-weight-bold"
+                            :style="getEstadoChipStyle(getEstadoInternoConexion(detallePadre))"
+                          >
+                            {{ getEstadoUiLabel(getEstadoInternoConexion(detallePadre)) }}
+                          </v-chip>
+                          <v-btn
+                            color="blue-grey-darken-1"
+                            icon
+                            size="x-small"
+                            variant="text"
+                            title="Ver historial de cambios de estado"
+                            @click="abrirModalHistorialEstado(detallePadre)"
+                          >
+                            <v-icon size="16">mdi-history</v-icon>
+                          </v-btn>
+                        </div>
                       </v-list-item-subtitle>
                     </v-list-item>
 
@@ -2079,12 +2130,12 @@
                               v-if="['CHARLA', 'ATS', 'T. ALTURA'].includes(info.key) && Array.isArray(detallePadre?.evidenciaHijo?.[info.key]) && detallePadre.evidenciaHijo[info.key].length"
                               class="d-flex align-center ga-2 mt-2"
                             >
-                              <v-img
-                                :src="toAbsolutePhotoUrl(detallePadre.evidenciaHijo[info.key][0]?.url || detallePadre.evidenciaHijo[info.key][0]?.base64 || detallePadre.evidenciaHijo[info.key][0]?.src || '')"
-                                width="84"
-                                height="64"
-                                cover
-                                class="rounded border cursor-pointer"
+                              <GaleriaMediaThumb
+                                :item="detallePadre.evidenciaHijo[info.key][0]"
+                                :url="toAbsolutePhotoUrl(detallePadre.evidenciaHijo[info.key][0]?.url || detallePadre.evidenciaHijo[info.key][0]?.base64 || detallePadre.evidenciaHijo[info.key][0]?.src || '')"
+                                :width="84"
+                                :height="64"
+                                thumb-class="rounded border cursor-pointer"
                                 @click="abrirGaleriaFotos(detallePadre.evidenciaHijo[info.key])"
                               />
                               <span class="text-caption text-medium-emphasis">
@@ -2116,12 +2167,12 @@
                               v-if="['CHARLA', 'ATS', 'T. ALTURA'].includes(info.key) && Array.isArray(detallePadre?.evidenciaHijo?.[info.key]) && detallePadre.evidenciaHijo[info.key].length"
                               class="d-flex align-center ga-2 mt-2"
                             >
-                              <v-img
-                                :src="toAbsolutePhotoUrl(detallePadre.evidenciaHijo[info.key][0]?.url || detallePadre.evidenciaHijo[info.key][0]?.base64 || detallePadre.evidenciaHijo[info.key][0]?.src || '')"
-                                width="84"
-                                height="64"
-                                cover
-                                class="rounded border cursor-pointer"
+                              <GaleriaMediaThumb
+                                :item="detallePadre.evidenciaHijo[info.key][0]"
+                                :url="toAbsolutePhotoUrl(detallePadre.evidenciaHijo[info.key][0]?.url || detallePadre.evidenciaHijo[info.key][0]?.base64 || detallePadre.evidenciaHijo[info.key][0]?.src || '')"
+                                :width="84"
+                                :height="64"
+                                thumb-class="rounded border cursor-pointer"
                                 @click="abrirGaleriaFotos(detallePadre.evidenciaHijo[info.key])"
                               />
                               <span class="text-caption text-medium-emphasis">
@@ -2329,14 +2380,14 @@
                                   v-else-if="Array.isArray(ev.galeria) && ev.galeria.length"
                                   class="d-flex flex-wrap ga-2"
                                 >
-                                  <v-img
+                                  <GaleriaMediaThumb
                                     v-for="(foto, fotoIdx) in ev.galeria"
                                     :key="`sup-evento-foto-${evIdx}-${fotoIdx}`"
-                                    :src="toAbsolutePhotoUrl(foto?.url || foto?.base64 || foto?.src || '')"
-                                    width="84"
-                                    height="64"
-                                    cover
-                                    class="rounded border cursor-pointer"
+                                    :item="foto"
+                                    :url="toAbsolutePhotoUrl(foto?.url || foto?.base64 || foto?.src || '')"
+                                    :width="84"
+                                    :height="64"
+                                    thumb-class="rounded border cursor-pointer"
                                     @click="abrirGaleriaFotos(ev.galeria)"
                                   />
                                 </div>
@@ -2641,12 +2692,11 @@
                                 target="_blank"
                                 class="d-block cursor-pointer"
                               >
-                                <v-img
-                                  :src="foto.url"
-                                  width="70"
-                                  height="70"
-                                  cover
-                                  class="rounded bg-grey-lighten-3 border shadow-sm"
+                                <GaleriaMediaThumb
+                                  :item="foto"
+                                  :width="70"
+                                  :height="70"
+                                  thumb-class="rounded bg-grey-lighten-3 border shadow-sm"
                                 />
                               </a>
                             </div>
@@ -2759,12 +2809,11 @@
                                       target="_blank"
                                       class="d-block"
                                     >
-                                      <v-img
-                                        :src="foto.url"
-                                        width="50"
-                                        height="50"
-                                        cover
-                                        class="rounded bg-grey-lighten-3 border"
+                                      <GaleriaMediaThumb
+                                        :item="foto"
+                                        :width="50"
+                                        :height="50"
+                                        thumb-class="rounded bg-grey-lighten-3 border"
                                       />
                                     </a>
                                   </div>
@@ -3207,6 +3256,219 @@
       </v-card>
     </v-dialog>
 
+    <!-- MODAL HISTORIAL DE CAMBIOS DE ESTADO -->
+    <v-dialog
+      v-model="dialogHistorialEstado"
+      max-width="820"
+    >
+      <v-card
+        v-if="historialEstadoItem"
+        class="rounded-lg overflow-hidden"
+      >
+        <v-toolbar
+          color="primary"
+          density="compact"
+          class="px-3 text-white"
+        >
+          <v-icon
+            start
+            size="20"
+          >
+            mdi-history
+          </v-icon>
+          <v-toolbar-title class="text-subtitle-2 font-weight-bold">
+            Trazabilidad de Estado — Orden {{ historialEstadoItem.orden || historialEstadoItem.id_survey }}
+          </v-toolbar-title>
+          <v-spacer />
+          <v-btn
+            icon
+            variant="text"
+            size="small"
+            color="white"
+            @click="dialogHistorialEstado = false"
+          >
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-toolbar>
+
+        <v-card-text class="pa-4 bg-grey-lighten-5">
+          <v-card
+            variant="outlined"
+            class="pa-3 mb-3 bg-white"
+            style="border-color: #e2e8f0; border-radius: 8px;"
+          >
+            <v-row dense>
+              <v-col
+                cols="12"
+                md="7"
+              >
+                <div class="text-caption text-medium-emphasis">
+                  Dirección y Comuna
+                </div>
+                <div class="text-body-2 font-weight-bold text-high-emphasis">
+                  {{ historialEstadoItem.direccion_comuna || '—' }}
+                </div>
+              </v-col>
+              <v-col
+                cols="6"
+                md="2"
+              >
+                <div class="text-caption text-medium-emphasis">
+                  Hora Llegada T.
+                </div>
+                <div class="text-body-2 font-weight-bold">
+                  {{ formatGenericDisplay(historialEstadoItem.hora_llegada_tecnico) }}
+                </div>
+              </v-col>
+              <v-col
+                cols="6"
+                md="3"
+              >
+                <div class="text-caption text-medium-emphasis">
+                  Estado Actual
+                </div>
+                <div class="mt-1">
+                  <v-chip
+                    size="x-small"
+                    variant="flat"
+                    class="font-weight-bold"
+                    :style="getEstadoChipStyle(historialEstadoItem.estado_actual)"
+                  >
+                    {{ getEstadoUiLabel(historialEstadoItem.estado_actual) }}
+                  </v-chip>
+                </div>
+              </v-col>
+              <v-col
+                cols="6"
+                md="6"
+                class="mt-1"
+              >
+                <div class="text-caption text-medium-emphasis">
+                  Supervisor Terracon Asignado
+                </div>
+                <div class="text-caption font-weight-bold">
+                  {{ historialEstadoItem.nombre_supervisor || '—' }}
+                </div>
+              </v-col>
+              <v-col
+                cols="6"
+                md="6"
+                class="mt-1"
+              >
+                <div class="text-caption text-medium-emphasis">
+                  Técnico Asignado
+                </div>
+                <div class="text-caption font-weight-bold">
+                  {{ historialEstadoItem.nombre_tecnico || '—' }}
+                </div>
+              </v-col>
+            </v-row>
+          </v-card>
+
+          <v-alert
+            v-if="historialEstadoItem.alertaSinLlegada"
+            type="warning"
+            variant="tonal"
+            density="compact"
+            class="mb-3 text-caption"
+          >
+            <strong>Nota de Auditoría:</strong> {{ historialEstadoItem.alertaSinLlegada }}
+          </v-alert>
+
+          <v-card
+            variant="outlined"
+            class="bg-white"
+            style="border-color: #e2e8f0; border-radius: 8px; overflow: hidden;"
+          >
+            <v-table
+              density="compact"
+              class="text-caption"
+            >
+              <thead>
+                <tr class="bg-grey-lighten-4">
+                  <th class="font-weight-bold">
+                    FECHA / HORA
+                  </th>
+                  <th class="font-weight-bold">
+                    ESTADO
+                  </th>
+                  <th class="font-weight-bold">
+                    USUARIO RESPONSABLE
+                  </th>
+                  <th class="font-weight-bold">
+                    ORIGEN
+                  </th>
+                  <th class="font-weight-bold">
+                    ACCIÓN / DETALLE
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(ev, idx) in historialEstadoItem.eventos"
+                  :key="'hist-est-' + idx"
+                >
+                  <td class="text-no-wrap font-weight-medium">
+                    {{ formatDateTimeDisplay(ev.fecha_hora) }}
+                  </td>
+                  <td class="text-no-wrap">
+                    <template v-if="ev.estado_anterior && ev.estado_anterior !== ev.estado_nuevo">
+                      <span class="text-medium-emphasis">{{ getEstadoUiLabel(ev.estado_anterior) }}</span>
+                      <v-icon
+                        size="12"
+                        class="mx-1"
+                      >
+                        mdi-arrow-right
+                      </v-icon>
+                    </template>
+                    <v-chip
+                      size="x-small"
+                      variant="flat"
+                      class="font-weight-bold"
+                      :style="getEstadoChipStyle(ev.estado_nuevo)"
+                    >
+                      {{ getEstadoUiLabel(ev.estado_nuevo) }}
+                    </v-chip>
+                  </td>
+                  <td class="font-weight-bold">
+                    {{ ev.usuario || '—' }}
+                    <span
+                      v-if="ev.rol"
+                      class="text-medium-emphasis font-weight-regular"
+                    >({{ ev.rol }})</span>
+                  </td>
+                  <td>
+                    <v-chip
+                      size="x-small"
+                      variant="tonal"
+                      :color="ev.origen?.includes('Supervisor') ? 'indigo' : ev.origen?.includes('Técnico') ? 'teal' : 'blue-grey'"
+                    >
+                      {{ ev.origen || 'Sistema' }}
+                    </v-chip>
+                  </td>
+                  <td>
+                    {{ ev.detalle || '—' }}
+                  </td>
+                </tr>
+              </tbody>
+            </v-table>
+          </v-card>
+        </v-card-text>
+
+        <v-divider />
+        <v-card-actions class="pa-3 bg-white justify-end">
+          <v-btn
+            color="primary"
+            variant="flat"
+            size="small"
+            @click="dialogHistorialEstado = false"
+          >
+            Cerrar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
     <v-snackbar
       v-model="snackbar.open"
       :color="snackbar.color"
@@ -3233,8 +3495,10 @@ import { onMounted, ref, computed, onActivated, watch, nextTick, onBeforeUnmount
 import apiAxios from '@/services/api'
 import { useUserDetailStore } from "@/stores/userDetail"
 import FotoCaptureConexion from '@/components/conexion/FotoCaptureConexion.vue'
+import GaleriaMediaThumb from '@/components/conexion/GaleriaMediaThumb.vue'
 import JSZip from 'jszip'
 import { saveAs } from 'file-saver'
+import { isVideoItem } from '@/utils/mediaType'
 
 const userDetailStore = useUserDetailStore()
 const API_BASE_URL =
@@ -6226,8 +6490,39 @@ const usuariosFlowOrdenados = computed(() =>
   )
 )
 
-function usuariosPorRol(rolName) {
-  if (rolName === 'FES_DIRECTA') return usuariosFlowOrdenados.value
+function getUserCargo(u) {
+  if (!u) return null
+  if (u.cargo) return String(u.cargo).trim()
+  if (u.json_data) {
+    try {
+      const parsed = typeof u.json_data === 'string' ? JSON.parse(u.json_data) : u.json_data
+      return parsed?.cargo ? String(parsed.cargo).trim() : null
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+function usuariosPorPaso(step) {
+  if (!step) return usuariosFlowOrdenados.value
+  const esPorCargo = (step.flag_cargo || !!step.cargo) && !!String(step.cargo || '').trim()
+  if (esPorCargo) {
+    const targetCargo = normalize(step.cargo)
+    const filtrados = usuariosFlowOrdenados.value.filter(u => {
+      const userCargo = getUserCargo(u)
+      return userCargo && normalize(userCargo) === targetCargo
+    })
+    return filtrados.length > 0 ? filtrados : usuariosFlowOrdenados.value
+  }
+  return usuariosPorRol(step.name_rol)
+}
+
+function usuariosPorRol(rolName, step = null) {
+  if (step && (step.flag_cargo || !!step.cargo) && !!String(step.cargo || '').trim()) {
+    return usuariosPorPaso(step)
+  }
+  if (!rolName || rolName === 'FES_DIRECTA') return usuariosFlowOrdenados.value
   const rolId = rolNameToId.value[rolName]
   if (!rolId) return []
   const ids = usersByRolId.value.get(rolId)
@@ -6494,8 +6789,10 @@ async function fetchConexionRowsBase({ fechaDesde, fechaHasta, clienteId, proyec
     try {
       const respV4 = await apiAxios.get(`/servicio/leanglobal/procesosSurveyV4?${params.toString()}`)
       const rowsV4 = Array.isArray(respV4?.data?.datos) ? respV4.data.datos : []
-      conexionSurveyServiceInUse.value = 'V4'
-      return rowsV4
+      if (rowsV4.length > 0) {
+        conexionSurveyServiceInUse.value = 'V4'
+        return rowsV4
+      }
     } catch (err) {
       console.warn('[CONEXION][V4] fallback a V3 por error:', err?.response?.status || err?.message || err)
     }
@@ -7667,6 +7964,32 @@ function getCurrentUserRoleNames() {
   ))
 }
 
+const ALLOWED_ESTADO_EDIT_ROLES = new Set([
+  'CNX-TRC-ADMIN',
+  'CNX-TRC-GTE',
+  'CNX-TRC-PLAN',
+  'CNX-TRC-XADMIN',
+  'XADMIN'
+])
+
+const canEditEstadoConexion = computed(() => {
+  const user = userDetailStore.userDetail || {}
+  const uid = Number(user?.id_user || 0)
+  if (!uid) return false
+
+  const identityValues = [
+    user?.codi_user,
+    user?.username,
+    user?.name_user,
+    user?.email
+  ].map(value => String(value || '').trim().toUpperCase())
+
+  if (identityValues.some(value => value === 'XADMIN' || value === 'CNX-TRC-XADMIN')) return true
+
+  const roles = getCurrentUserRoleNames()
+  return roles.some(role => ALLOWED_ESTADO_EDIT_ROLES.has(String(role || '').trim().toUpperCase()))
+})
+
 const canEditGerenciaConexionFields = computed(() => {
   const user = userDetailStore.userDetail || {}
   const identityValues = [
@@ -8446,11 +8769,252 @@ const estadosPosibles = [
 
 const dialogEmail = ref(false)
 const emailData = ref({})
+const dialogHistorialEstado = ref(false)
+const historialEstadoItem = ref(null)
+
+function nowTimestampSantiago() {
+  const d = new Date()
+  const yyyy = d.getFullYear()
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  const hh = String(d.getHours()).padStart(2, '0')
+  const mi = String(d.getMinutes()).padStart(2, '0')
+  const ss = String(d.getSeconds()).padStart(2, '0')
+  return `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`
+}
+
+function getCurrentWebUserAudit() {
+  const u = userDetailStore.userDetail || {}
+  const uid = Number(u?.id_user || 0)
+  const nombre = String(
+    u?.nombre_user ||
+    getUserNameById(uid) ||
+    [u?.name_frst, u?.name_sec, u?.apellido_pat, u?.apellido_mat].filter(Boolean).join(' ') ||
+    u?.email ||
+    u?.codi_user ||
+    'Usuario Web'
+  ).trim()
+  return { id_user: uid || null, usuario: nombre, rol: '' }
+}
+
+function registrarHistorialEstadoConexion(target, { estadoAnterior = '', estadoNuevo = '', origen = 'Web Planificación', detalle = '' } = {}) {
+  ensureEditableBodyExec(target)
+  if (!Array.isArray(target.body_exec.historial_estados)) {
+    target.body_exec.historial_estados = []
+  }
+
+  const ant = String(estadoAnterior || 'Asignado').trim()
+  const nvo = String(estadoNuevo || ant || 'Asignado').trim()
+  const { id_user, usuario, rol } = getCurrentWebUserAudit()
+
+  target.body_exec.historial_estados.push({
+    estado_anterior: ant,
+    estado_nuevo: nvo,
+    id_user,
+    usuario,
+    rol,
+    origen,
+    detalle: detalle || `Cambio manual de estado (${ant} -> ${nvo})`,
+    fecha_hora: nowTimestampSantiago()
+  })
+}
+
+function construirHistorialEstadosDeFila(item) {
+  if (!item) return []
+
+  const idPadre = Number(item?.id_survey_padre || 0) > 0
+    ? Number(item.id_survey_padre)
+    : Number(item?.id_survey || 0)
+  const parentRow = (tablaFull.value || []).find(r => Number(r?.id_survey || 0) === idPadre) || item
+  const hijos = hijosByPadre.value.get(idPadre) || []
+
+  const bodyPadre = parseBodyExecLocal(parentRow?.body_exec || parentRow?.json_exec)
+  const explicitEvents = []
+
+  if (Array.isArray(bodyPadre?.historial_estados)) {
+    for (const ev of bodyPadre.historial_estados) {
+      if (ev && typeof ev === 'object') explicitEvents.push({ ...ev })
+    }
+  }
+  for (const h of hijos) {
+    const bodyHijo = parseBodyExecLocal(h?.body_exec || h?.json_exec)
+    if (Array.isArray(bodyHijo?.historial_estados)) {
+      for (const ev of bodyHijo.historial_estados) {
+        if (ev && typeof ev === 'object') explicitEvents.push({ ...ev })
+      }
+    }
+  }
+
+  const eventos = []
+
+  const fechaCreacion =
+    parentRow?.load_fecha_carga_iso ||
+    parentRow?.fecha_creacion ||
+    parentRow?.fecha_plan_ini ||
+    item?.fecha_tabla ||
+    ''
+  const creadorNombre =
+    getUserNameById(parentRow?.id_user_creacion) ||
+    String(parentRow?.usuario_creador || '').trim() ||
+    'Planificación Conexión'
+
+  eventos.push({
+    fecha_hora: fechaCreacion,
+    estado_anterior: '',
+    estado_nuevo: 'Asignado',
+    usuario: creadorNombre,
+    rol: 'CNX-TRC-PLAN',
+    origen: 'Carga Excel / Planificación Web',
+    detalle: parentRow?.load_nombre_origen
+      ? `Carga y asignación inicial (${parentRow.load_nombre_origen})`
+      : 'Carga y asignación inicial de orden'
+  })
+
+  const nombreSup =
+    String(parentRow?.nombre_supervisor || '').trim() ||
+    getUserNameById(parentRow?.id_user_supervisor || parentRow?.id_user) ||
+    String(parentRow?.nombre_user || '').trim() ||
+    'Supervisor Terracon'
+  const nombreTec =
+    getNombreTecnicoAsignado(parentRow) ||
+    getUserNameById(hijos?.[0]?.id_user) ||
+    String(hijos?.[0]?.nombre_user || '').trim() ||
+    'Técnico'
+
+  const iniPadre = String(parentRow?.fecha_real_ini || '').trim()
+  const hijoActivo = hijos.find(h => String(h?.fecha_real_ini || '').trim() || !isInvalidHoraValue(h?.hora_llegada_tecnico)) || hijos[0] || null
+  const iniHijo = String(hijoActivo?.fecha_real_ini || '').trim()
+  const horaLlegada = !isInvalidHoraValue(parentRow?.hora_llegada_tecnico)
+    ? String(parentRow.hora_llegada_tecnico).trim()
+    : (!isInvalidHoraValue(hijoActivo?.hora_llegada_tecnico) ? String(hijoActivo.hora_llegada_tecnico).trim() : '')
+
+  const hasExplicitTec = explicitEvents.some(e => String(e?.origen || '').toLowerCase().includes('tecnico') || String(e?.origen || '').toLowerCase().includes('técnico'))
+  const hasExplicitSup = explicitEvents.some(e => String(e?.origen || '').toLowerCase().includes('supervisor') || String(e?.origen || '').toLowerCase().includes('web'))
+
+  if ((iniHijo || horaLlegada) && !hasExplicitTec) {
+    const fechaBase = String(parentRow?.fecha_plan_ini || parentRow?.fecha_tabla || '').slice(0, 10)
+    const fechaHoraTec = iniHijo || (fechaBase && /^\d{2}:\d{2}$/.test(horaLlegada) ? `${fechaBase} ${horaLlegada}` : horaLlegada)
+    eventos.push({
+      fecha_hora: fechaHoraTec,
+      estado_anterior: 'Asignado',
+      estado_nuevo: 'Ejecución',
+      usuario: nombreTec,
+      rol: 'Técnico Terreno',
+      origen: 'App Técnico (PWA)',
+      detalle: horaLlegada
+        ? `Registro de llegada al domicilio (${formatGenericDisplay(horaLlegada)}) y evidencia en terreno`
+        : 'Inicio y guardado de ejecución técnica en terreno'
+    })
+  }
+
+  const estadoActual = getEstadoInternoConexion(parentRow) || parentRow?.estado_srv || 'Asignado'
+  if (iniPadre && !hasExplicitSup) {
+    const sinLlegadaTec = !horaLlegada && !iniHijo
+    const llegoDespues = iniHijo && iniPadre < iniHijo
+    eventos.push({
+      fecha_hora: iniPadre,
+      estado_anterior: (sinLlegadaTec || llegoDespues) ? 'Asignado' : 'Ejecución',
+      estado_nuevo: (sinLlegadaTec || llegoDespues) ? 'Ejecución' : estadoActual,
+      usuario: nombreSup,
+      rol: 'CNX-TRC-SUP',
+      origen: 'App Supervisor (PWA)',
+      detalle: sinLlegadaTec
+        ? 'Guardado de datos de supervisión en App PWA antes de que el técnico marque llegada al domicilio'
+        : (llegoDespues
+            ? 'Guardado preliminar de supervisión en App PWA previo a la llegada del técnico'
+            : `Actualización y guardado de supervisión (Estado: ${getEstadoUiLabel(estadoActual)})`)
+    })
+  } else if (!iniPadre && !hasExplicitSup && getEstadoUiKey(estadoActual) !== 'ASIGNADO' && getEstadoUiKey(estadoActual) !== 'EJECUCION') {
+    eventos.push({
+      fecha_hora: parentRow?.fecha_real_fin || parentRow?.fecha_ejec_fin || parentRow?.fecha_plan_ini || '',
+      estado_anterior: (iniHijo || horaLlegada) ? 'Ejecución' : 'Asignado',
+      estado_nuevo: estadoActual,
+      usuario: nombreSup,
+      rol: 'CNX-TRC-SUP',
+      origen: 'Supervisor / Planificación',
+      detalle: `Cambio de estado a ${getEstadoUiLabel(estadoActual)}`
+    })
+  }
+
+  for (const ev of explicitEvents) {
+    eventos.push({
+      fecha_hora: ev.fecha_hora || '',
+      estado_anterior: ev.estado_anterior || '',
+      estado_nuevo: ev.estado_nuevo || estadoActual,
+      usuario: ev.usuario || 'Usuario',
+      rol: ev.rol || '',
+      origen: ev.origen || 'Sistema',
+      detalle: ev.detalle || ''
+    })
+  }
+
+  return eventos.sort((a, b) => {
+    const da = parseDateTimeFlexible(a?.fecha_hora)?.getTime() || 0
+    const db = parseDateTimeFlexible(b?.fecha_hora)?.getTime() || 0
+    return da - db
+  })
+}
+
+function getUltimoCambioEstadoInfo(item) {
+  const eventos = construirHistorialEstadosDeFila(item)
+  if (!eventos.length) return null
+  return eventos[eventos.length - 1]
+}
+
+function getUltimoCambioEstadoTooltip(item) {
+  const ult = getUltimoCambioEstadoInfo(item)
+  if (!ult) return 'Sin movimientos adicionales registrados'
+  const fh = formatDateTimeDisplay(ult.fecha_hora)
+  const fechaTxt = fh && fh !== '-' ? ` — ${fh}` : ''
+  return `Por: ${ult.usuario || 'Sistema'} (${ult.origen || 'Sistema'})${fechaTxt}`
+}
+
+function abrirModalHistorialEstado(item) {
+  if (!item) return
+  const idPadre = Number(item?.id_survey_padre || 0) > 0
+    ? Number(item.id_survey_padre)
+    : Number(item?.id_survey || 0)
+  const parentRow = (tablaFull.value || []).find(r => Number(r?.id_survey || 0) === idPadre) || item
+  const eventos = construirHistorialEstadosDeFila(parentRow)
+  const estadoActual = getEstadoInternoConexion(parentRow) || parentRow?.estado_srv || 'Asignado'
+  const sinHoraLlegada = isInvalidHoraValue(parentRow?.hora_llegada_tecnico)
+  const esEjecucion = getEstadoUiKey(estadoActual) === 'EJECUCION'
+  const ult = eventos[eventos.length - 1]
+
+  let alertaSinLlegada = ''
+  if (esEjecucion && sinHoraLlegada) {
+    const resp = ult?.usuario || parentRow?.nombre_supervisor || 'el Supervisor asignado'
+    const fh = formatDateTimeDisplay(ult?.fecha_hora || parentRow?.fecha_real_ini)
+    alertaSinLlegada = `Esta dirección figura en estado "Ejecución" sin Hora de Llegada del Técnico porque ${resp} guardó avances en la ficha de Supervisión (Padre #${parentRow.id_survey}) desde la App PWA${fh && fh !== '-' ? ' el ' + fh : ''}, antes de que el técnico marcara su llegada en terreno.`
+  }
+
+  historialEstadoItem.value = {
+    id_survey: parentRow?.id_survey,
+    orden: parentRow?.orden || parentRow?.id_survey,
+    direccion_comuna: parentRow?.direccion_comuna || '—',
+    nombre_supervisor: parentRow?.nombre_supervisor || getUserNameById(parentRow?.id_user_supervisor || parentRow?.id_user) || '—',
+    nombre_tecnico: getNombreTecnicoAsignado(parentRow) || '—',
+    hora_llegada_tecnico: parentRow?.hora_llegada_tecnico || '',
+    estado_actual: estadoActual,
+    alertaSinLlegada,
+    eventos
+  }
+  dialogHistorialEstado.value = true
+}
 
 async function updateEstado(survey, nuevoEstado) {
   if (!survey?.id_survey) return
+  if (!canEditEstadoConexion.value) {
+    snackbar.value = {
+      open: true,
+      text: 'Solo Planificador o Administrativo pueden modificar el estado de la dirección.',
+      color: 'warning'
+    }
+    return
+  }
 
   try {
+    const estadoAnterior = getEstadoInternoConexion(survey) || survey?.estado_srv || 'Asignado'
     // Lógica específica para Conexión
     if (nuevoEstado === 'Conexión') {
       /*
@@ -8476,9 +9040,19 @@ async function updateEstado(survey, nuevoEstado) {
     }
 
     setEstadoInternoConexionBody(survey, nuevoEstado)
-    await apiAxios.put(`/survey/${survey.id_survey}`, {
-      body_exec: JSON.stringify(survey.body_exec)
+    registrarHistorialEstadoConexion(survey, {
+      estadoAnterior,
+      estadoNuevo: nuevoEstado,
+      origen: 'Web Planificación',
+      detalle: `Cambio manual de estado en Web (${getEstadoUiLabel(estadoAnterior)} -> ${getEstadoUiLabel(nuevoEstado)})`
     })
+    const nextFechaIni = survey?.fecha_real_ini || nowTimestampSantiago()
+    await apiAxios.put(`/survey/${survey.id_survey}`, {
+      estado_srv: nuevoEstado,
+      body_exec: JSON.stringify(survey.body_exec),
+      fecha_real_ini: nextFechaIni
+    })
+    survey.fecha_real_ini = nextFechaIni
 
     // Sincronizar estado interno local para modal + tabla.
     survey.estado_srv = nuevoEstado
@@ -9071,8 +9645,6 @@ onBeforeUnmount(() => {
   }
 }
 </style>
-
-
 
 
 
