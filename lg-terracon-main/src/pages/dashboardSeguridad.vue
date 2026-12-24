@@ -33,6 +33,9 @@
                 <v-tab value="five">
                   Verificación
                 </v-tab>
+                <v-tab value="six">
+                  IRL — DS 44
+                </v-tab>
 
                 <!-- Filtros en fila, como antes -->
                 <v-row
@@ -130,6 +133,9 @@
                 </v-tab>
                 <v-tab value="five">
                   Verificación
+                </v-tab>
+                <v-tab value="six">
+                  IRL — DS 44
                 </v-tab>
               </v-tabs>
 
@@ -543,6 +549,11 @@
                 <v-tabs-window-item value="five">
                   <VerificationTab />
                 </v-tabs-window-item>
+
+                <!-- TAB 6: Protocolo IRL — DS 44 Doble Firma -->
+                <v-tabs-window-item value="six">
+                  <PanelIrlDs44 :proyecto-id="proyectoSeleccionado" />
+                </v-tabs-window-item>
               </v-tabs-window>
             </v-card-text>
           </v-card>
@@ -577,6 +588,7 @@ import apiAxios from '@/services/api';
 
 import { useRouter, useRoute } from 'vue-router'
 import VerificationTab from '@/components/seguridad/VerificationTab.vue';
+import PanelIrlDs44 from '@/components/seguridad/PanelIrlDs44.vue';
 
 import { useUserDetailStore } from "@/stores/userDetail";
 

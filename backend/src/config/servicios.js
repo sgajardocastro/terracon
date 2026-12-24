@@ -42,7 +42,7 @@ module.exports = [
   {
     "uri": "/leanglobal/procesosSurveyDetail",
     "tipo": "normal",
-    "query": "select te.id_template, ts.id_survey, ts.correlativo_contrato, ar.name_area, ts.fecha_ejec_fin, tt.name_tipo_srv, tt.codi_tipo_srv , te.name_template_srv , te.codi_template_srv , te.desc_template_srv, te.desc_template_srv, py.nombre_proyecto, em.name_empresa name_empresa_cliente, to_char(ts.fecha_plan_ini, 'yyyy-mm-dd') fecha_plan_ini, to_char(ts.fecha_plan_fin, 'yyyy-mm-dd') fecha_plan_fin, to_char(ts.fecha_real_ini, 'yyyy-mm-dd') fecha_real_ini, to_char(ts.fecha_real_fin, 'yyyy-mm-dd') fecha_real_fin, ts.id_user, ts.estado_srv, ts.latitud, ts.longitud, ts.header_exec, ts.body_exec, ts.approval_exec from tsrv_survey ts, tsrv_templates te, tsrv_tipo_template tt, tpar_area ar, tpar_empresas em, tpry_proyecto py where ts.id_template = te.id_template and ts.id_tipo_srv = tt.id_tipo_srv and tt.id_area = ar.id_area and ts.id_empresa_cliente = em.id_empresa and ts.id_proyecto = py.id_proyecto",
+    "query": "select te.id_template, ts.id_survey, ts.id_flow, ts.id_proyecto, ts.correlativo_contrato, ar.name_area, ts.fecha_ejec_fin, tt.name_tipo_srv, tt.codi_tipo_srv , te.name_template_srv , te.codi_template_srv , te.desc_template_srv, te.desc_template_srv, py.nombre_proyecto, em.name_empresa name_empresa_cliente, to_char(ts.fecha_plan_ini, 'yyyy-mm-dd') fecha_plan_ini, to_char(ts.fecha_plan_fin, 'yyyy-mm-dd') fecha_plan_fin, to_char(ts.fecha_real_ini, 'yyyy-mm-dd') fecha_real_ini, to_char(ts.fecha_real_fin, 'yyyy-mm-dd') fecha_real_fin, ts.id_user, ts.estado_srv, ts.latitud, ts.longitud, ts.header_exec, ts.body_exec, ts.approval_exec from tsrv_survey ts, tsrv_templates te, tsrv_tipo_template tt, tpar_area ar, tpar_empresas em, tpry_proyecto py where ts.id_template = te.id_template and ts.id_tipo_srv = tt.id_tipo_srv and tt.id_area = ar.id_area and ts.id_empresa_cliente = em.id_empresa and ts.id_proyecto = py.id_proyecto",
     "where": true
   },
   {
@@ -448,7 +448,7 @@ module.exports = [
   {
     "uri": "/leanglobal/obtenerEquiposProyectosMiembrosFES",
     "tipo": "normal",
-    "query": "SELECT e.id_proyecto, e.id_equipo_proyecto, fes.id_usuario, COALESCE( NULLIF(CONCAT_WS(' ', u.name_frst, u.name_sec, u.apellido_pat), ''), 'SIN USUARIO' ) nombre_user, fes.id_flow, fes.id_flow_step, fes.estado_fes, fes.fecha_fes from tpry_equipo_proyecto e, tflw_fes_colectiva fes, tsec_users u where e.id_equipo_proyecto = fes.id_equipo_proyecto and fes.id_usuario = u.id_user",
+    "query": "SELECT COALESCE(e.id_proyecto, s.id_proyecto) AS id_proyecto, fes.id_equipo_proyecto, fes.id_usuario, COALESCE(NULLIF(TRIM(fes.nombre_participante), ''), NULLIF(CONCAT_WS(' ', u.name_frst, u.name_sec, u.apellido_pat), ''), 'SIN USUARIO') AS nombre_user, COALESCE(NULLIF(TRIM(fes.rut_participante), ''), u.rut, '-') AS rut_user, COALESCE(NULLIF(TRIM(fes.cargo_empresa), ''), u.json_data->>'cargo', 'Terracon') AS cargo_empresa, COALESCE(fes.es_externo, false) AS es_externo, COALESCE(fes.canal_envio, 'EMAIL') AS canal_envio, LEFT(COALESCE(fes.pass_hash_fes, ''), 12) AS hash_fes_corto, fes.id_flow, fes.id_flow_step, fes.estado_fes, fes.fecha_fes FROM tflw_fes_colectiva fes LEFT JOIN tpry_equipo_proyecto e ON e.id_equipo_proyecto = fes.id_equipo_proyecto LEFT JOIN tsec_users u ON fes.id_usuario = u.id_user LEFT JOIN tflw_flows fl ON fl.id_flow = fes.id_flow LEFT JOIN tsrv_survey s ON s.id_survey = fl.id_survey",
     "where": true
   },
   {

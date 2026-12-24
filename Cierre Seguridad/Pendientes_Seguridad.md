@@ -1,45 +1,37 @@
 # 📋 Pendientes de Seguridad y Estado de Trazabilidad (Auditoría DT)
 
-**Fecha de Registro:** 2026-10-21  
-**Objetivo:** Base de trabajo para retomar la sesión de cierre del Módulo de Seguridad.  
-**Documento Fuente:** [`gestion/auditoria_seguridad_verificacion_y_firmas_colectivas.md`](file:///d:/SGajardo/Google%20Drive/Antigravity/terracon-pwa/gestion/auditoria_seguridad_verificacion_y_firmas_colectivas.md)  
+**Última Actualización:** 2026-12-24  
+**Rama Monorepo Activa:** `feat/seguridad-cierre-dt`  
+**Ambiente Certificado:** `DEV` (`sch_leansurvey_dev` / `lean-services-dev:3002` / Web `v1.0.125` / PWA `v1.0.122`)  
 **Tablero Oficial:** [`gestion/Tareas.md`](file:///d:/SGajardo/Google%20Drive/Antigravity/terracon-pwa/gestion/Tareas.md) (Bloques B3, B3.5 y B4)
 
 ---
 
-## 📊 Estado Resumido del Universo de Seguridad (66 Registros / 51 Observaciones)
+## ✅ Hitos Completados y Certificados E2E en `DEV` (Etapa 4)
 
-* 🟢 **22 RESUELTOS (33.3%):** Cuentan con formulario en PWA, maqueta A4 en `verSurveyPrint.vue`, survey ejecutado en QA con evidencia PDF y observaciones subsanadas.
-* 🟡 **23 EN CURSO (34.8%):** Maquetas o lógica lista, pero carecen de PDF formal generado en QA o tienen observaciones menores de checklist.
-* 🔴 **21 PENDIENTES CRÍTICOS (31.8%):**
-  * **13 Templates IRL por Cargo (DS 44, IDs 126 al 140):** Requieren la doble firma FES vía Magic Link (Bloque B3).
-  * **8 Templates de Registros Auxiliares e Informes:** MINSAL (102), Accidentabilidad (106), Auditoría Legal (107), Reporte Flash (144), Protección Solar (79) y duplicados históricos (75, 99, 95).
+1. **Bloque B3.5 — Firma Colectiva Dinámica DT (10 Templates Colectivos en Flujo 2):**
+   * Vinculados en `sch_leansurvey_dev.tsrv_templates` al Flujo `2` (`FES Colectviva`, Paso 3 `flag_flow_fin = true`): `IDs 82, 89 (AST), 94, 146, 147, 148, 149, 150, 194 (Charla 5 Minutos), 195`.
+   * Selector `FirmaColectivaSelector.vue` integrado en PWA (`InspeccionBHP.vue`) con cuadrilla sugerida, buscador global Terracon, alta rápida de subcontratistas externos, despacho de correos HTML Dark Mode, monitor 5s en vivo y cierre con PIN FES + TSA.
+   * Matriz completa de firmantes (internos y externos sin `id_equipo_proyecto`) corregida en `verSurveyPrint.vue` + Hoja de Certificación del Relator con QR y sello TSA RFC 3161.
+   * **Evidencia E2E DEV (Survey `#7498`, Flow `#7240`):** [PDF Oficial Firma Colectiva DT](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/6cd060b6-1251-4388-8e72-3149e0e851f4.pdf)
 
----
+2. **Bloque B3 — Protocolo IRL D.S. N° 44 & Entrega EPP (Doble Firma FES + Doble TSA en Flujo 21):**
+   * Tabla `sch_leansurvey_dev.tirl_tokens` y Flujo `21` (`FES IRL DS 44 - Doble Firma`) aplicados a los **14 Templates IRL/EPP** (`IDs 109, 126, 127, 128, 129, 131, 132, 133, 135, 136, 137, 138, 139, 140`).
+   * Nueva pestaña **IRL — DS 44** (`PanelIrlDs44.vue`) publicada en `dashboardSeguridad.vue` (Web App DEV) para envío de Magic Links, seguimiento de doble firma y descarga de PDFs.
+   * Vistas Zero-Install (`GET /irl/firmar` y `GET /irl/aprobar`) + cadena de custodia inmutable de 3 documentos (`idDocBase -> idDocPaso1 -> idDocFinal`) con doble firma en `tfes_signatures` y doble sello TSA RFC 3161.
+   * **Evidencia E2E DEV (Survey `#7499`, Flow `#7241`, Template `132` Inspector de Terreno):**
+     * [PDF Paso 1 — Firma Trabajador + TSA #1](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/19a263d6-ae02-43af-8743-b21574a50731.pdf)
+     * [PDF Final — Doble Firma Trabajador & Prevencionista + Doble TSA (`1.50 MB`)](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf)
 
-## 👥 Universo de Firma Colectiva de Cuadrilla (12 Templates)
-
-1. **Configurados Formalmente en Flujo 2 (`id_flow_tmpl = 2: FES Colectviva`):**
-   * `ID 82` — Charla Operacional Diaria (Capacitaciones)
-   * `ID 194` — Charla Operacional Diaria (Charla Diaria)
-   * `ID 94` — Charla Operacional Diaria (Auxiliar)
-2. **Operacionalmente Colectivos (Deben migrar al nuevo estándar colectivo tokenizado):**
-   * `ID 89` — **AST (Análisis Seguro de Trabajo):** Firma obligatoria de cuadrilla antes de iniciar faena.
-   * `ID 195` — **Registro de Asistencia y Comunicaciones:** Firma de participantes a capacitaciones.
-   * **5 Permisos de Trabajo de Alto Riesgo:**
-     * `ID 150` — Permiso de Bloqueo (LOTO)
-     * `ID 146` — Permiso de Trabajo en Altura
-     * `ID 147` — Permiso de Trabajo en Excavaciones y Zanjas
-     * `ID 148` — Permiso de Trabajo Sierra Circular
-     * `ID 149` — Permiso de Trabajo Esmeril Angular
-3. **Con Componente `asignarEquipo` en `body_seed`:**
-   * `ID 186` — Inspección de Maquinarias (asignación de cuadrilla / operador)
-   * `ID 9` — Apertura de Pistas (Movimiento de tierras)
+3. **Aislamiento y Seguridad Verificados:**
+   * `Email Sandbox Shield` confirmado en `/home/nodeadmin/msmtp.log`: el 100% de los correos de prueba fueron redirigidos exclusivamente a `sgajardoc@gmail.com`.
+   * Ambiente `QA` (`sch_leansurvey_qa`, `lean-services-qa:3003`, `lg-terracon-qa`, `pwa-terracon-qa`) **100% intacto**.
 
 ---
 
-## 🎯 Plan de Acción Inmediato (Sesión de Mañana)
+## 🎯 Próximos Pasos Pendientes
 
-1. **Migración a Firma Colectiva:** Vincular `ID 89` (AST) y `ID 195` (Asistencia) a los nuevos endpoints de `tflw_fes_colectiva` desplegados en `lean-services-qa`.
-2. **Generación de Evidencias Grupo 2:** Ejecutar testing-flow para pasar los 10 checklists auxiliares corregidos de amarillo a verde (`pdfOk = true`).
-3. **Módulo IRL — DS 44 (Bloque B3):** Iniciar la arquitectura de doble firma FES para liquidar los 13 templates pendientes del Grupo 3.
+1. **Validación de Usuario en `DEV` y Autorización de Promoción a `QA` (Etapa 5):**
+   * Revisar en `DEV` la pestaña **Seguridad -> IRL — DS 44**, el selector colectivo en PWA y los PDFs certificados (`#7498` y `#7499`) para autorizar su promoción controlada a `QA`.
+2. **Evidencias de Checklists Auxiliares e Informes (Bloque B4):**
+   * Completar testing-flow de los registros auxiliares restantes (MINSAL `102`, Accidentabilidad `106`, Auditoría Legal `107`, Reporte Flash `144`, Protección Solar `79`).

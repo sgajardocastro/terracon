@@ -14,8 +14,8 @@
 | **B0.1** | **Registro Autónomo PWA:** Catálogo gobernado por `flag_autonomo = true` y asignación de flujo | 🔴 Alta | ✅ Completado | Sergio / Agente |
 | **B1** | **Medio Ambiente:** Validación de 8 Templates y Flujos (Servidumbre/Metrogas/ENAP) | 🔴 Alta | ⏳ En Curso | Sergio / Agente |
 | **B2** | **Eliminación en Cascada:** Purga segura de Surveys, Flujos y Documentos en BD | 🔴 Alta | 📋 Pendiente | Sergio / Agente |
-| **B3** | **Protocolo IRL — DS 44:** Doble Firma FES vía Magic Link (Empleado + Prevencionista) | 🟡 Media | 📋 Pendiente | Sergio / Agente |
-| **B3.5** | **Firma Colectiva Dinámica (DT):** Desacople Cuadrillas, WhatsApp/Email, Zero-Install y Evolución `tflw_fes_colectiva` | 🔴 Alta | 📋 Pendiente | Sergio / Agente |
+| **B3** | **Protocolo IRL — DS 44:** Doble Firma FES vía Magic Link (Empleado + Prevencionista) | 🟡 Media | ✅ Certificado DEV | Sergio / Agente |
+| **B3.5** | **Firma Colectiva Dinámica (DT):** Desacople Cuadrillas, Email Dark Mode, Zero-Install y Evolución `tflw_fes_colectiva` | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
 | **B4** | **Informes de Seguridad:** Trazabilidad de Observaciones y Dashboard SST | 🟡 Media | 📋 Pendiente | Sergio / Agente |
 | **B5** | **PPD 2.0:** Desacople `tppd_diario_actividad`, Registro Diario y Reportes PDF | 🟢 Normal | 📋 Pendiente | Sergio / Agente |
 | **B6** | **Módulo Conexión (Metrogas):** Personal (María Duarte), Columna Contr/Sub, Orden Planilla, Cargo y Baja de Usuario | 🔴 Alta | ✅ Completado | Sergio / Agente |
@@ -157,18 +157,20 @@
 
 ## 🔐 BLOQUE 3: PROTOCOLO IRL — DS 44 (Doble Firma FES vía Magic Link)
 
-- [ ] **B3.1 - Arquitectura de Base de Datos:**
-  - [ ] Crear tabla `tirl_tokens` en `sch_leansurvey_qa` (UUID, expiración 72h, flag `used`, tracking de empleado y prevencionista).
-  - [ ] Crear plantilla de flujo `id_flow_tmpl = 2` (Paso 1: Empleado EJECUTA, Paso 2: Prevencionista APRUEBA).
-- [ ] **B3.2 - Backend & Endpoints IRL:**
-  - [ ] Endpoint `POST /api/irl/iniciar`: Disparo por el Prevencionista, generación de PDF inicial, creación de token y despacho de correo.
-  - [ ] Endpoint `GET /irl/firmar?token=UUID`: Página HTML standalone responsive (sin SPA) con visualizador de los 3 segmentos (EPP, Cargo, Docs) y formulario 3 factores.
-  - [ ] Endpoint `POST /api/irl/firmar`: Validación de token + PIN FES (SHA-256), estampado de Firma 1 (`pdf-lib`) + sello TSA RFC 3161 y notificación al Prevencionista.
-  - [ ] Endpoint `POST /api/irl/aprobar`: Firma 2 del Prevencionista, segundo estampado FES + TSA y cierre del flujo.
-- [ ] **B3.3 - Notificaciones por Correo:**
-  - [ ] Integrar plantilla dark mode corporativa Terracon (`leanglobal_email_standards`).
-- [ ] **B3.4 - Pruebas End-to-End en QA:**
-  - [ ] Ejecutar ciclo completo de doble firma con un usuario de prueba.
+- [x] **B3.1 - Arquitectura de Base de Datos (`sch_leansurvey_dev`):**
+  - [x] Crear tabla `tirl_tokens` en `sch_leansurvey_dev` (UUID, expiración 72h, flag `used`, tracking de empleado y prevencionista).
+  - [x] Crear plantilla de flujo `id_flow_tmpl = 21` (`FES IRL DS 44 - Doble Firma`: Paso 1 Trabajador, Paso 2 Prevencionista `flag_flow_fin = true`) y vincular a los 14 templates IRL/EPP (`109, 126..140`).
+- [x] **B3.2 - Backend, Panel Web & Endpoints IRL (`lean-services-dev` + `lg-terracon-dev`):**
+  - [x] Endpoints `GET /api/irl/catalogo`, `GET /api/irl/procesos`, `POST /api/irl/iniciar`: Disparo desde nueva pestaña **IRL — DS 44** (`PanelIrlDs44.vue` en `dashboardSeguridad.vue`), creación de token y despacho de Correo 1 HTML Dark Mode.
+  - [x] Endpoint `GET /irl/firmar?token=UUID`: Vista web móvil Zero-Install con pestañas de EPP, lectura IRL (`terracon/irl/*.html`) y firma con PIN FES (con soporte de Enrolamiento Express).
+  - [x] Endpoint `POST /api/irl/firmar`: Validación de token + PIN FES (SHA-256), generación PDF v1 (`id_doc_in -> id_doc_out`), estampado Cuadro FES Superior (`pdf-lib`) + Sello TSA RFC 3161 #1 y Correo 2 al Prevencionista.
+  - [x] Endpoints `GET /irl/aprobar?token=UUID` y `POST /api/irl/aprobar`: Contrafirma del Prevencionista sobre copia inmutable PDF v2, estampado Cuadro FES Inferior + Sello TSA RFC 3161 #2 y cierre `APROBADO`.
+- [x] **B3.3 - Notificaciones por Correo con Blindaje Sandbox:**
+  - [x] Integrada plantilla HTML Dark Mode corporativa Terracon (`emailTemplateService.js` + `msmtp -t` UTF-8) protegida con `DEV_EMAIL_OVERRIDE=sgajardoc@gmail.com`.
+- [x] **B3.4 - Certificación End-to-End en DEV (Pendiente promoción autorizada a QA):**
+  - [x] Survey `#7499` (Flow `#7241`, Template `132 - IRL Inspector de Terreno`): Doble firma (`id_fes = 715` Trabajador + `id_fes = 716` Prevencionista), cadena de custodia `63936 -> 63937 -> 63938` y doble sello TSA verificados:
+    - [PDF Paso 1 (Trabajador)](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/19a263d6-ae02-43af-8743-b21574a50731.pdf)
+    - [PDF Final Doble Firma + Doble TSA (`1.50 MB`)](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf)
 
 ---
 
@@ -186,16 +188,16 @@ Especificación completa en: [`gestion/especificacion_firma_colectiva_dt.md`](fi
   - [x] Controlador `src/controllers/colectivaController.js` y rutas `src/routes/colectivaRoutes.js` (`/api/colectiva/iniciar`, `/api/colectiva/estado/:id_survey`, `/api/colectiva/firmar`, `/api/colectiva/cerrar`).
   - [x] Vista web móvil standalone Zero-Install en `GET /colectiva/firmar/:token` con diseño corporativo Terracon, tarjetas de faena, teclado interactivo de PIN FES y validación SHA-256 en cliente.
   - [x] Rutas registradas en `src/routes/index.js`, permisos sincronizados y proceso PM2 `lean-services-qa` recargado y certificado en QA.
-- [ ] **B3.5.3 - Frontend PWA (`InspeccionBHP.vue` / Relator en Faena):**
-  - [ ] Componente `FirmaColectivaSelector.vue` con nómina sugerida, buscador predictivo global de Terracon y modal rápido "+ Agregar Externo".
-  - [ ] Tablero de monitoreo en vivo con semáforo (🟢 Firmado, 🟡 Abierto, ⚪ Pendiente, ❌ Excluir).
-  - [ ] Botón "Cerrar y Firmar Actividad" con diálogo de PIN FES del Relator.
-- [ ] **B3.5.4 - Maquetación y Generación de PDF DT (`verSurveyPrint.vue` / Puppeteer):**
-  - [ ] Maqueta de impresión A4 para Puppeteer alimentada de `tflw_fes_colectiva` (tabla completa de participantes con RUT, cargo, medio de aviso, hora exacta, hash FES y sello TSA RFC 3161).
-  - [ ] Cuadro final de certificación del Relator con código QR de verificación pública en servidor.
-- [ ] **B3.5.5 - Pruebas End-to-End Testing-Flow en QA:**
-  - [ ] Instanciar una Charla Diaria de prueba con Sergio como Relator y cuadrilla mixta (usuarios reales + contratista simulado).
-  - [ ] Simular apertura de link móvil, firma con PIN y verificar PDF sellado final.
+- [x] **B3.5.3 - Frontend PWA (`InspeccionBHP.vue` / Relator en Faena - `v1.0.122` DEV):**
+  - [x] Componente `FirmaColectivaSelector.vue` con cuadrilla sugerida del proyecto, buscador predictivo global de Terracon y modal rápido "+ Agregar Externo / Subcontratista".
+  - [x] Tablero de monitoreo en vivo con polling cada 5s, barra de progreso, copia/apertura de enlace directo y exclusión de pendientes (`DELETE /api/colectiva/participante/:id`).
+  - [x] Botón "Cerrar y Firmar Actividad como Relator" con diálogo de PIN FES, generación de PDF consolidado + TSA y acceso directo al documento oficial.
+- [x] **B3.5.4 - Maquetación y Generación de PDF DT (`verSurveyPrint.vue` / Puppeteer - `v1.0.125` DEV):**
+  - [x] Corrección de `getIntegrantesGrupo` en `verSurveyPrint.vue` para listar participantes dinámicos por `id_flow` (incluyendo subcontratistas externos sin `id_equipo_proyecto`), con RUT, cargo/empresa, fecha/hora, método `PIN FES (EMAIL)` y hash corto.
+  - [x] Hoja final de Certificación de Cierre Colectivo DT del Relator estampada con `pdf-lib` (`id_doc_in -> id_doc_out`), código QR verificable y sello TSA RFC 3161.
+- [x] **B3.5.5 - Certificación End-to-End en DEV (Pendiente promoción autorizada a QA):**
+  - [x] Survey `#7498` (Flow `#7240`, Template `194 - Charla 5 Minutos`): Nómina mixta (trabajador interno + subcontratista externo `Montajes Sur SpA`), 2/2 firmados vía Magic Link y cierre del Relator con TSA (`id_fes = 714`, custodia `63934 -> 63935`):
+    - [PDF Oficial Firma Colectiva DT (`99.7 KB`)](https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/6cd060b6-1251-4388-8e72-3149e0e851f4.pdf)
 
 ---
 

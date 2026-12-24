@@ -4179,19 +4179,19 @@
             :key="'step-firma-' + idx"
           >
             <td>{{ f.orden || '-' }}</td>
-            <td>{{ f.rol || '-' }}</td>
+            <td>{{ f.es_firma_colectiva && f.integrante_actual?.cargo_empresa ? f.integrante_actual.cargo_empresa : (f.rol || '-') }}</td>
             <td>{{ f.es_firma_colectiva ? (f.integrante_actual?.nombre_user || f.firmante || '-') : (f.firmante || '-') }}</td>
             <td>
               <template v-if="f.es_firma_colectiva">
-                {{ (f.integrante_actual?.nombre_user || '-') }}
+                {{ ((f.integrante_actual?.rut_user ? f.integrante_actual.rut_user + ' - ' : '') + (f.integrante_actual?.nombre_user || '-')) }}
               </template>
               <template v-else>
                 {{ (f.rut || '-') + ' - ' + (f.nombre || '-') }}
               </template>
             </td>
-            <td>{{ f.es_firma_colectiva ? (f.integrante_actual?.fecha_fes ? formatDate(f.integrante_actual?.fecha_fes) : '-') : (f.fecha || '-') }}</td>
-            <td>{{ f.metodo_autenticacion || '-' }}</td>
-            <td>{{ f.codigo || '-' }}</td>
+            <td>{{ f.es_firma_colectiva ? (f.integrante_actual?.fecha_fes ? formatDateTimeFes(f.integrante_actual?.fecha_fes) : '-') : (f.fecha || '-') }}</td>
+            <td>{{ f.es_firma_colectiva ? (f.integrante_actual?.estado_fes ? `PIN FES (${f.integrante_actual?.canal_envio || 'TOKEN'})` : '-') : (f.metodo_autenticacion || '-') }}</td>
+            <td>{{ f.es_firma_colectiva ? (f.integrante_actual?.hash_fes_corto || '-') : (f.codigo || '-') }}</td>
             <td>
               <template v-if="f.es_firma_colectiva">
                 <span v-if="f.integrante_actual?.estado_fes">APRUEBA OK</span>
@@ -5979,30 +5979,50 @@ function esFirmaColectiva(step, firma) {
   return /eq-?\s*fescol|fescol|firma\s*colectiva|colectiv|cuadrilla|equipo\s+de\s+trabajo/.test(fuentes)
 }
 
+function formatDateTimeFes(dateString) {
+  if (!dateString) return '-';
+  const d = new Date(dateString);
+  if (isNaN(d)) return formatDate(dateString) || '-';
+  return d.toLocaleString('es-CL', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
 function getIntegrantesGrupo(step) {
   const teamId = Number(step?.id_user ?? step?.id_equipo_proyecto ?? step?._id_equipo_proyecto ?? 0)
-  if (!teamId) return []
-
   const idFlow = Number(step?.id_flow || surveyDetailStore.surveyDetail?.[0]?.id_flow || 0)
   const idProyecto = Number(step?.id_proyecto || surveyDetailStore.surveyDetail?.[0]?.id_proyecto || 0)
-  const base = (equiposProyectosMiembrosFES.value || []).filter(
-    m => Number(m?.id_equipo_proyecto) === teamId
-  )
-  if (!base.length) return []
+  const all = Array.isArray(equiposProyectosMiembrosFES.value) ? equiposProyectosMiembrosFES.value : []
 
-  const porFlow = idFlow ? base.filter(m => Number(m?.id_flow) === idFlow) : []
-  const porProyecto = idProyecto ? base.filter(m => Number(m?.id_proyecto) === idProyecto) : []
-  const source = porFlow.length ? porFlow : (porProyecto.length ? porProyecto : base)
+  const porFlow = idFlow ? all.filter(m => Number(m?.id_flow) === idFlow) : []
+  const porTeam = teamId ? all.filter(m => Number(m?.id_equipo_proyecto) === teamId) : []
+  const porTeamProyecto = (porTeam.length && idProyecto)
+    ? porTeam.filter(m => Number(m?.id_proyecto) === idProyecto)
+    : []
+
+  const source = porFlow.length ? porFlow : (porTeamProyecto.length ? porTeamProyecto : porTeam)
+  if (!source.length) return []
 
   const map = new Map()
   source.forEach((m) => {
-    const key = Number(m?.id_user || 0) > 0
-      ? `id:${Number(m?.id_user)}`
-      : `name:${String(m?.nombre_user || '').trim().toLowerCase()}`
+    const key = Number(m?.id_fes_colectiva || 0) > 0
+      ? `fes:${Number(m.id_fes_colectiva)}`
+      : (Number(m?.id_user || 0) > 0
+        ? `id:${Number(m?.id_user)}`
+        : `name:${String(m?.nombre_user || '').trim().toLowerCase()}`)
 
     const next = {
       id_user: Number(m?.id_user || 0),
       nombre_user: String(m?.nombre_user || '').trim(),
+      rut_user: String(m?.rut_user || '').trim(),
+      cargo_empresa: String(m?.cargo_empresa || '').trim(),
+      es_externo: Boolean(m?.es_externo),
+      canal_envio: String(m?.canal_envio || 'EMAIL').trim(),
+      hash_fes_corto: String(m?.hash_fes_corto || '').trim(),
       estado_fes: Boolean(m?.estado_fes),
       fecha_fes: m?.fecha_fes || null
     }
@@ -6013,7 +6033,6 @@ function getIntegrantesGrupo(step) {
       return
     }
 
-    // Conserva el registro marcado como firmado cuando exista.
     if (!prev.estado_fes && next.estado_fes) {
       map.set(key, next)
     }

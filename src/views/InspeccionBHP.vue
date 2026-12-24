@@ -374,7 +374,11 @@
                     :disabled="isArtefactosReadonly()"
                   />
 
-                  <AsignarEquipo v-else-if="attr.type === 'asignarEquipo'" :attr="attr" />
+                  <FirmaColectivaSelector
+                    v-else-if="attr.type === 'asignarEquipo'"
+                    :attr="attr"
+                    :survey="survey"
+                  />
 
                   <EstructuraMultiple v-else-if="attr.type === 'resgistroAdd'" :attr="attr" />
 
@@ -581,6 +585,13 @@
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
+
+        <div
+          v-if="!isPPDTemplate(survey) && esSurveyColectivo(survey) && !tieneAttrAsignarEquipo(survey)"
+          class="mb-5"
+        >
+          <FirmaColectivaSelector :survey="survey" />
+        </div>
 
         <!-- ================= PPD: solo visual, acordeones cerrados ================= -->
         <v-expansion-panels multiple v-else>
@@ -823,6 +834,7 @@ import ArtefactosCheck from '@/components/ArtefactosCheck.vue';
 import MatrizPolypipe from '@/components/MatrizPolypipe.vue';
 import MatrizSoldadura from '@/components/MatrizSoldadura.vue';
 import AsignarEquipo from '@/components/AsignarEquipo.vue';
+import FirmaColectivaSelector from '@/components/FirmaColectivaSelector.vue';
 import { useFlujoAprobacion } from '@/composables/useFlujoAprobacion'
 import { useOfflineInspecciones } from '@/composables/useOfflineInspecciones'
 import VerDoc from '@/components/VerDoc.vue'
@@ -883,6 +895,20 @@ const {
 
 const router = useRouter();
 const route = useRoute();
+
+const COLLECTIVE_TEMPLATE_IDS = new Set([82, 89, 94, 146, 147, 148, 149, 150, 194, 195]);
+function esSurveyColectivo(srv) {
+  if (!srv) return false;
+  return Number(srv.id_flow_tmpl) === 2 || COLLECTIVE_TEMPLATE_IDS.has(Number(srv.id_template));
+}
+function tieneAttrAsignarEquipo(srv) {
+  try {
+    const segs = getSegmentosVisibles(srv) || [];
+    return segs.some((seg) => (seg?.attributes || []).some((a) => a?.type === 'asignarEquipo'));
+  } catch (_) {
+    return false;
+  }
+}
 const idSurvey = ref(null);
 const show = ref(false);
 const errores = ref({});

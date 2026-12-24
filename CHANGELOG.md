@@ -4,6 +4,11 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-24] - PWA v1.0.122 / Web v1.0.125
+- **Ambiente:** DEV
+- **Cambios:** Implementacion Firma Colectiva DT e IRL DS 44 Doble Firma en DEV
+
+
 ## [2026-12-23] - PWA v1.0.122 / Web v1.0.124
 - **Ambiente:** QA, DEV
 - **Cambios:** B6.14: Optimización operación Conexión Metrogas con índice tcnx_operacion_idx, paginación server-side, lazy-load detalle y consultas históricas

@@ -175,7 +175,7 @@ async function generarPDF(idInspeccion) {
   });
 
   // 🧭 URL con cache-buster
-  const baseWebUrl = process.env.BASE_URL; // https://servidor.leanglobal.cl/lg-terracon
+  const baseWebUrl = (process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '');
   console.log("--------------------------------------------------");
   console.log(`🌐 BASE_URL: ${baseWebUrl}`);
   console.log("--------------------------------------------------");
@@ -218,11 +218,11 @@ async function generarPDF(idInspeccion) {
 
   await Promise.race([
     Promise.allSettled([waitApi, waitDom]).then(() => true),
-    page.waitForTimeout(5_000), // fallback leve para no quedar colgado
+    new Promise(resolve => setTimeout(resolve, 5_000)),
   ]);
 
   // Pequeño settle para fuentes/estilos diferidos
-  await page.waitForTimeout(500);
+  await new Promise(resolve => setTimeout(resolve, 500));
 
   // 🗓️ Nombre de archivo con timestamp
   const now = new Date();
