@@ -4,6 +4,11 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-29] - PWA v1.0.132 / Web v1.0.135
+- **Ambiente:** DEV
+- **Cambios:** Cierre Capa 2: 56/57 PDFs reales unicos en DEV y denominador limpio en VerificationTab
+
+
 ## [2026-12-28] - PWA v1.0.131 / Web v1.0.134
 - **Ambiente:** DEV
 - **Cambios:** Fix URL PDF en CierreFirmas.vue usando BASE_API (elimina 404 en Cierre Docs. Colectivos)

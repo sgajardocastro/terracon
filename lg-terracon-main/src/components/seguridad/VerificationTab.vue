@@ -529,8 +529,11 @@ async function loadData() {
     } catch (_) {}
   }
 
+  // Excluir duplicados desactivados (estado='I': 82, 94, 96, 100), duplicados legacy (95, 99)
+  // y placeholders de carga manual reemplazados por los módulos web WEB-SST / WEB-AUD (102, 106, 107)
+  const EXCLUDED_OBSOLETE_IDS = new Set([82, 94, 95, 96, 99, 100, 102, 106, 107])
   const baseList = [
-    ...rawDbTemplates.filter(t => t.area_id === 2 || t.area_nombre === 'Seguridad'),
+    ...rawDbTemplates.filter(t => (t.area_id === 2 || t.area_nombre === 'Seguridad') && !EXCLUDED_OBSOLETE_IDS.has(Number(t.template_id))),
     { template_id: 'WEB-SST', template_nombre: 'Módulo Web: Informe Mensual SST', template_codigo: 'WEB-MOD-SST', familia_id: 999, familia_nombre: 'Módulos Web' },
     { template_id: 'WEB-AUD', template_nombre: 'Módulo Web: Auditoría Legal SST', template_codigo: 'WEB-MOD-AUD', familia_id: 999, familia_nombre: 'Módulos Web' }
   ]
