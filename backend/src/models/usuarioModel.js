@@ -42,7 +42,7 @@ class Usuario {
         hashedPassword,
         is_deleted,
       ]);
-      return rows[0]?.id || null; // Si no hay fila, devuelve null
+      return (rows[0] && rows[0].id) || null; // Si no hay fila, devuelve null
     } catch (err) {
       console.error("Error en postAuth:", err);
       throw new Error("Error al crear usuario en auth");
@@ -72,7 +72,7 @@ class Usuario {
         peso,
         is_deleted,
       ]);
-      return rows[0]?.id || null;
+      return (rows[0] && rows[0].id) || null;
     } catch (err) {
       console.error("Error en postUsuario:", err);
       throw new Error("Error al crear usuario");
@@ -326,72 +326,70 @@ class Usuario {
     apellido_mat,
     email_alternativo,
     movil,
-    pass_hash_fes
+    pass_hash_fes,
+    opcionesDt = {}
   ) {
-    return new Promise((resolve, reject) => {
-      const query = `
-        UPDATE tsec_users
-        SET name_frst = $2,
-            name_sec = $3,
-            apellido_pat = $4,
-            apellido_mat = $5,
-            email_alternativo = $6,
-            movil = $7,
-            pass_hash_fes = $8,
-            flag_proc_enrol = false
-        WHERE id_user = $1
-        RETURNING id_user, email
-      `;
+    const {
+      email_particular = email_alternativo,
+      modalidad_papel = false,
+      motivo_modalidad_papel = null,
+    } = opcionesDt || {};
 
-      this.pool.query(
-        query,
-        [
-          id_user,
-          name_frst,
-          name_sec,
-          apellido_pat,
-          apellido_mat,
-          email_alternativo,
-          movil,
-          pass_hash_fes,
-        ],
-        async (err, result) => {
-          if (err) {
-            return reject(err);
-          }
-
-          const updatedUser = result.rows[0];
-
-          // Armar el mensaje de confirmación
-          const cuerpoMensaje = `
-            Hola ${name_frst} ${apellido_pat},
-
-            Te informamos que has completado correctamente tu proceso de enrolamiento en la Plataforma de Gestión de Protocolos de Terracon.
-
-            A partir de ahora, podrás firmar documentos laborales de manera electrónica simple (FES) utilizando tu clave FES personal de 4 dígitos, que fue registrada y almacenada de forma segura.
-
-            Puedes acceder a la plataforma desde los siguientes medios:
-
-            🔗 Acceso Web: ${(process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '')}/
-            📱 App Móvil: disponible para Android desde ${(process.env.PWA_BASE_URL || 'https://servidor.leanglobal.cl/pwa-terracon-dev').replace(/\/$/, '')}/
-          `;
-
-          try {
-            await messageModel.enviarYRegistrarCorreo({
-              para: updatedUser.email || email_alternativo,
-              asunto: 'Confirmación de enrolamiento en Plataforma Terracon',
-              cuerpo: cuerpoMensaje
-            });
-
-            console.log(`📧 Correo de confirmación enviado a ${updatedUser.email || email_alternativo}`);
-          } catch (mailError) {
-            console.error(`❌ Error al enviar correo de confirmación:`, mailError.message);
-          }
-
-          resolve({ id_insertado: updatedUser.id_user });
-        }
+    if (modalidad_papel) {
+      const { rows } = await this.pool.query(
+        `UPDATE tsec_users
+         SET name_frst = COALESCE(NULLIF($2, ''), name_frst),
+             name_sec = COALESCE(NULLIF($3, ''), name_sec),
+             apellido_pat = COALESCE(NULLIF($4, ''), apellido_pat),
+             apellido_mat = COALESCE(NULLIF($5, ''), apellido_mat),
+             movil = COALESCE(NULLIF($6, ''), movil),
+             modalidad_papel = true,
+             motivo_modalidad_papel = $7,
+             fecha_consentimiento_dt = NOW(),
+             flag_proc_enrol = false,
+             fecha_actualizacion = NOW()
+         WHERE id_user = $1
+         RETURNING id_user, email, modalidad_papel`,
+        [id_user, name_frst, name_sec, apellido_pat, apellido_mat, movil, motivo_modalidad_papel]
       );
-    });
+      return { id_insertado: (rows[0] && rows[0].id_user), modalidad_papel: true };
+    }
+
+    const query = `
+      UPDATE tsec_users
+      SET name_frst = $2,
+          name_sec = $3,
+          apellido_pat = $4,
+          apellido_mat = $5,
+          email_alternativo = $6,
+          email_particular = $9,
+          movil = $7,
+          pass_hash_fes = $8,
+          modalidad_papel = false,
+          flag_proc_enrol = true,
+          fecha_actualizacion = NOW()
+      WHERE id_user = $1
+      RETURNING id_user, email, email_particular
+    `;
+
+    const result = await this.pool.query(query, [
+      id_user,
+      name_frst,
+      name_sec,
+      apellido_pat,
+      apellido_mat,
+      email_particular,
+      movil,
+      pass_hash_fes,
+      email_particular,
+    ]);
+
+    const updatedUser = result.rows[0];
+    return {
+      id_insertado: updatedUser.id_user,
+      email_particular: updatedUser.email_particular,
+      requiere_firma_consentimiento: true,
+    };
   }
 
   async UpdPassFes(id_user, pass_hash_fes) {

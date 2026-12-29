@@ -8,6 +8,7 @@ router.post('/', usuarioController.postUsuario);
 
 // ⚠️ IMPORTANTE: estas 3 ANTES de `/:id` de PUT
 router.put('/enrolamiento', usuarioController.putEnrolamiento);
+router.post('/enrolamiento/finalizar-consentimiento', usuarioController.postFinalizarConsentimientoDt);
 router.post('/inicioEnrolamiento', usuarioController.postInicioEnrolamiento);
 router.put('/updPassFes', usuarioController.putCambiarPassFes);
 router.post('/verifyFes', usuarioController.postVerifyFes);

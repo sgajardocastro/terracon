@@ -89,6 +89,41 @@
           </v-window-item>
         </v-window>
 
+        <v-sheet
+          class="mt-6 pa-3 rounded-lg"
+          border
+          style="background: #f4f7fb; border-left: 4px solid #003b96 !important;"
+        >
+          <div class="text-caption font-weight-bold text-blue-darken-4 d-flex align-center ga-1 mb-1">
+            <v-icon size="16" color="blue-darken-3">mdi-scale-balance</v-icon>
+            Fiscalización Dirección del Trabajo (Ord. DT N° 428/2026)
+          </div>
+          <div class="d-flex flex-column ga-2 mt-2">
+            <v-btn
+              to="/fiscalizacion-dt"
+              color="blue-darken-4"
+              variant="flat"
+              size="small"
+              block
+              prepend-icon="mdi-shield-check"
+              class="text-none font-weight-bold"
+            >
+              Acceso Fiscalizador DT
+            </v-btn>
+            <v-btn
+              to="/verificar"
+              color="blue-darken-3"
+              variant="outlined"
+              size="x-small"
+              block
+              prepend-icon="mdi-qrcode-scan"
+              class="text-none"
+            >
+              Verificar Documento por Código / SHA-256
+            </v-btn>
+          </div>
+        </v-sheet>
+
         <p class="login-footer">
           v{{ version }} · © {{ new Date().getFullYear() }} Terracon · Todos los derechos reservados
         </p>

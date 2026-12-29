@@ -23,6 +23,8 @@
 | **B8** | **Protocolos ENAP (Grupo B - Calidad):** Resistividad, Espesores, Rugosidad, pH y Catódica (PWA + Visor + BD + 5 PDFs) | 🔴 Alta | ✅ Completado | Sergio / Agente |
 | **B9** | **Preparación Reunión Lorena López:** Dossier Técnico, Matriz de Atributos, Flujos FES y Catálogo de 9 PDFs | 🔴 Alta | ✅ Completado | Sergio / Agente |
 | **B10**| **Acuerdos Reunión ENAP & PPD 2.0:** Acta Oficial, Alerta 10 AM, Firma Canvas y Homologación Gantt | 🔴 Alta | ⏳ En Curso | Sergio / Lorena / Felipe |
+| **B11**| **Habilitación Legal DT Ord. N° 428/2026 + Ciclo IRL D.S. N° 44:** Consentimiento, Email Particular, Mis Documentos, Custodia `INSERT ONLY`, Portal DT y Kárdex IRL (Spec `.agents/specs/SPEC_DT428_DS44_HABILITACION_LEGAL.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
+| **B12**| **Portal Validación Karina (98%) + Pestaña DT 428 + Visor Tri-Vista Surveys en Mantenedores + Verificador QR Al Byte:** (Specs `SPEC_VISOR_TRIVISTA_SURVEYS_MANTENEDORES.md` y `SPEC_VERIFICADOR_QR_INTEGRIDAD_PDF.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
 
 ---
 

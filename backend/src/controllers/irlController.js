@@ -59,7 +59,15 @@ module.exports = {
   // POST /api/irl/iniciar
   iniciar: async (req, res) => {
     try {
-      const { id_user_empleado, id_template_irl, id_user_prevencionista, id_proyecto, id_empresa_cliente } = req.body;
+      const {
+        id_user_empleado,
+        id_template_irl,
+        id_user_prevencionista,
+        id_proyecto,
+        id_empresa_cliente,
+        tipo_gatillo = 'INGRESO_INICIAL',
+        detalle_gatillo = '',
+      } = req.body;
       if (!id_user_empleado || !id_template_irl || !id_user_prevencionista) {
         return res.status(400).json({
           ok: false,
@@ -71,12 +79,49 @@ module.exports = {
         id_template_irl,
         id_user_prevencionista,
         id_proyecto,
-        id_empresa_cliente
+        id_empresa_cliente,
+        tipo_gatillo,
+        detalle_gatillo,
       });
       res.status(201).json(resultado);
     } catch (err) {
       console.error("❌ Error en iniciarProcesoIrl:", err);
+      res.status(err.statusCode || 500).json({ ok: false, error: err.message, code: err.code || undefined });
+    }
+  },
+
+  // GET /api/irl/kardex-cobertura?id_proyecto=X
+  kardexCobertura: async (req, res) => {
+    try {
+      const idProyecto = req.query.id_proyecto ? parseInt(req.query.id_proyecto, 10) : null;
+      const data = await irl.obtenerKardexCobertura(idProyecto);
+      res.status(200).json(data);
+    } catch (err) {
+      console.error("❌ Error en obtenerKardexCobertura:", err);
       res.status(500).json({ ok: false, error: err.message });
+    }
+  },
+
+  // POST /api/irl/evento-gatillo
+  registrarEventoGatillo: async (req, res) => {
+    try {
+      const { tipo_evento, id_user_trabajador, id_proyecto, nuevo_id_proyecto, nuevo_cargo, nueva_version_miper, motivo } = req.body || {};
+      if (!tipo_evento) {
+        return res.status(400).json({ ok: false, error: "Debe indicar tipo_evento." });
+      }
+      const resultado = await irl.procesarEventoGatillo({
+        tipo_evento,
+        id_user_trabajador,
+        id_proyecto,
+        nuevo_id_proyecto,
+        nuevo_cargo,
+        nueva_version_miper,
+        motivo,
+      });
+      res.status(200).json(resultado);
+    } catch (err) {
+      console.error("❌ Error en registrarEventoGatillo:", err);
+      res.status(err.statusCode || 400).json({ ok: false, error: err.message });
     }
   },
 
@@ -93,7 +138,7 @@ module.exports = {
   // POST /api/irl/firmar
   firmarEmpleado: async (req, res) => {
     try {
-      const { token, email, pass_fes, datos_epp } = req.body;
+      const { token, email, email_particular, pass_fes, datos_epp, trazo_png_base64 } = req.body;
       if (!token || !pass_fes) {
         return res.status(400).json({ ok: false, error: "Debe proporcionar token y PIN FES." });
       }
@@ -102,16 +147,17 @@ module.exports = {
 
       const resultado = await irl.firmarEmpleadoIrl({
         token,
-        email,
+        email: email_particular || email,
         pass_fes,
         datos_epp: datos_epp || {},
+        trazo_png_base64: trazo_png_base64 || null,
         ip_firma,
         user_agent
       });
       res.status(200).json(resultado);
     } catch (err) {
       console.error("❌ Error en firmarEmpleadoIrl:", err);
-      res.status(400).json({ ok: false, error: err.message });
+      res.status(err.statusCode || 400).json({ ok: false, error: err.message, code: err.code || undefined });
     }
   },
 

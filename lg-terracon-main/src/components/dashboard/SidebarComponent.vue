@@ -183,6 +183,18 @@
             </RouterLink>
 
             <RouterLink
+              to="/mis-documentos"
+              class="sidebar__link"
+              :class="{ 'active-link': isActiveRoute('/mis-documentos') }"
+            >
+              <v-icon
+                icon="mdi-folder-lock-outline"
+                size="35"
+              />
+              <span class="sidebar__label">Mis Documentos (DT)</span>
+            </RouterLink>
+
+            <RouterLink
               to="/documentos"
               class="sidebar__link"
               :class="{ 'active-link': isActiveRoute('/documentos') }"

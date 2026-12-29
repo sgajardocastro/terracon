@@ -1,267 +1,180 @@
 <template>
   <DashboardLayout>
     <v-container fluid>
-      <v-card class="mt-4 sombra-resaltada">
-        <!-- Título azul, igual estilo que otras pantallas -->
+      <MarcoNormativoBanner ambito="CONSENTIMIENTO_DT428" />
+
+      <v-card class="mt-2 sombra-resaltada rounded-xl">
         <v-card-title class="bg-blue-darken-3 text-white py-3 enrol-title">
-          <v-icon
-            start
-            icon="mdi-shield-check-outline"
-          />
-          Enrolamiento de Firma Electrónica
+          <v-icon start icon="mdi-shield-check-outline" />
+          Autoenrolamiento Legal y Consentimiento Electrónico (Ord. DT N° 428/2026)
         </v-card-title>
 
         <v-card-text class="pt-4">
-          <!-- Rut y Correo -->
-          <v-row
-            class="align-center"
-            dense
-          >
-            <v-col
-              cols="12"
-              sm="4"
-            >
+          <v-row class="align-center" dense>
+            <v-col cols="12" sm="4">
               <v-text-field
                 v-model="rut"
-                label="Rut"
+                label="RUT"
                 variant="outlined"
                 density="compact"
                 hide-details
-                :rules="[reglas.rut]"
-                placeholder="12345678-9"
                 readonly
               />
             </v-col>
-            <v-col
-              cols="12"
-              sm="4"
-            >
+            <v-col cols="12" sm="4">
               <v-text-field
                 v-model="correo"
-                label="Correo"
+                label="Correo Institucional (Solo Login)"
                 variant="outlined"
                 density="compact"
                 hide-details
-                :rules="[reglas.correo]"
-                placeholder="usuario@correo.cl"
                 readonly
               />
             </v-col>
-            <v-col
-              cols="12"
-              sm="4"
-              class="d-flex align-center h-100"
-            >
+            <v-col cols="12" sm="4">
               <v-btn
                 color="primary"
                 class="w-100 enrol-btn"
+                :loading="enviando"
                 @click="completarEnrolamiento"
               >
-                COMPLETAR ENROLAMIENTO
+                {{ modalidadPapel ? 'Registrar Opción Papel' : 'Guardar y Firmar Consentimiento DT' }}
               </v-btn>
             </v-col>
           </v-row>
 
-          <!-- Formulario -->
-          <v-form
-            ref="form"
-            v-model="formValido"
-            autocomplete="off"
-            class="mt-2"
-          >
-            <!-- Honeypot para evitar autocompletado de Chrome -->
-            <input
-              type="text"
-              name="username"
-              style="display:none"
-              autocomplete="username"
-            >
-            <input
-              type="password"
-              name="password"
-              style="display:none"
-              autocomplete="current-password"
-            >
+          <v-radio-group v-model="modalidadPapel" inline class="mt-4">
+            <v-radio :value="false" label="Acepto documentación laboral electrónica con firma FES (Ley 19.799 / Ord. DT 428)" />
+            <v-radio :value="true" label="Solicito modalidad en soporte papel físico" />
+          </v-radio-group>
 
-            <!-- Primer bloque de nombres -->
+          <v-form ref="form" v-model="formValido" autocomplete="off" class="mt-2">
             <v-row dense>
-              <v-col
-                cols="12"
-                sm="6"
-              >
+              <v-col cols="12" sm="6">
                 <v-text-field
                   v-model="name_frst"
                   label="* Primer Nombre"
                   variant="outlined"
                   density="compact"
-                  hide-details
                   :rules="[reglas.requerido]"
-                  autocomplete="off"
-                  name="fake-firstname"
                 />
               </v-col>
-              <v-col
-                cols="12"
-                sm="6"
-              >
+              <v-col cols="12" sm="6">
                 <v-text-field
                   v-model="name_sec"
                   label="Segundo Nombre"
                   variant="outlined"
                   density="compact"
-                  hide-details
-                  autocomplete="off"
-                  name="fake-secondname"
                 />
               </v-col>
-            </v-row>
-
-            <!-- Apellidos -->
-            <v-row dense>
-              <v-col
-                cols="12"
-                sm="6"
-              >
+              <v-col cols="12" sm="6">
                 <v-text-field
                   v-model="apellido_pat"
                   label="* Apellido Paterno"
                   variant="outlined"
                   density="compact"
-                  hide-details
                   :rules="[reglas.requerido]"
-                  autocomplete="off"
-                  name="fake-lastname1"
                 />
               </v-col>
-              <v-col
-                cols="12"
-                sm="6"
-              >
+              <v-col cols="12" sm="6">
                 <v-text-field
                   v-model="apellido_mat"
                   label="Apellido Materno"
                   variant="outlined"
                   density="compact"
-                  hide-details
-                  autocomplete="off"
-                  name="fake-lastname2"
                 />
               </v-col>
             </v-row>
 
-            <!-- Correo alternativo y celular -->
-            <v-row dense>
-              <v-col
-                cols="12"
-                sm="6"
-              >
-                <v-text-field
-                  v-model="email_alternativo"
-                  label="* Correo Alternativo"
-                  variant="outlined"
-                  density="compact"
-                  hide-details
-                  :rules="[reglas.correo]"
-                  autocomplete="off"
-                  name="fake-alt-email"
-                />
-              </v-col>
-              <v-col
-                cols="12"
-                sm="6"
-              >
-                <v-text-field
-                  v-model="movil"
-                  label="* Celular"
-                  variant="outlined"
-                  density="compact"
-                  hide-details
-                  :rules="[reglas.celular]"
-                  placeholder="999999999"
-                  inputmode="numeric"
-                  autocomplete="tel"
-                  name="fake-phone"
-                />
-              </v-col>
-            </v-row>
-
-            <!-- Clave FES -->
-            <v-row dense>
-              <v-col
-                cols="12"
-                sm="6"
-              >
-                <v-text-field
-                  v-model="pass_hash_fes"
-                  label="* Clave FES (4 dígitos)"
-                  variant="outlined"
-                  density="compact"
-                  type="password"
-                  hide-details
-                  :rules="[reglas.claveFES]"
-                  autocomplete="new-password"
-                  name="fake-pass-fes"
-                />
-              </v-col>
-            </v-row>
-
-            <!-- Descripción -->
-            <v-row>
-              <v-col cols="12">
-                <p class="text-caption">
-                  Esta clave será encriptada y almacenada de forma segura, y es independiente de tu clave de correo.
-                  Será utilizada cada vez que firmes un documento, por lo que debes conservarla.
-                </p>
-              </v-col>
-            </v-row>
+            <template v-if="!modalidadPapel">
+              <v-row dense>
+                <v-col cols="12" sm="6">
+                  <v-text-field
+                    v-model="email_particular"
+                    label="* Correo Electrónico Particular (NO @terracon.cl)"
+                    placeholder="tu.nombre@gmail.com"
+                    variant="outlined"
+                    density="compact"
+                    :rules="[reglas.correoParticular]"
+                  />
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-text-field
+                    v-model="movil"
+                    label="* Celular"
+                    variant="outlined"
+                    density="compact"
+                    :rules="[reglas.celular]"
+                    placeholder="+56912345678"
+                  />
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-text-field
+                    v-model="pass_hash_fes"
+                    label="* Define tu Clave FES (4 dígitos)"
+                    variant="outlined"
+                    density="compact"
+                    type="password"
+                    :rules="[reglas.claveFES]"
+                    autocomplete="new-password"
+                  />
+                </v-col>
+              </v-row>
+            </template>
+            <template v-else>
+              <v-textarea
+                v-model="motivo_modalidad_papel"
+                label="* Justificación / Constancia de Opción por Soporte Papel"
+                variant="outlined"
+                density="compact"
+                rows="3"
+                :rules="[v => (String(v || '').trim().length >= 10) || 'Ingresa al menos 10 caracteres']"
+              />
+            </template>
           </v-form>
         </v-card-text>
       </v-card>
     </v-container>
 
-    <!-- Dialog de proceso (estado / loading / mensajes) -->
-    <v-dialog
-      v-model="dialogConfirmacion"
-      max-width="400"
-    >
+    <v-dialog v-model="dialogConfirmacion" max-width="420">
       <v-card>
         <v-card-text class="py-6 text-center">
-          <v-progress-circular
-            v-if="cargandoDialogo"
-            indeterminate
-            color="primary"
-            size="48"
-            class="mb-4"
-          />
+          <v-progress-circular v-if="cargandoDialogo" indeterminate color="primary" size="42" class="mb-3" />
           <div>{{ mensajeDialogo }}</div>
         </v-card-text>
       </v-card>
     </v-dialog>
 
-    <!-- Firma de consentimiento (reutilizando el mismo FirmaDialog de gestiónDocumentos) -->
     <FirmaDialog
       v-model="dialogFirmaConsentimiento"
       :pdf-url="pdfUrlConsentimiento"
       :detalle-flujo="detalleConsentimiento"
+      :roles="roles"
+      :motivos-rechazo="motivosRechazo"
       @firmado="onConsentimientoFirmado"
     />
+
+    <v-snackbar v-model="snack.open" :color="snack.color" timeout="4500">
+      {{ snack.text }}
+    </v-snackbar>
   </DashboardLayout>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import DashboardLayout from '../layouts/dashboard.vue'
 import { useUserDetailStore } from '@/stores/userDetail'
 import apiAxios from '@/services/api'
 import FirmaDialog from '@/components/FirmaDialog.vue'
-import { useRouter } from 'vue-router';
+import MarcoNormativoBanner from '@/components/dt428/MarcoNormativoBanner.vue'
 
 const router = useRouter()
-
 const userDetailStore = useUserDetailStore()
 
 const form = ref(null)
 const formValido = ref(false)
+const enviando = ref(false)
 
 const id_user = ref('')
 const rut = ref('')
@@ -270,31 +183,43 @@ const name_frst = ref('')
 const name_sec = ref('')
 const apellido_pat = ref('')
 const apellido_mat = ref('')
-const email_alternativo = ref('')
+const email_particular = ref('')
 const movil = ref('')
 const pass_hash_fes = ref('')
+const modalidadPapel = ref(false)
+const motivo_modalidad_papel = ref('')
 
 const cargandoDialogo = ref(false)
 const mensajeDialogo = ref('Enviando datos...')
 const dialogConfirmacion = ref(false)
 
-// Firma de consentimiento
 const dialogFirmaConsentimiento = ref(false)
 const detalleConsentimiento = ref(null)
 const pdfUrlConsentimiento = ref('')
 
-// Catálogos necesarios para FirmaDialog
 const roles = ref([])
 const motivosRechazo = ref([])
 
-// URL base para armar el PDF
-const ARCHIVO_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://servidor.leanglobal.cl'
+const snack = reactive({ open: false, text: '', color: 'error' })
+function notify(text, color = 'error') {
+  snack.text = text
+  snack.color = color
+  snack.open = true
+}
+
+const ARCHIVO_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://servidor.leanglobal.cl/lean-services-dev/api'
 
 const reglas = {
-  requerido: v => !!v || 'Este campo es obligatorio',
-  correo: v => /.+@.+\..+/.test(v) || 'Correo inválido',
+  requerido: v => !!String(v || '').trim() || 'Este campo es obligatorio',
+  correoParticular: v => {
+    const clean = String(v || '').trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) return 'Correo particular inválido'
+    if (clean.endsWith('@terracon.cl') || clean.endsWith('.terracon.cl')) {
+      return 'Ord. DT 428/2026: prohibido usar correo corporativo @terracon.cl'
+    }
+    return true
+  },
   celular: v => /^\+56\d{9}$/.test(String(v ?? '').trim()) || 'Celular inválido (ej: +56912345678)',
-  rut: v => /^[0-9]{7,8}-[0-9kK]$/.test(v) || 'Formato de RUT inválido',
   claveFES: v => {
     if (!/^\d{4}$/.test(v)) return 'Debe ser de 4 dígitos'
     if (/^(.)\1+$/.test(v)) return 'No puede tener todos los dígitos iguales'
@@ -302,147 +227,73 @@ const reglas = {
   }
 }
 
-let lockMovil = false
-
 watch(movil, (val) => {
-  if (lockMovil) return
-  lockMovil = true
-
-  let v = String(val ?? '').trim()
-
-  // Permitir solo + y números
-  v = v.replace(/[^\d+]/g, '')
-
-  // Si el usuario escribió +, dejamos SOLO uno al inicio
-  if (v.includes('+')) {
-    v = '+' + v.replace(/\+/g, '').replace(/\D/g, '')
-  }
-
-  // Caso 1: usuario escribe SOLO 9 dígitos -> lo transformamos a +569XXXXXXXX
-  // Ej: 912345678 => +56912345678
+  let v = String(val ?? '').replace(/[^\d+]/g, '')
+  if (!v) return
   if (!v.startsWith('+')) {
-    const digits = v.replace(/\D/g, '').slice(0, 9)
-    movil.value = digits ? `+56${digits}` : ''
-    lockMovil = false
-    return
+    movil.value = `+56${v.replace(/\D/g, '').slice(0, 9)}`
   }
-
-  // Caso 2: ya viene con +56 (o algo parecido) -> normalizamos a +56 + 9 dígitos
-  // Nos quedamos con los dígitos después del + y armamos +56 + 9 dígitos.
-  let digits = v.slice(1).replace(/\D/g, '')
-
-  // Si parte con 56, lo sacamos y lo volvemos a poner (normalización)
-  if (digits.startsWith('56')) digits = digits.slice(2)
-
-  // nos quedamos con 9 dígitos nacionales
-  digits = digits.slice(0, 9)
-
-  movil.value = digits ? `+56${digits}` : '+56'
-
-  lockMovil = false
 })
+
+async function hashSHA256(texto) {
+  const encoder = new TextEncoder()
+  const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(texto))
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
 
 onMounted(async () => {
-  console.log('userDetailStore.userDetail', userDetailStore.userDetail)
-
-  id_user.value = userDetailStore.userDetail.id_user
-  rut.value = userDetailStore.userDetail.rut
-  correo.value = userDetailStore.userDetail.email
-
-  // Limpiar campos de formulario
-  name_frst.value = ''
-  name_sec.value = ''
-  apellido_pat.value = ''
-  apellido_mat.value = ''
-  email_alternativo.value = ''
-  movil.value = ''
-  pass_hash_fes.value = ''
-
-  // Traer catálogos para FirmaDialog
-  await Promise.all([
-    obtenerRoles(),
-    obtenerMotivoRechazo()
+  const u = userDetailStore.userDetail || {}
+  id_user.value = u.id_user || ''
+  rut.value = u.rut || ''
+  correo.value = u.email || ''
+  name_frst.value = u.name_frst || ''
+  apellido_pat.value = u.apellido_pat || ''
+  const [r1, r2] = await Promise.all([
+    apiAxios.get('/servicio/leanglobal/obtenerRoles').catch(() => ({ data: [] })),
+    apiAxios.get('/servicio/leanglobal/obtnerMotivosRechazo').catch(() => ({ data: [] })),
   ])
+  roles.value = Array.isArray(r1.data) ? r1.data : []
+  motivosRechazo.value = Array.isArray(r2.data) ? r2.data : []
 })
 
-async function hashSHA256 (texto) {
-  const encoder = new TextEncoder()
-  const data = encoder.encode(texto)
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
-  return hashHex
-}
-
-const obtenerRoles = async () => {
-  try {
-    const { data } = await apiAxios.get('/servicio/leanglobal/obtenerRoles')
-    roles.value = data
-  } catch (error) {
-    console.error('❌ Error al obtener roles:', error)
-  }
-}
-
-const obtenerMotivoRechazo = async () => {
-  try {
-    const { data } = await apiAxios.get('/servicio/leanglobal/obtnerMotivosRechazo')
-    motivosRechazo.value = data
-  } catch (error) {
-    console.error('❌ Error al obtener Motivos de Rechazo:', error)
-  }
-}
-
-/**
- * Carga el survey de consentimiento que se debe firmar en el enrolamiento
- * y prepara los datos para el FirmaDialog (detalle + pdfUrl).
- *
- * Ajusta el mapeo según la estructura real que devuelva tu API.
- */
-async function cargarSurveyConsentimiento () {
-  const { data } = await apiAxios.post('/survey/consentimiento-enrolamiento', {
-    id_user: id_user.value,
-    rut: rut.value
-  })
-
-  detalleConsentimiento.value = data
-
-  const step = data?.detalles?.[0] || null
-  const docName =
-    step?.name_doc_interno_in ||
-    step?.name_doc_interno_out ||
-    null
-
-  pdfUrlConsentimiento.value = docName
-    ? `${ARCHIVO_BASE_URL}/archivo/terracon/${docName}`
-    : ''
-
-  console.log('✅ Consentimiento creado y cargado para firma:', {
-    detalle: detalleConsentimiento.value,
-    pdfUrl: pdfUrlConsentimiento.value
-  })
-}
-
-async function completarEnrolamiento () {
-  // Validar formulario de Vuetify
+async function completarEnrolamiento() {
   if (form.value) {
     const ok = await form.value.validate()
     if (!ok.valid) {
-      alert('Por favor completa los datos obligatorios.')
+      notify('Revisa los campos obligatorios antes de continuar.')
       return
     }
-  } else if (!formValido.value) {
-    alert('Por favor completa los datos obligatorios.')
-    return
   }
 
+  enviando.value = true
   cargandoDialogo.value = true
-  mensajeDialogo.value = 'Enviando datos...'
+  mensajeDialogo.value = modalidadPapel.value
+    ? 'Registrando opción de soporte papel...'
+    : 'Validando datos y preparando Acuerdo DT 428...'
   dialogConfirmacion.value = true
 
   try {
-    const hash = await hashSHA256(pass_hash_fes.value)
+    if (modalidadPapel.value) {
+      await apiAxios.put('/usuarios/enrolamiento', {
+        id_user: id_user.value,
+        rut: rut.value,
+        name_frst: name_frst.value,
+        name_sec: name_sec.value,
+        apellido_pat: apellido_pat.value,
+        apellido_mat: apellido_mat.value,
+        movil: movil.value,
+        modalidad_papel: true,
+        motivo_modalidad_papel: motivo_modalidad_papel.value,
+      })
+      localStorage.setItem('flag_proc_enrol', 'false')
+      dialogConfirmacion.value = false
+      notify('Opción de soporte papel registrada correctamente.', 'success')
+      router.push('/mis-documentos')
+      return
+    }
 
-    const data = {
+    const hash = await hashSHA256(pass_hash_fes.value)
+    await apiAxios.put('/usuarios/enrolamiento', {
       id_user: id_user.value,
       rut: rut.value,
       correo: correo.value,
@@ -450,65 +301,51 @@ async function completarEnrolamiento () {
       name_sec: name_sec.value,
       apellido_pat: apellido_pat.value,
       apellido_mat: apellido_mat.value,
-      email_alternativo: email_alternativo.value,
+      email_particular: email_particular.value.trim().toLowerCase(),
+      email_alternativo: email_particular.value.trim().toLowerCase(),
       movil: movil.value,
-      pass_hash_fes: hash
-    }
+      pass_hash_fes: hash,
+      modalidad_papel: false,
+    })
 
-    // 1️⃣ Guardar enrolamiento (datos + FES)
-    await apiAxios.put('/usuarios/enrolamiento/', data)
-
-    mensajeDialogo.value = '✅ Enrolamiento guardado. Preparando consentimiento para firma...'
-
-    // 2️⃣ Cargar el consentimiento y abrir FirmaDialog
-    await cargarSurveyConsentimiento()
+    const { data } = await apiAxios.post('/survey/consentimiento-enrolamiento', {
+      id_user: id_user.value,
+      rut: rut.value,
+    })
+    detalleConsentimiento.value = data
+    const step = data?.detalles?.[0] || null
+    const docName = step?.name_doc_interno_in || step?.name_doc_interno_out || null
+    pdfUrlConsentimiento.value = docName ? `${ARCHIVO_BASE_URL}/archivo/terracon/${docName}` : ''
     dialogConfirmacion.value = false
     dialogFirmaConsentimiento.value = true
-  } catch (error) {
-    console.error('❌ Error al completar el enrolamiento:', error)
-    mensajeDialogo.value = '❌ Error al completar el enrolamiento.'
+  } catch (err) {
+    dialogConfirmacion.value = false
+    notify(err?.response?.data?.error || 'Error al procesar el enrolamiento.')
+  } finally {
+    cargandoDialogo.value = false
+    enviando.value = false
+  }
+}
+
+async function onConsentimientoFirmado() {
+  dialogFirmaConsentimiento.value = false
+  cargandoDialogo.value = true
+  mensajeDialogo.value = 'Sellando consentimiento y enviando copia a tu correo particular...'
+  dialogConfirmacion.value = true
+  try {
+    await apiAxios.post('/usuarios/enrolamiento/finalizar-consentimiento', {
+      id_user: id_user.value,
+      id_survey: detalleConsentimiento.value?.id_survey,
+    })
+    localStorage.setItem('flag_proc_enrol', 'false')
+    dialogConfirmacion.value = false
+    notify('Enrolamiento DT 428 completado. Copia enviada a tu correo particular.', 'success')
+    router.push('/mis-documentos')
+  } catch (err) {
+    dialogConfirmacion.value = false
+    notify(err?.response?.data?.error || 'Error finalizando consentimiento DT.')
   } finally {
     cargandoDialogo.value = false
   }
 }
-
-// Callback cuando se termina de firmar el consentimiento en FirmaDialog
-async function onConsentimientoFirmado () {
-  dialogFirmaConsentimiento.value = false
-
-  try {
-    // Mensaje opcional antes de redirigir
-    mensajeDialogo.value = '✅ Enrolamiento COMPLETADO y consentimiento firmado.'
-    dialogConfirmacion.value = true
-  } catch (error) {
-    console.error('❌ Error al marcar enrolamiento completado:', error)
-    mensajeDialogo.value = '⚠️ Se firmó el consentimiento pero hubo un problema al marcar el enrolamiento como completado.'
-    dialogConfirmacion.value = true
-  }
-
-  //  👉 Aquí rediriges donde corresponda:
-  //    - al index
-  //    - al login
-  //    - a la pantalla de firmas, etc.
-  //
-  // Ejemplo: al index
-  router.push('/')
-  // o router.push('/login')
-}
 </script>
-
-<style scoped>
-.sombra-resaltada {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.enrol-title {
-  white-space: normal;
-  line-height: 1.2;
-}
-
-.enrol-btn :deep(.v-btn__content) {
-  white-space: normal;
-  text-align: center;
-}
-</style>

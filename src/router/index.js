@@ -151,6 +151,11 @@ const routes = [
     }
   },
   {
+    path: '/mis-documentos',
+    name: 'MisDocumentosPwa',
+    component: () => import('@/views/MisDocumentosPwa.vue'),
+  },
+  {
     path: '/logout',
     name: 'logout',
     component: () => import('@/views/LogoutBHP.vue'),
@@ -171,11 +176,20 @@ router.beforeEach((to, from, next) => {
   //console.log(next)
   var auth = false
   const profileStore = useProfileStore();
-  if(localStorage.getItem('perfil') != null){
-    if(JSON.parse(localStorage.getItem('perfil')).auth){
-      profileStore.auth = true;
-      auth = JSON.parse(localStorage.getItem('perfil')).auth
+  const hasToken = !!localStorage.getItem('token')
+  const hasUserDetail = !!localStorage.getItem('userDetail')
+  if (localStorage.getItem('perfil') != null) {
+    try {
+      if (JSON.parse(localStorage.getItem('perfil')).auth) {
+        profileStore.auth = true
+        auth = true
+      }
+    } catch (e) {
+      auth = false
     }
+  }
+  if (!auth && (hasToken || hasUserDetail)) {
+    auth = true
   }
   const needAuth = to.meta.requireAuth
   //var auth = profileStore.auth;

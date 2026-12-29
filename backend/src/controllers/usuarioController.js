@@ -1,5 +1,14 @@
 const usuarioModel = require("../models/usuarioModel");
 const usuario = new usuarioModel();
+const pool = require("../config/postgresPool");
+const {
+  validarEmailParticularNoCorporativo,
+  despacharCopiaLegalTrabajador,
+} = require("../services/dtEmailParticularService");
+const {
+  asegurarHashTfmgFile,
+  registrarEventoCustodia,
+} = require("../services/trazabilidadCustodiaService");
 
 module.exports = {
   getUsuarios: async (req, res) => {
@@ -198,12 +207,59 @@ module.exports = {
         apellido_pat,
         apellido_mat,
         email_alternativo,
+        email_particular,
+        modalidad_papel = false,
+        motivo_modalidad_papel = null,
         movil,
         pass_hash_fes,
       } = req.body;
 
       if (!id_user) {
-        return res.status(400).json({ message: "Faltan campos requeridos" });
+        return res.status(400).json({ message: "Faltan campos requeridos (id_user)." });
+      }
+
+      if (modalidad_papel === true || modalidad_papel === 'true') {
+        const motivo = String(motivo_modalidad_papel || '').trim();
+        if (motivo.length < 10) {
+          return res.status(400).json({
+            error: "Para optar por modalidad papel debes ingresar una justificación o constancia de al menos 10 caracteres.",
+          });
+        }
+        const resultadoPapel = await usuario.enrolamiento(
+          id_user,
+          name_frst,
+          name_sec,
+          apellido_pat,
+          apellido_mat,
+          null,
+          movil,
+          null,
+          { modalidad_papel: true, motivo_modalidad_papel: motivo }
+        );
+        await registrarEventoCustodia({
+          tipo_documento: 'CONSENTIMIENTO_DT',
+          tipo_evento: 'OPCION_MODALIDAD_PAPEL',
+          actor_id_user: Number(id_user),
+          actor_rut: rut || null,
+          actor_nombre: `${name_frst || ''} ${apellido_pat || ''}`.trim() || `Usuario #${id_user}`,
+          actor_rol: 'TRABAJADOR',
+          ip_origen: req.ip || null,
+          user_agent: req.headers['user-agent'] || null,
+          metadata_json: { motivo_modalidad_papel: motivo, ord_dt: '428/2026' },
+        });
+        return res.status(200).json({
+          message: "Modalidad papel registrada conforme al Ord. DT N° 428/2026.",
+          data: resultadoPapel,
+        });
+      }
+
+      const rawEmailPart = email_particular || email_alternativo || '';
+      const emailPartValidado = await validarEmailParticularNoCorporativo(rawEmailPart, 2);
+
+      if (!pass_hash_fes || !String(pass_hash_fes).trim()) {
+        return res.status(400).json({
+          error: "Debes definir tu clave numérica FES de 4 dígitos para firmar electrónicamente.",
+        });
       }
 
       const resultado = await usuario.enrolamiento(
@@ -212,18 +268,107 @@ module.exports = {
         name_sec,
         apellido_pat,
         apellido_mat,
-        email_alternativo,
+        emailPartValidado,
         movil,
-        pass_hash_fes
+        pass_hash_fes,
+        { email_particular: emailPartValidado, modalidad_papel: false }
       );
 
-      res.status(200).json({
-        message: "Enrolamiento terminado correctamente",
+      return res.status(200).json({
+        message: "Datos guardados. Procede a firmar el Acuerdo de Consentimiento DT para completar el enrolamiento.",
         data: resultado,
       });
     } catch (err) {
       console.error("Error en putEnrolamiento:", err);
-      res.status(500).json({ error: err.message });
+      const status = err.statusCode || 500;
+      return res.status(status).json({ error: err.message, code: err.code || undefined });
+    }
+  },
+  postFinalizarConsentimientoDt: async (req, res) => {
+    try {
+      const { id_user, id_survey } = req.body;
+      if (!id_user || !id_survey) {
+        return res.status(400).json({ error: "Faltan id_user o id_survey." });
+      }
+
+      const { rows: srvRows } = await pool.query(
+        `SELECT s.id_survey, s.id_flow, s.estado_srv,
+                COALESCE(st.id_doc_out, st.id_doc_in) AS id_doc_final,
+                fs.codigo_validacion
+         FROM tsrv_survey s
+         LEFT JOIN tflw_flow_steps st ON st.id_flow = s.id_flow
+         LEFT JOIN tfes_signatures fs ON fs.id_flow_stp = st.id_flow_stp
+         WHERE s.id_survey = $1 AND s.id_user = $2 AND s.id_template = 1
+         ORDER BY st.flow_tmpl_step_orden DESC
+         LIMIT 1`,
+        [Number(id_survey), Number(id_user)]
+      );
+
+      if (!srvRows.length) {
+        return res.status(404).json({ error: "No se encontró el survey de consentimiento indicado." });
+      }
+      const srv = srvRows[0];
+      if (!srv.id_doc_final) {
+        return res.status(422).json({ error: "El consentimiento aún no tiene documento firmado generado." });
+      }
+
+      const docMeta = await asegurarHashTfmgFile(srv.id_doc_final);
+
+      const { rows: usrRows } = await pool.query(
+        `UPDATE tsec_users
+         SET flag_proc_enrol = false,
+             email_particular_verificado = true,
+             fecha_consentimiento_dt = NOW(),
+             id_survey_consentimiento = $2,
+             fecha_actualizacion = NOW()
+         WHERE id_user = $1
+         RETURNING id_user, rut, email_particular,
+                   TRIM(CONCAT_WS(' ', name_frst, apellido_pat)) AS nombre`,
+        [Number(id_user), Number(id_survey)]
+      );
+
+      const u = usrRows[0];
+      await registrarEventoCustodia({
+        id_doc: srv.id_doc_final,
+        id_survey: Number(id_survey),
+        id_flow: srv.id_flow,
+        tipo_documento: 'CONSENTIMIENTO_DT',
+        tipo_evento: 'FIRMA_TRABAJADOR',
+        actor_id_user: Number(id_user),
+        actor_rut: (u && u.rut) || null,
+        actor_nombre: (u && u.nombre) || `Usuario #${id_user}`,
+        actor_rol: 'TRABAJADOR',
+        email_destino: (u && u.email_particular) || null,
+        sha256_resultado: (docMeta && docMeta.sha256_hash) || null,
+        ip_origen: req.ip || null,
+        user_agent: req.headers['user-agent'] || null,
+        metadata_json: { ord_dt: '428/2026', ley: '19.799' },
+      });
+
+      const despacho = await despacharCopiaLegalTrabajador({
+        id_user: Number(id_user),
+        id_survey: Number(id_survey),
+        id_doc: srv.id_doc_final,
+        id_flow: srv.id_flow,
+        tipo_documento: 'CONSENTIMIENTO_DT',
+        nombre_documento: 'Acuerdo de Consentimiento Documentación Laboral Electrónica (Ord. DT 428/2026)',
+        codigo_verificacion: srv.codigo_validacion || (docMeta && docMeta.sha256_hash),
+        proyecto_nombre: 'Administración Central Terracon',
+        evento: 'CONSENTIMIENTO_DT_FIRMADO',
+      });
+
+      return res.status(200).json({
+        ok: true,
+        message: "Enrolamiento completado y consentimiento DT firmado.",
+        id_user: Number(id_user),
+        id_survey: Number(id_survey),
+        id_doc: srv.id_doc_final,
+        sha256_hash: (docMeta && docMeta.sha256_hash) || null,
+        despacho_email_particular: despacho,
+      });
+    } catch (err) {
+      console.error("Error en postFinalizarConsentimientoDt:", err);
+      return res.status(500).json({ error: err.message });
     }
   },
   putCambiarPassFes: async (req, res) => {

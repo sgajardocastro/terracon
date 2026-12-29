@@ -24,6 +24,9 @@ const ppdRouter = require('./ppdRoutes.js');
 const ppdEnapRouter = require('./ppdEnapRoutes.js');
 const colectivaRouter = require('./colectivaRoutes.js');
 const irlRouter = require('./irlRoutes.js');
+const misDocumentosRouter = require('./misDocumentosRoutes.js');
+const publicRouter = require('./publicRoutes.js');
+const fiscalizacionDtRouter = require('./fiscalizacionDtRoutes.js');
 
 function routerApi(app) {
     app.use('/api/usuarios', usuariosRouter);
@@ -54,6 +57,9 @@ function routerApi(app) {
     app.use('/colectiva', colectivaRouter);
     app.use('/api/irl', irlRouter);
     app.use('/irl', irlRouter);
+    app.use('/api/mis-documentos', misDocumentosRouter);
+    app.use('/api/public', publicRouter);
+    app.use('/api/fiscalizacion-dt', fiscalizacionDtRouter);
 }
 
 module.exports = routerApi;

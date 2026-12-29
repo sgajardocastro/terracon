@@ -11,11 +11,17 @@ const Archivo = require("./archivoModel");
 const { generarPDF } = require("../services/exportService");
 const { obtenerSelloTiempo } = require("../services/tsaService");
 const { obtenerPlantillaTerraconHTML } = require("../services/emailTemplateService");
+const { despacharCopiaLegalTrabajador } = require("../services/dtEmailParticularService");
+const { registrarEventoCustodia } = require("../services/trazabilidadCustodiaService");
 
 const messageModel = new MessageModel();
 const archivoModel = new Archivo();
 
-const VALIDATION_URL = "https://servidor.leanglobal.cl/validador-doc";
+function getBaseWebUrl() {
+  return (process.env.BASE_URL || "https://servidor.leanglobal.cl/lg-terracon-dev").replace(/\/$/, "");
+}
+
+const VALIDATION_URL = `${getBaseWebUrl()}/verificar`;
 
 function getApiPublicUrl() {
   return (process.env.API_PUBLIC_URL || "https://servidor.leanglobal.cl/lean-services-dev").replace(/\/$/, "");
@@ -82,7 +88,7 @@ class ColectivaModel {
         COALESCE(NULLIF(TRIM(u.json_data->>'cargo'), ''), c.nombre_cargo, 'Operaciones') AS cargo,
         COALESCE(e.name_empresa, 'Terracon') AS empresa,
         COALESCE(e.flag_externo, false) AS es_externo,
-        COALESCE(NULLIF(TRIM(u.email_alternativo), ''), u.email, '') AS email,
+        COALESCE(NULLIF(TRIM(u.email_particular), ''), NULLIF(TRIM(u.email_alternativo), ''), u.email, '') AS email,
         COALESCE(u.movil, '') AS telefono,
         (u.pass_hash_fes IS NOT NULL AND TRIM(u.pass_hash_fes) <> '') AS tiene_fes
       FROM tsec_users u
@@ -518,6 +524,22 @@ class ColectivaModel {
 
       await client.query("COMMIT");
 
+      await registrarEventoCustodia({
+        id_survey: null,
+        id_flow: reg.id_flow,
+        tipo_documento: "COLECTIVA_SST",
+        tipo_evento: "FIRMA_TRABAJADOR",
+        actor_id_user: reg.id_usuario || null,
+        actor_rut: reg.rut_participante || null,
+        actor_nombre: reg.nombre_participante,
+        actor_rol: reg.cargo_empresa || "PARTICIPANTE",
+        email_destino: reg.email_particular || reg.email || null,
+        sha256_resultado: comprobanteHash,
+        ip_origen: ip_firma || null,
+        user_agent: user_agent_firma || null,
+        metadata_json: { id_fes_colectiva: reg.id_fes_colectiva, ord_dt: "82/2025" },
+      });
+
       return {
         ok: true,
         mensaje: "Firma registrada exitosamente.",
@@ -739,7 +761,7 @@ class ColectivaModel {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-    const qrDataUrl = await QRCode.toDataURL(`${apiPublicUrl}/api/archivo/terracon/${finalFileName}`);
+    const qrDataUrl = await QRCode.toDataURL(`${getBaseWebUrl()}/verificar/${codigoDisplay}`);
     const qrImage = await pdfDoc.embedPng(Buffer.from(qrDataUrl.split(",")[1], "base64"));
 
     // Agregar página final limpia de Certificación de Cierre Colectivo DT
@@ -835,6 +857,50 @@ class ColectivaModel {
        WHERE id_flow = $5`,
       [idDocIn, idDocOut, cierreStepId, fesIns[0].id_fes, flowId]
     );
+
+    await registrarEventoCustodia({
+      id_doc: idDocOut,
+      id_doc_anterior: idDocIn,
+      id_survey: Number(id_survey),
+      id_flow: flowId,
+      tipo_documento: "COLECTIVA_SST",
+      tipo_evento: "FIRMA_RELATOR",
+      actor_id_user: Number(id_user_relator),
+      actor_rut: relator.rut || null,
+      actor_nombre: nombreRelator,
+      actor_rol: relator.cargo || "RELATOR",
+      sha256_resultado: hash_pdf,
+      ip_origen: ip_firma,
+      user_agent,
+      metadata_json: { codigo_display: codigoDisplay, id_fes: fesIns[0].id_fes },
+    });
+
+    // Despacho automático de copia PDF final a email_particular de cada participante firmado (Ord. DT 428/2026)
+    try {
+      const { rows: firmadosRows } = await this.pool.query(
+        `SELECT id_usuario, nombre_participante, rut_participante, email, email_particular
+         FROM tflw_fes_colectiva
+         WHERE id_flow = $1 AND estado_fes = true`,
+        [flowId]
+      );
+      for (const fm of firmadosRows) {
+        await despacharCopiaLegalTrabajador({
+          id_user: fm.id_usuario || null,
+          email_override_externo: fm.email_particular || fm.email || null,
+          rut_externo: fm.rut_participante,
+          nombre_externo: fm.nombre_participante,
+          id_survey: Number(id_survey),
+          id_doc: idDocOut,
+          id_flow: flowId,
+          tipo_documento: "COLECTIVA_SST",
+          nombre_documento: `Acta Actividad Colectiva SST (Survey #${id_survey})`,
+          codigo_verificacion: codigoDisplay,
+          evento: "COLECTIVA_CERRADA_COPIA_DT428",
+        });
+      }
+    } catch (mailBatchErr) {
+      console.warn("⚠️ Error en despacho copia colectiva DT428:", mailBatchErr.message);
+    }
 
     return {
       ok: true,

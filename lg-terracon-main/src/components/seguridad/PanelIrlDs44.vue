@@ -1,8 +1,43 @@
 <template>
   <div class="pa-2">
-    <v-row dense>
-      <!-- Tarjeta de Despacho IRL DS 44 -->
-      <v-col cols="12">
+    <MarcoNormativoBanner ambito="IRL_CICLO_PERMANENTE_DS44" />
+
+    <!-- KPIs de Ciclo Permanente D.S. N° 44 -->
+    <v-row dense class="mb-3">
+      <v-col cols="6" md="3">
+        <v-card class="pa-3 rounded-xl" border elevation="1">
+          <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">IRL Vigentes</div>
+          <div class="text-h5 font-weight-black text-success mt-1">{{ kardex.kpis.vigentes }}</div>
+        </v-card>
+      </v-col>
+      <v-col cols="6" md="3">
+        <v-card class="pa-3 rounded-xl" border elevation="1">
+          <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">Por Vencer (&le; 30d)</div>
+          <div class="text-h5 font-weight-black text-warning mt-1">{{ kardex.kpis.por_vencer }}</div>
+        </v-card>
+      </v-col>
+      <v-col cols="6" md="3">
+        <v-card class="pa-3 rounded-xl" border elevation="1">
+          <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">Requieren Re-instrucción</div>
+          <div class="text-h5 font-weight-black text-error mt-1">{{ kardex.kpis.requieren_reinstruccion }}</div>
+        </v-card>
+      </v-col>
+      <v-col cols="6" md="3">
+        <v-card class="pa-3 rounded-xl" border elevation="1">
+          <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">Sin IRL / Modalidad Papel</div>
+          <div class="text-h5 font-weight-black text-blue-grey mt-1">{{ kardex.kpis.sin_irl_o_papel }}</div>
+        </v-card>
+      </v-col>
+    </v-row>
+
+    <v-tabs v-model="subTab" color="blue-darken-3" class="mb-3">
+      <v-tab value="emitir">Emitir / Despachar IRL (6 Gatillos)</v-tab>
+      <v-tab value="kardex">Kárdex de Cobertura y Vigencia Permanente</v-tab>
+    </v-tabs>
+
+    <v-tabs-window v-model="subTab">
+      <!-- SUB-TAB 1: EMITIR / DESPACHAR -->
+      <v-tabs-window-item value="emitir">
         <v-card class="pa-5 rounded-xl mb-4" border elevation="1">
           <div class="d-flex align-center justify-space-between flex-wrap ga-2 mb-4">
             <div>
@@ -11,11 +46,11 @@
                 Protocolo IRL — D.S. N° 44 &amp; Entrega EPP (Doble Firma FES + TSA)
               </h3>
               <p class="text-body-2 text-medium-emphasis">
-                Envía el enlace único de revisión y firma electrónica al correo del trabajador (Paso 1) y certifica con contrafirma del Prevencionista (Paso 2).
+                Selecciona el gatillo legal Art. 15 D.S. 44, despacha el enlace único al correo particular del trabajador (Paso 1) y certifica con contrafirma del Prevencionista (Paso 2).
               </p>
             </div>
             <v-chip color="success" variant="tonal" size="small" class="font-weight-bold">
-              Ley N° 19.799 • D.S. N° 44 DT
+              Ley N° 19.799 • D.S. N° 44 Art. 15
             </v-chip>
           </div>
 
@@ -68,32 +103,71 @@
                 hide-details
               />
             </v-col>
+            <v-col cols="12" md="4" class="mt-2">
+              <v-select
+                v-model="form.tipo_gatillo"
+                :items="gatillosOpciones"
+                item-title="label"
+                item-value="value"
+                label="Gatillo Legal D.S. 44 Art. 15 *"
+                variant="outlined"
+                density="compact"
+                hide-details
+              />
+            </v-col>
+            <v-col cols="12" md="8" class="mt-2">
+              <v-text-field
+                v-model="form.detalle_gatillo"
+                label="Detalle / Motivo del Gatillo (opcional)"
+                placeholder="Ej: Ingreso faena Sonacol, cambio de cargo a Operador o actualización MIPER v2.0"
+                variant="outlined"
+                density="compact"
+                hide-details
+              />
+            </v-col>
           </v-row>
+
+          <v-alert
+            v-if="empleadoSeleccionado?.modalidad_papel"
+            type="warning"
+            variant="tonal"
+            density="compact"
+            class="mt-3"
+          >
+            Este trabajador optó expresamente por <strong>modalidad papel</strong> (Ord. DT 428/2026). Debe recibir su IRL en soporte físico.
+          </v-alert>
 
           <div class="d-flex justify-end ga-2 mt-4">
             <v-btn
               variant="tonal"
+              prepend-icon="mdi-lightning-bolt-outline"
+              color="blue-darken-3"
+              @click="dialogEvento = true"
+            >
+              Registrar Evento Gatillo
+            </v-btn>
+            <v-btn
+              variant="tonal"
               prepend-icon="mdi-refresh"
               :loading="cargandoLista"
-              @click="cargarProcesos"
+              @click="recargarTodo"
             >
-              Actualizar Bandeja
+              Actualizar
             </v-btn>
             <v-btn
               color="amber-darken-3"
               variant="elevated"
               prepend-icon="mdi-send-check"
               :loading="enviando"
+              :disabled="Boolean(empleadoSeleccionado?.modalidad_papel)"
               @click="iniciarProceso"
             >
               Enviar Protocolo IRL por Correo (Magic Link)
             </v-btn>
           </div>
         </v-card>
-      </v-col>
 
-      <!-- Tabla de Seguimiento Doble Firma -->
-      <v-col cols="12">
+        <!-- Bandeja de Seguimiento -->
         <v-card class="pa-4 rounded-xl" border elevation="1">
           <div class="d-flex align-center justify-space-between flex-wrap ga-2 mb-3">
             <div class="text-subtitle-1 font-weight-bold">
@@ -204,10 +278,160 @@
             </tbody>
           </v-table>
         </v-card>
-      </v-col>
-    </v-row>
+      </v-tabs-window-item>
 
-    <v-snackbar v-model="snack.open" :color="snack.color" timeout="3500">
+      <!-- SUB-TAB 2: KÁRDEX PERMANENTE -->
+      <v-tabs-window-item value="kardex">
+        <v-card class="pa-4 rounded-xl" border elevation="1">
+          <div class="d-flex align-center justify-space-between flex-wrap ga-2 mb-3">
+            <div class="text-subtitle-1 font-weight-bold">
+              Kárdex Permanente de Vigencia IRL por Trabajador ({{ kardex.registros.length }})
+            </div>
+            <v-btn
+              size="small"
+              variant="tonal"
+              prepend-icon="mdi-refresh"
+              @click="cargarKardex"
+            >
+              Actualizar Kárdex
+            </v-btn>
+          </div>
+          <v-table density="compact">
+            <thead>
+              <tr>
+                <th>Trabajador</th>
+                <th>Cargo</th>
+                <th>Centro de Trabajo / MIPER</th>
+                <th>Último Gatillo</th>
+                <th>Vencimiento</th>
+                <th>Semáforo</th>
+                <th class="text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in kardex.registros" :key="r.id_user">
+                <td>
+                  <div class="font-weight-medium">{{ r.nombre }}</div>
+                  <div class="text-caption text-medium-emphasis">{{ r.rut }}</div>
+                </td>
+                <td>{{ r.cargo }}</td>
+                <td>
+                  <div>{{ r.nombre_proyecto }}</div>
+                  <div class="text-caption text-medium-emphasis">
+                    Faena: {{ r.version_miper_proyecto }}
+                    <span v-if="r.version_miper_irl"> • IRL: {{ r.version_miper_irl }}</span>
+                  </div>
+                </td>
+                <td class="text-caption">{{ r.tipo_gatillo || '—' }}</td>
+                <td class="text-caption">{{ r.fecha_vencimiento || '—' }}</td>
+                <td>
+                  <v-chip size="x-small" :color="colorSemaforo(r.semaforo_estado)" variant="flat">
+                    {{ r.semaforo_estado }}
+                  </v-chip>
+                </td>
+                <td class="text-right">
+                  <v-btn
+                    v-if="!r.modalidad_papel"
+                    size="x-small"
+                    variant="tonal"
+                    color="amber-darken-3"
+                    @click="reinstruirDesdeKardex(r)"
+                  >
+                    Emitir IRL
+                  </v-btn>
+                </td>
+              </tr>
+            </tbody>
+          </v-table>
+        </v-card>
+      </v-tabs-window-item>
+    </v-tabs-window>
+
+    <!-- Dialog Evento Gatillo D.S. 44 -->
+    <v-dialog v-model="dialogEvento" max-width="560">
+      <v-card class="rounded-xl">
+        <v-card-title class="text-subtitle-1 font-weight-bold">
+          Registrar Evento Gatillo D.S. N° 44 (Art. 15)
+        </v-card-title>
+        <v-card-text>
+          <v-select
+            v-model="eventoForm.tipo_evento"
+            :items="gatillosEventos"
+            item-title="label"
+            item-value="value"
+            label="Tipo de Evento *"
+            variant="outlined"
+            density="compact"
+            class="mb-3"
+          />
+          <template v-if="eventoForm.tipo_evento === 'ACTUALIZACION_MIPER_ANUAL'">
+            <v-autocomplete
+              v-model="eventoForm.id_proyecto"
+              :items="catalogo.proyectos"
+              item-title="nombre_proyecto"
+              item-value="id_proyecto"
+              label="Proyecto / Faena *"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
+            <v-text-field
+              v-model="eventoForm.nueva_version_miper"
+              label="Nueva Versión MIPER (ej. v2.0) *"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
+          </template>
+          <template v-else>
+            <v-autocomplete
+              v-model="eventoForm.id_user_trabajador"
+              :items="empleadosConLabel"
+              item-title="label"
+              item-value="id_user"
+              label="Trabajador Afectado *"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
+            <v-autocomplete
+              v-if="eventoForm.tipo_evento === 'MOVILIZACION_CENTRO_TRABAJO'"
+              v-model="eventoForm.nuevo_id_proyecto"
+              :items="catalogo.proyectos"
+              item-title="nombre_proyecto"
+              item-value="id_proyecto"
+              label="Nuevo Centro de Trabajo / Faena"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
+            <v-text-field
+              v-if="eventoForm.tipo_evento === 'CAMBIO_CARGO'"
+              v-model="eventoForm.nuevo_cargo"
+              label="Nuevo Cargo"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
+          </template>
+          <v-textarea
+            v-model="eventoForm.motivo"
+            label="Detalle / Justificación"
+            rows="2"
+            variant="outlined"
+            density="compact"
+          />
+        </v-card-text>
+        <v-card-actions class="justify-end pa-4 pt-0">
+          <v-btn variant="text" @click="dialogEvento = false">Cancelar</v-btn>
+          <v-btn color="blue-darken-3" variant="elevated" :loading="guardandoEvento" @click="ejecutarEventoGatillo">
+            Aplicar Gatillo
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <v-snackbar v-model="snack.open" :color="snack.color" timeout="4000">
       {{ snack.text }}
     </v-snackbar>
   </div>
@@ -217,6 +441,7 @@
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import apiAxios from '@/services/api'
 import { useUserDetailStore } from '@/stores/userDetail'
+import MarcoNormativoBanner from '@/components/dt428/MarcoNormativoBanner.vue'
 
 const props = defineProps({
   proyectoId: { type: [Number, String], default: null }
@@ -224,9 +449,23 @@ const props = defineProps({
 
 const userDetailStore = useUserDetailStore()
 
+const subTab = ref('emitir')
 const cargandoLista = ref(false)
 const enviando = ref(false)
 const busqueda = ref('')
+const dialogEvento = ref(false)
+const guardandoEvento = ref(false)
+
+const gatillosOpciones = [
+  { value: 'INGRESO_INICIAL', label: '1. Ingreso Inicial del Trabajador' },
+  { value: 'MOVILIZACION_CENTRO_TRABAJO', label: '2. Movilización a Nuevo Centro de Trabajo / Faena' },
+  { value: 'CAMBIO_CARGO', label: '3. Cambio de Cargo o Función' },
+  { value: 'ANEXO_NUEVA_TAREA_EQUIPO_QUIMICO', label: '4. Nueva Tarea, Equipo o Sustancia Química' },
+  { value: 'ACTUALIZACION_MIPER_ANUAL', label: '5. Actualización MIPER Anual / Extraordinaria' },
+  { value: 'REINSTRUCCION_POST_INCIDENTE', label: '6. Re-instrucción Post-Incidente / Accidente' },
+]
+
+const gatillosEventos = gatillosOpciones.slice(1)
 
 const catalogo = reactive({
   templates_irl: [],
@@ -236,16 +475,31 @@ const catalogo = reactive({
 })
 
 const procesos = ref([])
+const kardex = reactive({
+  kpis: { total: 0, vigentes: 0, por_vencer: 0, requieren_reinstruccion: 0, pendientes_firma: 0, sin_irl_o_papel: 0 },
+  registros: []
+})
 
 const form = reactive({
   id_proyecto: null,
   id_template_irl: null,
   id_user_empleado: null,
-  id_user_prevencionista: null
+  id_user_prevencionista: null,
+  tipo_gatillo: 'INGRESO_INICIAL',
+  detalle_gatillo: '',
+})
+
+const eventoForm = reactive({
+  tipo_evento: 'ACTUALIZACION_MIPER_ANUAL',
+  id_proyecto: null,
+  id_user_trabajador: null,
+  nuevo_id_proyecto: null,
+  nuevo_cargo: '',
+  nueva_version_miper: 'v2.0',
+  motivo: '',
 })
 
 const snack = reactive({ open: false, text: '', color: 'success' })
-
 function notify(text, color = 'success') {
   snack.text = text
   snack.color = color
@@ -255,8 +509,12 @@ function notify(text, color = 'success') {
 const empleadosConLabel = computed(() =>
   catalogo.empleados.map((u) => ({
     ...u,
-    label: `${u.nombre} (${u.rut || 'S/R'}) — ${u.email || 'Sin email'}`
+    label: `${u.nombre} (${u.rut || 'S/R'}) — ${u.email_particular || u.email || 'Sin email'}${u.modalidad_papel ? ' [PAPEL]' : ''}`
   }))
+)
+
+const empleadoSeleccionado = computed(() =>
+  catalogo.empleados.find((u) => Number(u.id_user) === Number(form.id_user_empleado)) || null
 )
 
 const prevencionistasConLabel = computed(() =>
@@ -275,6 +533,13 @@ const procesosFiltrados = computed(() => {
   )
 })
 
+function colorSemaforo(est) {
+  if (est === 'VIGENTE') return 'success'
+  if (est === 'POR_VENCER' || est?.startsWith('PENDIENTE')) return 'warning'
+  if (est === 'REQUIERE_REINSTRUCCION' || est === 'VENCIDO') return 'error'
+  return 'blue-grey'
+}
+
 async function cargarCatalogo() {
   try {
     const { data } = await apiAxios.get('/irl/catalogo')
@@ -285,6 +550,7 @@ async function cargarCatalogo() {
 
     if (!form.id_proyecto && (props.proyectoId || catalogo.proyectos[0]?.id_proyecto)) {
       form.id_proyecto = Number(props.proyectoId || catalogo.proyectos[0].id_proyecto)
+      eventoForm.id_proyecto = form.id_proyecto
     }
     if (!form.id_template_irl && catalogo.templates_irl[0]?.id_template) {
       form.id_template_irl = catalogo.templates_irl[0].id_template
@@ -312,6 +578,21 @@ async function cargarProcesos() {
   }
 }
 
+async function cargarKardex() {
+  try {
+    const q = props.proyectoId ? `?id_proyecto=${props.proyectoId}` : ''
+    const { data } = await apiAxios.get(`/irl/kardex-cobertura${q}`)
+    kardex.kpis = data?.kpis || kardex.kpis
+    kardex.registros = Array.isArray(data?.registros) ? data.registros : []
+  } catch (e) {
+    console.error('Error cargando kárdex IRL:', e)
+  }
+}
+
+async function recargarTodo() {
+  await Promise.all([cargarProcesos(), cargarKardex()])
+}
+
 async function iniciarProceso() {
   if (!form.id_proyecto || !form.id_template_irl || !form.id_user_empleado || !form.id_user_prevencionista) {
     notify('Completa Proyecto, Protocolo IRL, Trabajador y Prevencionista.', 'error')
@@ -325,9 +606,11 @@ async function iniciarProceso() {
       id_empresa_cliente: pry?.id_empresa_cliente || 2,
       id_template_irl: form.id_template_irl,
       id_user_empleado: form.id_user_empleado,
-      id_user_prevencionista: form.id_user_prevencionista
+      id_user_prevencionista: form.id_user_prevencionista,
+      tipo_gatillo: form.tipo_gatillo,
+      detalle_gatillo: form.detalle_gatillo,
     })
-    await cargarProcesos()
+    await recargarTodo()
     notify(
       data?.correo_enviado
         ? `Protocolo IRL #${data.id_survey} creado y enviado por correo.`
@@ -340,21 +623,43 @@ async function iniciarProceso() {
   }
 }
 
+function reinstruirDesdeKardex(r) {
+  form.id_user_empleado = r.id_user
+  if (r.id_proyecto) form.id_proyecto = Number(r.id_proyecto)
+  form.tipo_gatillo = r.semaforo_estado === 'REQUIERE_REINSTRUCCION' ? 'ACTUALIZACION_MIPER_ANUAL' : 'INGRESO_INICIAL'
+  subTab.value = 'emitir'
+}
+
+async function ejecutarEventoGatillo() {
+  guardandoEvento.value = true
+  try {
+    await apiAxios.post('/irl/evento-gatillo', { ...eventoForm })
+    dialogEvento.value = false
+    notify('Evento gatillo aplicado. Kárdex IRL actualizado.')
+    await cargarKardex()
+  } catch (e) {
+    notify(e?.response?.data?.error || 'Error aplicando evento gatillo', 'error')
+  } finally {
+    guardandoEvento.value = false
+  }
+}
+
 async function copiarEnlace(url, msg) {
   try {
     await navigator.clipboard.writeText(url)
     notify(msg || 'Enlace copiado al portapapeles.')
-  } catch (_) {
-    window.prompt('Copia el enlace:', url)
+  } catch {
+    notify(`Enlace listo: ${url}`, 'info')
   }
 }
 
 watch(() => props.proyectoId, (nv) => {
   if (nv) form.id_proyecto = Number(nv)
-  cargarProcesos()
+  recargarTodo()
 })
 
 onMounted(async () => {
-  await Promise.all([cargarCatalogo(), cargarProcesos()])
+  await cargarCatalogo()
+  await recargarTodo()
 })
 </script>

@@ -5,6 +5,15 @@ const api = axios.create({
   baseURL: process.env.VUE_APP_API_BASE_URL
 })
 
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token) {
+    config.headers = config.headers || {}
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
 function shouldTouchConexionRealtime(config = {}) {
   const method = String(config.method || '').toLowerCase()
   if (!['post', 'put', 'patch'].includes(method)) return false

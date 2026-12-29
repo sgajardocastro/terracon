@@ -11,11 +11,22 @@ const Archivo = require("./archivoModel");
 const { generarPDF } = require("../services/exportService");
 const { obtenerSelloTiempo } = require("../services/tsaService");
 const { obtenerPlantillaTerraconHTML } = require("../services/emailTemplateService");
+const { validarEmailParticularNoCorporativo, despacharCopiaLegalTrabajador } = require("../services/dtEmailParticularService");
+const { registrarEventoCustodia, guardarTrazoCanvasPng } = require("../services/trazabilidadCustodiaService");
+
+const GATILLOS_LEGALES_DS44 = [
+  "INGRESO_INICIAL",
+  "MOVILIZACION_CENTRO_TRABAJO",
+  "CAMBIO_CARGO",
+  "ANEXO_NUEVA_TAREA_EQUIPO_QUIMICO",
+  "ACTUALIZACION_MIPER_ANUAL",
+  "REINSTRUCCION_POST_INCIDENTE"
+];
 
 const messageModel = new MessageModel();
 const archivoModel = new Archivo();
 
-const VALIDATION_URL = "https://servidor.leanglobal.cl/validador-doc";
+const VALIDATION_URL = `${getBaseWebUrl()}/verificar`;
 const IRL_TEMPLATE_IDS = [109, 126, 127, 128, 129, 131, 132, 133, 135, 136, 137, 138, 139, 140];
 
 function getApiPublicUrl() {
@@ -89,7 +100,11 @@ class IrlModel {
         `SELECT u.id_user,
                 TRIM(CONCAT_WS(' ', u.name_frst, u.name_sec, u.apellido_pat, u.apellido_mat)) AS nombre_completo,
                 COALESCE(u.rut, '') AS rut,
-                COALESCE(NULLIF(TRIM(u.email_alternativo), ''), u.email, '') AS email,
+                COALESCE(NULLIF(TRIM(u.email_particular), ''), NULLIF(TRIM(u.email_alternativo), ''), u.email, '') AS email,
+                u.email_particular,
+                COALESCE(u.modalidad_papel, false) AS modalidad_papel,
+                u.id_proyecto_actual,
+                u.registro_sns_apr,
                 COALESCE(NULLIF(TRIM(u.json_data->>'cargo'), ''), c.nombre_cargo, 'Operaciones') AS cargo,
                 COALESCE(e.name_empresa, 'Terracon') AS empresa,
                 (u.pass_hash_fes IS NOT NULL AND TRIM(u.pass_hash_fes) <> '') AS tiene_fes,
@@ -113,7 +128,11 @@ class IrlModel {
       cargo: u.cargo,
       empresa: u.empresa,
       tiene_fes: Boolean(u.tiene_fes),
-      es_aprobador: Boolean(u.es_aprobador)
+      es_aprobador: Boolean(u.es_aprobador),
+      email_particular: u.email_particular || null,
+      modalidad_papel: Boolean(u.modalidad_papel),
+      id_proyecto_actual: u.id_proyecto_actual || null,
+      registro_sns_apr: u.registro_sns_apr || null
     }));
 
     const prevencionistas = empleados.filter(
@@ -221,7 +240,8 @@ class IrlModel {
    * 2) Genera Magic Link EMPLEADO (72h) en tirl_tokens
    * 3) Envía Correo 1 HTML Dark Mode al trabajador
    */
-  async iniciarProcesoIrl({ id_user_empleado, id_template_irl, id_user_prevencionista, id_proyecto = null, id_empresa_cliente = null }) {
+  async iniciarProcesoIrl({ id_user_empleado, id_template_irl, id_user_prevencionista, id_proyecto = null, id_empresa_cliente = null, tipo_gatillo = "INGRESO_INICIAL", detalle_gatillo = "" }) {
+    const gatilloFinal = GATILLOS_LEGALES_DS44.includes(tipo_gatillo) ? tipo_gatillo : "INGRESO_INICIAL";
     const client = await this.pool.connect();
     let tokenRow = null;
     let emp = null;
@@ -250,6 +270,12 @@ class IrlModel {
       );
       if (!empRows.length) throw new Error("Trabajador seleccionado no existe.");
       emp = empRows[0];
+      if (emp.modalidad_papel) {
+        const err = new Error("El trabajador optó expresamente por modalidad en soporte papel (Ord. DT N° 428/2026). Debe recibir su IRL en formato físico.");
+        err.statusCode = 422;
+        err.code = "TRABAJADOR_MODALIDAD_PAPEL";
+        throw err;
+      }
 
       const { rows: prevRows } = await client.query(
         `SELECT id_user, TRIM(CONCAT_WS(' ', name_frst, apellido_pat)) AS nombre, rut,
@@ -267,7 +293,10 @@ class IrlModel {
         pryQuery = "SELECT id_proyecto, nombre_proyecto, COALESCE(id_empresa_cliente, 2) AS id_empresa_cliente FROM tpry_proyecto WHERE id_proyecto = $1 LIMIT 1";
         pryParams = [Number(id_proyecto)];
       }
-      const { rows: pryRows } = await client.query(pryQuery, pryParams);
+      const { rows: pryRows } = await client.query(
+        pryQuery.replace("SELECT id_proyecto, nombre_proyecto,", "SELECT id_proyecto, nombre_proyecto, COALESCE(version_miper_vigente, 'v1.0') AS version_miper_vigente,"),
+        pryParams
+      );
       if (!pryRows.length) throw new Error("No se encontró un proyecto válido.");
       pry = pryRows[0];
 
@@ -342,6 +371,29 @@ class IrlModel {
         [emp.id_user, tmpl.id_template, prev.id_user, pry.id_proyecto, idSurvey, idFlow]
       );
       tokenRow = tkIns[0];
+
+      // Registrar en kárdex de ciclo permanente tsst_irl_registros (D.S. N° 44 Art. 15)
+      const { rows: irlRegIns } = await client.query(
+        `INSERT INTO tsst_irl_registros (
+          id_survey, id_flow, id_user_trabajador, id_user_prevencionista,
+          id_proyecto, id_template_irl, cargo_instruido, tipo_gatillo,
+          detalle_gatillo, version_miper, modalidad_firma, estado_ciclo
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'ELECTRONICA_FES','PENDIENTE_FIRMA_TRABAJADOR')
+        RETURNING id_irl_registro`,
+        [
+          idSurvey,
+          idFlow,
+          emp.id_user,
+          prev.id_user,
+          pry.id_proyecto,
+          tmpl.id_template,
+          emp.cargo || 'Trabajador',
+          gatilloFinal,
+          String(detalle_gatillo || '').trim() || null,
+          pry.version_miper_vigente || 'v1.0'
+        ]
+      );
+      await client.query("UPDATE tirl_tokens SET id_irl_registro = $1 WHERE id_token = $2", [irlRegIns[0].id_irl_registro, tokenRow.id_token]);
 
       await client.query("COMMIT");
     } catch (err) {
@@ -500,7 +552,7 @@ class IrlModel {
   /**
    * Paso 1: Firma FES del Trabajador + Generación PDF v1 + Cuadro FES Superior + TSA #1 + Correo 2 al Prevencionista
    */
-  async firmarEmpleadoIrl({ token, email, pass_fes, datos_epp = {}, ip_firma = "127.0.0.1", user_agent = "Navegador Trabajador" }) {
+  async firmarEmpleadoIrl({ token, email, pass_fes, datos_epp = {}, trazo_png_base64 = null, ip_firma = "127.0.0.1", user_agent = "Navegador Trabajador" }) {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(token || "").trim());
     if (!isUuid) throw new Error("Token IRL inválido.");
 
@@ -669,7 +721,7 @@ class IrlModel {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-    const qrDataUrl = await QRCode.toDataURL(`${apiPublicUrl}/api/archivo/terracon/${paso1FileName}`);
+    const qrDataUrl = await QRCode.toDataURL(`${getBaseWebUrl()}/verificar/${codigoPaso1}`);
     const qrImage = await pdfDoc.embedPng(Buffer.from(qrDataUrl.split(",")[1], "base64"));
 
     // Página dedicada de Doble Firma Electrónica DS 44 (595 x 842)
@@ -766,6 +818,42 @@ class IrlModel {
         tsaPaso1
       ]
     );
+
+    let idDocTrazoEmp = null;
+    if (trazo_png_base64) {
+      try {
+        const tr = await guardarTrazoCanvasPng({ dataUrlPng: trazo_png_base64, id_user: reg.id_user, prefijo: 'irl_trab' });
+        idDocTrazoEmp = tr.id_doc;
+        await this.pool.query("UPDATE tirl_tokens SET id_doc_trazo = $1 WHERE id_token = $2", [idDocTrazoEmp, reg.id_token]);
+      } catch (_) {}
+    }
+
+    await this.pool.query(
+      `UPDATE tsst_irl_registros
+       SET estado_ciclo = 'PENDIENTE_CERTIFICACION_APR',
+           fecha_firma_trabajador = NOW(),
+           updated_at = NOW()
+       WHERE id_survey = $1`,
+      [reg.id_survey]
+    );
+
+    await registrarEventoCustodia({
+      id_doc: idDocPaso1,
+      id_doc_anterior: idDocBase,
+      id_survey: reg.id_survey,
+      id_flow: reg.id_flow,
+      tipo_documento: "IRL_DS44",
+      tipo_evento: "FIRMA_TRABAJADOR",
+      actor_id_user: reg.id_user,
+      actor_rut: reg.rut || null,
+      actor_nombre: nombreEmp,
+      actor_rol: "TRABAJADOR",
+      email_destino: reg.email_empleado || null,
+      sha256_resultado: hashPdfPaso1,
+      ip_origen: ip_firma,
+      user_agent,
+      metadata_json: { id_doc_trazo: idDocTrazoEmp, ord_dt: "82/2025" },
+    });
 
     // Cadena de custodia documental estricta: Paso 1 (idDocBase -> idDocPaso1), Paso 2 recibe id_doc_in = idDocPaso1 y pasa a PENDIENTE
     await this.pool.query(
@@ -986,7 +1074,7 @@ class IrlModel {
     const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
     const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
-    const qrFinalUrl = await QRCode.toDataURL(`${apiPublicUrl}/api/archivo/terracon/${finalFileName}`);
+    const qrFinalUrl = await QRCode.toDataURL(`${getBaseWebUrl()}/verificar/${codigoFinal}`);
     const qrFinalImg = await pdfDoc.embedPng(Buffer.from(qrFinalUrl.split(",")[1], "base64"));
 
     const pages = pdfDoc.getPages();
@@ -1104,6 +1192,59 @@ class IrlModel {
       [JSON.stringify(prevApprovals), reg.id_survey]
     );
 
+    // Actualizar kárdex de ciclo permanente IRL D.S. 44 Art. 15 (vigencia 1 año)
+    await this.pool.query(
+      `UPDATE tsst_irl_registros
+       SET estado_ciclo = 'SUPERADO_NUEVA_EMISION',
+           motivo_invalidacion = 'Reemplazado por nueva emisión IRL Survey #' || $2,
+           fecha_invalidacion = NOW(),
+           updated_at = NOW()
+       WHERE id_user_trabajador = $1
+         AND id_survey <> $2
+         AND estado_ciclo IN ('VIGENTE', 'POR_VENCER', 'REQUIERE_REINSTRUCCION')`,
+      [reg.id_user, reg.id_survey]
+    );
+    await this.pool.query(
+      `UPDATE tsst_irl_registros
+       SET estado_ciclo = 'VIGENTE',
+           fecha_certificacion_apr = NOW(),
+           fecha_vencimiento = (CURRENT_DATE + INTERVAL '1 year')::date,
+           id_doc_final = $1,
+           updated_at = NOW()
+       WHERE id_survey = $2`,
+      [idDocFinal, reg.id_survey]
+    );
+
+    await registrarEventoCustodia({
+      id_doc: idDocFinal,
+      id_doc_anterior: step2.id_doc_in,
+      id_survey: reg.id_survey,
+      id_flow: reg.id_flow,
+      tipo_documento: "IRL_DS44",
+      tipo_evento: "FIRMA_PREVENCIONISTA",
+      actor_id_user: reg.id_user_prev,
+      actor_rut: reg.rut || null,
+      actor_nombre: nombrePrev,
+      actor_rol: reg.cargo_prev || "PREVENCIONISTA",
+      sha256_resultado: hashPdfFinal,
+      ip_origen: ip_firma,
+      user_agent,
+      metadata_json: { id_fes_prev: fes2[0].id_fes, codigo_final: codigoFinal },
+    });
+
+    // Despacho automático de copia PDF final certificada al email_particular del trabajador (Ord. DT 428/2026)
+    await despacharCopiaLegalTrabajador({
+      id_user: reg.id_user,
+      id_survey: reg.id_survey,
+      id_doc: idDocFinal,
+      id_flow: reg.id_flow,
+      tipo_documento: "IRL_DS44",
+      nombre_documento: `IRL D.S. N° 44 Certificado: ${reg.name_template_srv}`,
+      codigo_verificacion: codigoFinal,
+      proyecto_nombre: reg.nombre_proyecto || "Terracon",
+      evento: "IRL_DS44_CERTIFICADO_COPIA_DT428",
+    });
+
     return {
       ok: true,
       id_survey: reg.id_survey,
@@ -1116,6 +1257,166 @@ class IrlModel {
       estado_srv: "APROBADO",
       pdf_url: `${apiPublicUrl}/api/archivo/terracon/${finalFileName}`
     };
+  }
+
+  /**
+   * Kárdex permanente de cobertura IRL por trabajador y proyecto (D.S. N° 44 Art. 15)
+   */
+  async obtenerKardexCobertura(id_proyecto = null) {
+    const params = [];
+    let filterPry = "";
+    if (id_proyecto && Number(id_proyecto) > 0) {
+      params.push(Number(id_proyecto));
+      filterPry = "AND (u.id_proyecto_actual = $1 OR irl.id_proyecto = $1)";
+    }
+
+    const { rows } = await this.pool.query(
+      `SELECT
+         u.id_user,
+         TRIM(CONCAT_WS(' ', u.name_frst, u.apellido_pat)) AS nombre,
+         COALESCE(u.rut, 'S/R') AS rut,
+         COALESCE(NULLIF(TRIM(u.json_data->>'cargo'), ''), c.nombre_cargo, 'Sin cargo') AS cargo,
+         u.email_particular,
+         COALESCE(u.modalidad_papel, false) AS modalidad_papel,
+         COALESCE(u.id_proyecto_actual, irl.id_proyecto) AS id_proyecto,
+         COALESCE(p.nombre_proyecto, 'Sin faena asignada') AS nombre_proyecto,
+         COALESCE(p.version_miper_vigente, 'v1.0') AS version_miper_proyecto,
+         irl.id_irl_registro,
+         irl.id_survey,
+         irl.tipo_gatillo,
+         irl.detalle_gatillo,
+         irl.version_miper AS version_miper_irl,
+         irl.estado_ciclo,
+         irl.fecha_emision,
+         irl.fecha_certificacion_apr,
+         irl.fecha_vencimiento,
+         irl.motivo_invalidacion,
+         irl.id_doc_final,
+         CASE
+           WHEN COALESCE(u.modalidad_papel, false) = true THEN 'MODALIDAD_PAPEL'
+           WHEN irl.id_irl_registro IS NULL THEN 'SIN_IRL'
+           WHEN irl.estado_ciclo = 'REQUIERE_REINSTRUCCION' THEN 'REQUIERE_REINSTRUCCION'
+           WHEN irl.estado_ciclo IN ('PENDIENTE_FIRMA_TRABAJADOR', 'PENDIENTE_CERTIFICACION_APR') THEN irl.estado_ciclo
+           WHEN irl.version_miper IS DISTINCT FROM COALESCE(p.version_miper_vigente, 'v1.0') THEN 'REQUIERE_REINSTRUCCION'
+           WHEN irl.fecha_vencimiento IS NOT NULL AND irl.fecha_vencimiento < CURRENT_DATE THEN 'VENCIDO'
+           WHEN irl.fecha_vencimiento IS NOT NULL AND irl.fecha_vencimiento <= (CURRENT_DATE + 30) THEN 'POR_VENCER'
+           ELSE 'VIGENTE'
+         END AS semaforo_estado,
+         CASE
+           WHEN irl.fecha_vencimiento IS NOT NULL THEN (irl.fecha_vencimiento - CURRENT_DATE)
+           ELSE NULL
+         END AS dias_restantes
+       FROM tsec_users u
+       LEFT JOIN tsec_cargos c ON c.id_cargo = u.id_cargo
+       LEFT JOIN LATERAL (
+         SELECT * FROM tsst_irl_registros r
+         WHERE r.id_user_trabajador = u.id_user
+           AND r.estado_ciclo <> 'SUPERADO_NUEVA_EMISION'
+         ORDER BY r.id_irl_registro DESC
+         LIMIT 1
+       ) irl ON true
+       LEFT JOIN tpry_proyecto p ON p.id_proyecto = COALESCE(u.id_proyecto_actual, irl.id_proyecto)
+       WHERE COALESCE(u.activo, true) = true
+       ${filterPry}
+       ORDER BY
+         CASE
+           WHEN irl.estado_ciclo = 'REQUIERE_REINSTRUCCION' THEN 1
+           WHEN irl.id_irl_registro IS NULL THEN 3
+           ELSE 2
+         END,
+         u.name_frst ASC, u.apellido_pat ASC
+       LIMIT 250`,
+      params
+    );
+
+    const kpis = {
+      total: rows.length,
+      vigentes: rows.filter((r) => r.semaforo_estado === 'VIGENTE').length,
+      por_vencer: rows.filter((r) => r.semaforo_estado === 'POR_VENCER').length,
+      requieren_reinstruccion: rows.filter((r) => ['REQUIERE_REINSTRUCCION', 'VENCIDO'].includes(r.semaforo_estado)).length,
+      pendientes_firma: rows.filter((r) => ['PENDIENTE_FIRMA_TRABAJADOR', 'PENDIENTE_CERTIFICACION_APR'].includes(r.semaforo_estado)).length,
+      sin_irl_o_papel: rows.filter((r) => ['SIN_IRL', 'MODALIDAD_PAPEL'].includes(r.semaforo_estado)).length,
+    };
+
+    return { ok: true, kpis, gatillos_legales: GATILLOS_LEGALES_DS44, registros: rows };
+  }
+
+  /**
+   * Procesa un evento operacional gatillo (D.S. N° 44 Art. 15) que exige reinstrucción IRL
+   */
+  async procesarEventoGatillo({
+    tipo_evento,
+    id_user_trabajador = null,
+    id_proyecto = null,
+    nuevo_id_proyecto = null,
+    nuevo_cargo = null,
+    nueva_version_miper = null,
+    motivo = "",
+  }) {
+    if (!GATILLOS_LEGALES_DS44.includes(tipo_evento)) {
+      throw new Error(`Gatillo legal inválido. Valores permitidos: ${GATILLOS_LEGALES_DS44.join(', ')}`);
+    }
+
+    let afectados = 0;
+    const motivoFinal = String(motivo || '').trim() || `Gatillo legal D.S. 44: ${tipo_evento}`;
+
+    if (tipo_evento === 'ACTUALIZACION_MIPER_ANUAL') {
+      if (!id_proyecto) throw new Error('Debe indicar id_proyecto para actualización de MIPER.');
+      const ver = String(nueva_version_miper || '').trim();
+      if (!ver) throw new Error('Debe indicar nueva_version_miper (ej. v2.0).');
+      await this.pool.query(
+        'UPDATE tpry_proyecto SET version_miper_vigente = $2, fecha_actualizacion_miper = NOW() WHERE id_proyecto = $1',
+        [Number(id_proyecto), ver]
+      );
+      const upd = await this.pool.query(
+        `UPDATE tsst_irl_registros
+         SET estado_ciclo = 'REQUIERE_REINSTRUCCION',
+             motivo_invalidacion = $2,
+             fecha_invalidacion = NOW(),
+             updated_at = NOW()
+         WHERE id_proyecto = $1
+           AND estado_ciclo IN ('VIGENTE', 'POR_VENCER')
+           AND version_miper IS DISTINCT FROM $3`,
+        [Number(id_proyecto), `Actualización MIPER de faena a ${ver}. ${motivoFinal}`, ver]
+      );
+      afectados = upd.rowCount;
+      return { ok: true, tipo_evento, nueva_version_miper: ver, trabajadores_invalidados: afectados };
+    }
+
+    if (!id_user_trabajador) {
+      throw new Error('Debe indicar id_user_trabajador para este evento.');
+    }
+
+    if (tipo_evento === 'MOVILIZACION_CENTRO_TRABAJO' && nuevo_id_proyecto) {
+      await this.pool.query(
+        'UPDATE tsec_users SET id_proyecto_actual = $2, fecha_actualizacion = NOW() WHERE id_user = $1',
+        [Number(id_user_trabajador), Number(nuevo_id_proyecto)]
+      );
+    }
+
+    if (tipo_evento === 'CAMBIO_CARGO' && nuevo_cargo) {
+      await this.pool.query(
+        `UPDATE tsec_users
+         SET json_data = COALESCE(json_data::jsonb, '{}'::jsonb) || jsonb_build_object('cargo', $2::text),
+             fecha_actualizacion = NOW()
+         WHERE id_user = $1`,
+        [Number(id_user_trabajador), String(nuevo_cargo).trim()]
+      );
+    }
+
+    const upd = await this.pool.query(
+      `UPDATE tsst_irl_registros
+       SET estado_ciclo = 'REQUIERE_REINSTRUCCION',
+           motivo_invalidacion = $2,
+           fecha_invalidacion = NOW(),
+           updated_at = NOW()
+       WHERE id_user_trabajador = $1
+         AND estado_ciclo IN ('VIGENTE', 'POR_VENCER')`,
+      [Number(id_user_trabajador), motivoFinal]
+    );
+    afectados = upd.rowCount;
+
+    return { ok: true, tipo_evento, id_user_trabajador: Number(id_user_trabajador), registros_marcados: afectados };
   }
 }
 

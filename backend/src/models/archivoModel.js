@@ -1,5 +1,32 @@
-//const db = require('../config/dbConfig');
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
 const pool = require("../config/postgresPool");
+
+function computeFileMeta(pathDoc, nameDocInterno) {
+  try {
+    const candidates = [];
+    if (pathDoc) {
+      candidates.push(pathDoc);
+      if (nameDocInterno && !String(pathDoc).endsWith(nameDocInterno)) {
+        candidates.push(path.join(pathDoc, nameDocInterno));
+      }
+    }
+    if (nameDocInterno) {
+      candidates.push(path.join(process.env.STORAGE_ROOT || '/u05/LeanDocs', 'terracon', nameDocInterno));
+    }
+    for (const c of candidates) {
+      if (c && fs.existsSync(c) && fs.statSync(c).isFile()) {
+        const buf = fs.readFileSync(c);
+        return {
+          sha256_hash: crypto.createHash('sha256').update(buf).digest('hex'),
+          size_bytes: buf.length
+        };
+      }
+    }
+  } catch (_) {}
+  return { sha256_hash: null, size_bytes: null };
+}
 
 class Archivo {
   constructor() {
@@ -16,6 +43,7 @@ class Archivo {
     id_user,
     estado
   ) {
+    const meta = computeFileMeta(path_doc, name_doc_interno);
     const sql = `INSERT INTO tfmg_file (
                 tipo_doc,
                 mimetype,
@@ -23,9 +51,11 @@ class Archivo {
                 name_doc_interno,
                 path_doc,
                 id_user,
-                estado
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7)
-            RETURNING id_doc, fecha_creacion, name_doc_orig, name_doc_interno`;
+                estado,
+                sha256_hash,
+                size_bytes
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+            RETURNING id_doc, fecha_creacion, name_doc_orig, name_doc_interno, sha256_hash, size_bytes`;
     try {
       const { rows } = await this.pool.query(sql, [
         tipo_doc,
@@ -35,6 +65,8 @@ class Archivo {
         path_doc,
         id_user,
         estado,
+        meta.sha256_hash,
+        meta.size_bytes,
       ]);
       return rows[0] || null;
     } catch (err) {
@@ -44,32 +76,37 @@ class Archivo {
   }
 
   async guardarArchivoDesdeRutaTransaccional(data) {
-  const query = `
-    INSERT INTO tfmg_file (
-      tipo_doc,
-      mimetype,
-      name_doc_orig,
-      name_doc_interno,
-      path_doc,
-      id_user,
-      estado
-    ) VALUES ($1, $2, $3, $4, $5, $6, $7)
-    RETURNING id_doc;
-  `;
+    const meta = computeFileMeta(data.path_doc, data.name_doc_interno);
+    const query = `
+      INSERT INTO tfmg_file (
+        tipo_doc,
+        mimetype,
+        name_doc_orig,
+        name_doc_interno,
+        path_doc,
+        id_user,
+        estado,
+        sha256_hash,
+        size_bytes
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      RETURNING id_doc;
+    `;
 
-  const values = [
-    data.tipo_doc,
-    data.mimetype,
-    data.name_doc_orig,
-    data.name_doc_interno,
-    data.path_doc,
-    data.id_user,
-    data.estado
-  ];
+    const values = [
+      data.tipo_doc,
+      data.mimetype,
+      data.name_doc_orig,
+      data.name_doc_interno,
+      data.path_doc,
+      data.id_user,
+      data.estado,
+      meta.sha256_hash,
+      meta.size_bytes
+    ];
 
-  const result = await this.pool.query(query, values);
-  return result.rows[0].id_doc;
-}
+    const result = await this.pool.query(query, values);
+    return result.rows[0].id_doc;
+  }
 
   async insertarTfmgCnxLoad(data) {
     const {

@@ -116,6 +116,24 @@ const router = createRouter({
       meta: { public: true },
     },
     {
+      path: '/mis-documentos',
+      name: 'misDocumentos',
+      component: () => import('@/pages/misDocumentos.vue'),
+      meta: { requireAuth: true },
+    },
+    {
+      path: '/fiscalizacion-dt',
+      name: 'fiscalizacionDtPublic',
+      component: () => import('@/pages/fiscalizacionDt.vue'),
+      meta: { public: true },
+    },
+    {
+      path: '/verificar/:codigo?',
+      name: 'verificarDocumentoPublic',
+      component: () => import('@/pages/verificarDocumento.vue'),
+      meta: { public: true },
+    },
+    {
       path: '/seguimiento',
       name: 'seguimiento',
       component: () => import('@/pages/dashboardSeguimiento.vue'),

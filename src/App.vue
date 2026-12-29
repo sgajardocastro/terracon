@@ -152,6 +152,14 @@
             <v-list-item-title>Equipamiento</v-list-item-title>
           </v-list-item>
 
+          <v-list-item to="/mis-documentos" value="mis-documentos" nav>
+            <template #prepend>
+              <v-icon icon="mdi-folder-lock-outline" />
+            </template>
+
+            <v-list-item-title>Mis Documentos (DT)</v-list-item-title>
+          </v-list-item>
+
           <v-list-item v-if="hasCnxRole" to="/formularios" value="formularios" nav>
             <template #prepend>
               <v-icon icon="mdi-clipboard-text-outline" />

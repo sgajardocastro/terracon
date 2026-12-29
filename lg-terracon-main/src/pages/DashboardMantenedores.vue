@@ -77,6 +77,13 @@
             />
             Enrolamiento
           </v-tab>
+          <v-tab value="surveys">
+            <v-icon
+              start
+              icon="mdi-cellphone-link"
+            />
+            Surveys (Tri-Vista)
+          </v-tab>
         </v-tabs>
 
         <v-divider />
@@ -138,6 +145,15 @@
                 />
               </keep-alive>
             </v-window-item>
+
+            <v-window-item value="surveys">
+              <keep-alive>
+                <MantenedorSurveysPreview
+                  :search="search"
+                  :refresh-key="refreshKey.surveys"
+                />
+              </keep-alive>
+            </v-window-item>
           </v-window>
         </v-card-text>
       </v-card>
@@ -154,6 +170,7 @@ import MantenedorProyectos from '../components/mantenedores/MantenedorProyectos.
 import MantenedorEquipos from '../components/mantenedores/MantenedorEquipos.vue'
 import MantenedorRoles from '../components/mantenedores/MantenedorRoles.vue'
 import MantenedorEnrolamiento from '../components/mantenedores/MantenedorEnrolamiento.vue'
+import MantenedorSurveysPreview from '../components/mantenedores/MantenedorSurveysPreview.vue'
 
 const tab = ref('usuarios')
 const search = ref('')
@@ -164,6 +181,7 @@ const refreshKey = reactive({
   equipos: 0,
   roles: 0,
   enrolamiento: 0,
+  surveys: 0,
 })
 
 const equiposContext = reactive({

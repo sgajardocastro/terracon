@@ -10,9 +10,13 @@ const Archivo = require("../models/archivoModel");
 const { generarYGuardarPDF, generarYGuardarPDF2 } = require('../controllers/exportarController');
 const archivo = new Archivo();
 const { validarTsa } = require('../services/tsaValidateService');
+const { registrarEventoCustodia, guardarTrazoCanvasPng } = require('../services/trazabilidadCustodiaService');
 
-// URL donde el usuario puede ir a validar el documento
-const VALIDATION_URL = 'https://servidor.leanglobal.cl/validador-doc';
+// URL dinámica de verificación pública QR (Ord. DT N° 428/2026)
+function getBaseWebUrl() {
+  return (process.env.BASE_URL || 'https://servidor.leanglobal.cl/lg-terracon-dev').replace(/\/$/, '');
+}
+const VALIDATION_URL = `${getBaseWebUrl()}/verificar`;
 
 // Servicio TSA (FreeTSA)
 const { obtenerSelloTiempo } = require('../services/tsaService');
@@ -582,10 +586,9 @@ module.exports = {
       const pdfDoc = await PDFDocument.load(existingPdfBytes);
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-      // QR pequeño para el footer: usamos el nombre interno del archivo
-      const internalName = path.basename(pdfPath);
+      // QR pequeño para el footer: apunta dinámicamente al verificador público QR DT 428
       const qrFooterDataUrl = await QRCode.toDataURL(
-        `https://servidor.leanglobal.cl/lean-services/api/archivo/terracon/${internalName}`
+        `${getBaseWebUrl()}/verificar/${codigoDisplay}`
       );
       const qrFooterBytes = qrFooterDataUrl.split(',')[1];
       const qrFooterBuffer = Buffer.from(qrFooterBytes, 'base64');
@@ -633,6 +636,23 @@ module.exports = {
         metodo_autenticacion,
         pass_fes,
         tsa_token
+      });
+
+      // 3.1) Registrar evento inmutable en cadena de custodia DT 428
+      await registrarEventoCustodia({
+        id_doc: idDocNuevo,
+        id_survey: id_survey || null,
+        id_flow: id_flow || null,
+        tipo_documento: 'PROTOCOLO_SST',
+        tipo_evento: aprueba_rechaza === 'RECHAZA' ? 'RECHAZO_APROBADOR' : 'FIRMA_APROBADOR',
+        actor_id_user: id_user,
+        actor_rut: rut || null,
+        actor_nombre: nombre || `Usuario #${id_user}`,
+        actor_rol: rol_nombre || 'FIRMANTE_FES',
+        sha256_resultado: hash_pdf,
+        ip_origen: ip_firma,
+        user_agent,
+        metadata_json: { id_fes: inserted.id_fes, codigo_display: codigoDisplay, id_flow_stp },
       });
 
       // 4) Devolver resultado

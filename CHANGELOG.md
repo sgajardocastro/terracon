@@ -4,6 +4,36 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-29] - PWA v1.0.138 / Web v1.0.141
+- **Ambiente:** DEV
+- **Cambios:** Agrega explicacion funcional QR al byte y Muestra Interactiva Tri-Vista de formularios en informe Karina (validacion-seguridad)
+
+
+## [2026-12-29] - PWA v1.0.137 / Web v1.0.140
+- **Ambiente:** DEV
+- **Cambios:** Unificacion QR en IRL/Colectiva y Verificador Publico PDF SHA-256 al byte (SPEC_VERIFICADOR_QR_INTEGRIDAD_PDF)
+
+
+## [2026-12-29] - PWA v1.0.136 / Web v1.0.139
+- **Ambiente:** DEV
+- **Cambios:** Pestana Estandar DT Ord 428 con PDF oficial en validacion-seguridad y Visor Tri-Vista de Surveys en Mantenedores
+
+
+## [2026-12-29] - PWA v1.0.135 / Web v1.0.138
+- **Ambiente:** DEV
+- **Cambios:** Fix ESLint no-empty y route guard Mis Documentos DT en PWA
+
+
+## [2026-12-29] - PWA v1.0.134 / Web v1.0.137
+- **Ambiente:** DEV
+- **Cambios:** Fix route guard auth check para Mis Documentos DT en PWA
+
+
+## [2026-12-29] - PWA v1.0.133 / Web v1.0.136
+- **Ambiente:** DEV
+- **Cambios:** Habilitacion Legal DT Ord. 428/2026, Mis Documentos, Portal Fiscalizacion DT y Ciclo Permanente IRL D.S. 44
+
+
 ## [2026-12-29] - PWA v1.0.132 / Web v1.0.135
 - **Ambiente:** DEV
 - **Cambios:** Cierre Capa 2: 56/57 PDFs reales unicos en DEV y denominador limpio en VerificationTab
