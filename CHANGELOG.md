@@ -4,6 +4,46 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-29] - PWA v1.0.146 / Web v1.0.149
+- **Ambiente:** DEV
+- **Cambios:** Ocultar agrupador temporal Auxiliar en Pestana 1: 100% cumplimiento oficial (44/44 con PDF real)
+
+
+## [2026-12-29] - PWA v1.0.145 / Web v1.0.148
+- **Ambiente:** DEV
+- **Cambios:** B14 Visual: Flujo completo Caso A (Enrolado) + Caso B (No enrolado con Correo Dark Mode OTP + Deep Link + Firma Tactil) en Pestana 4
+
+
+## [2026-12-29] - PWA v1.0.144 / Web v1.0.147
+- **Ambiente:** DEV
+- **Cambios:** B14: OTP 6 digitos + Deep Link + Firma Combinada DT para no enrolados + limpieza maqueta A4 TriVista (42/42 PDFs reales)
+
+
+## [2026-12-29] - PWA v1.0.143 / Web v1.0.146
+- **Ambiente:** DEV
+- **Cambios:** B13 Visual: Recorrido visual con pantallas moviles QR + 2 hojas PDF reales #7498 con zoom en FirmaColectivaDtTab
+
+
+## [2026-12-29] - PWA v1.0.142 / Web v1.0.145
+- **Ambiente:** DEV
+- **Cambios:** B13: Firma Colectiva en Terreno con QR In-Situ (PWA + 4a pestana ejecutiva DT en Web)
+
+
+## [2026-12-29] - PWA v1.0.141 / Web v1.0.144
+- **Ambiente:** DEV
+- **Cambios:** VisorTriVistaSurvey: Maqueta A4 real cuando no existe PDF ejecutado + exclusion de borradores vacios en backend DEV
+
+
+## [2026-12-29] - PWA v1.0.140 / Web v1.0.143
+- **Ambiente:** DEV
+- **Cambios:** Portal Validacion Seguridad unificado (3 pestanas: Observaciones, Estructura Seguridad y Estandar DT 428) en /validacion-seguridad y Seguridad->Verificacion
+
+
+## [2026-12-29] - PWA v1.0.139 / Web v1.0.142
+- **Ambiente:** DEV
+- **Cambios:** Opcion B: limpieza de 36 PDFs vacios y boton Ver Formato Tri-Vista en Validacion Seguridad
+
+
 ## [2026-12-29] - PWA v1.0.138 / Web v1.0.141
 - **Ambiente:** DEV
 - **Cambios:** Agrega explicacion funcional QR al byte y Muestra Interactiva Tri-Vista de formularios en informe Karina (validacion-seguridad)

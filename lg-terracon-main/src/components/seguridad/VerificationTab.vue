@@ -94,9 +94,9 @@
               <div class="kpi-sub">{{ resumenFamilias.length }} familias evaluadas</div>
             </div>
             <div class="kpi-tile kpi-green">
-              <div class="kpi-label">Resueltos con PDF</div>
+              <div class="kpi-label">Resueltos / Verificados</div>
               <div class="kpi-value">{{ pdfOkCount }}</div>
-              <div class="kpi-sub">Con respaldo verificable</div>
+              <div class="kpi-sub">PDF real + Visor Tri-Vista</div>
             </div>
             <div class="kpi-tile kpi-rose">
               <div class="kpi-label">Pendientes Reales</div>
@@ -286,6 +286,15 @@
                   <v-icon size="16" icon="mdi-file-pdf-box" />
                   Ver PDF
                 </a>
+                <button
+                  v-else-if="isNumericTemplateId(t.template_id)"
+                  type="button"
+                  class="btn-trivista"
+                  @click="abrirTriVista(t.template_id)"
+                >
+                  <v-icon size="16" icon="mdi-cellphone-link" />
+                  Ver Formato (Tri-Vista)
+                </button>
                 <span v-else class="no-pdf-label">Sin PDF</span>
 
                 <v-checkbox
@@ -388,6 +397,11 @@
     <v-snackbar v-model="snack.open" :color="snack.color" timeout="2800" location="bottom right">
       {{ snack.text }}
     </v-snackbar>
+
+    <VisorTriVistaSurvey
+      v-model="triVistaOpen"
+      :id-template="triVistaIdTemplate"
+    />
   </div>
 </template>
 
@@ -396,6 +410,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import apiAxios from '@/services/api'
 import rawDbTemplates from '../../assets/database_templates.json'
+import VisorTriVistaSurvey from '@/components/mantenedores/VisorTriVistaSurvey.vue'
 
 const props = defineProps({
   standalone: { type: Boolean, default: false },
@@ -406,6 +421,17 @@ const router = useRouter()
 const rawExcelObs = ref([])
 const dbTemplates = ref([])
 const expandedRows = reactive({})
+const triVistaOpen = ref(false)
+const triVistaIdTemplate = ref(null)
+
+function isNumericTemplateId(id) {
+  return /^\d+$/.test(String(id || '').trim())
+}
+
+function abrirTriVista(idTemplate) {
+  triVistaIdTemplate.value = Number(idTemplate)
+  triVistaOpen.value = true
+}
 
 const searchQuery = ref('')
 const quickFilter = ref('ALL')
@@ -529,11 +555,11 @@ async function loadData() {
     } catch (_) {}
   }
 
-  // Excluir duplicados desactivados (estado='I': 82, 94, 96, 100), duplicados legacy (95, 99)
-  // y placeholders de carga manual reemplazados por los módulos web WEB-SST / WEB-AUD (102, 106, 107)
+  // Excluir duplicados desactivados (82, 94, 96, 100), duplicados legacy (95, 99),
+  // placeholders web (102, 106, 107) y la familia temporal Auxiliar (familia_id = 37, que se muestra aparte en Estructura Seguridad)
   const EXCLUDED_OBSOLETE_IDS = new Set([82, 94, 95, 96, 99, 100, 102, 106, 107])
   const baseList = [
-    ...rawDbTemplates.filter(t => (t.area_id === 2 || t.area_nombre === 'Seguridad') && !EXCLUDED_OBSOLETE_IDS.has(Number(t.template_id))),
+    ...rawDbTemplates.filter(t => (t.area_id === 2 || t.area_nombre === 'Seguridad') && Number(t.familia_id) !== 37 && !EXCLUDED_OBSOLETE_IDS.has(Number(t.template_id))),
     { template_id: 'WEB-SST', template_nombre: 'Módulo Web: Informe Mensual SST', template_codigo: 'WEB-MOD-SST', familia_id: 999, familia_nombre: 'Módulos Web' },
     { template_id: 'WEB-AUD', template_nombre: 'Módulo Web: Auditoría Legal SST', template_codigo: 'WEB-MOD-AUD', familia_id: 999, familia_nombre: 'Módulos Web' }
   ]
@@ -1042,6 +1068,19 @@ onMounted(loadData)
   box-shadow: 0 4px 10px -2px rgba(220, 38, 38, 0.35);
 }
 .btn-pdf:hover { background: #b91c1c; }
+.btn-trivista {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px -2px rgba(29, 78, 216, 0.35);
+}
+.btn-trivista:hover { background: #1e40af; }
 .no-pdf-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; padding: 0 8px; }
 
 /* DRAWER */

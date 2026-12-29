@@ -597,7 +597,7 @@
 
                 <!-- TAB 5: Verificación -->
                 <v-tabs-window-item value="five">
-                  <VerificationTab />
+                  <PortalValidacionSeguridad />
                 </v-tabs-window-item>
 
                 <!-- TAB 6: Protocolo IRL — DS 44 Doble Firma -->
@@ -637,7 +637,7 @@ import { ref, onMounted, computed, watch, nextTick } from 'vue';
 import apiAxios from '@/services/api';
 
 import { useRouter, useRoute } from 'vue-router'
-import VerificationTab from '@/components/seguridad/VerificationTab.vue';
+import PortalValidacionSeguridad from '@/components/seguridad/PortalValidacionSeguridad.vue';
 import PanelIrlDs44 from '@/components/seguridad/PanelIrlDs44.vue';
 
 import { useUserDetailStore } from "@/stores/userDetail";

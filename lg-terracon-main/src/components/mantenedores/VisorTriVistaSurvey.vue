@@ -241,9 +241,8 @@
             </div>
           </div>
 
-          <v-alert v-else type="warning" variant="tonal" class="my-4">
-            Este template aún no tiene un PDF firmado emitido en <code>DEV</code>. Puedes inspeccionar su estructura en las pestañas
-            <strong>Móvil PWA (390×844)</strong> y <strong>Vista Web</strong>.
+          <v-alert v-else type="info" variant="tonal" class="my-4">
+            Este formulario aún no cuenta con un PDF emitido en DEV. Revisa las pestañas <strong>Móvil PWA</strong> y <strong>Vista Web</strong>.
           </v-alert>
         </div>
       </v-card-text>

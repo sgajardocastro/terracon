@@ -1,41 +1,20 @@
 <template>
   <div class="standalone-shell">
-    <!-- Barra superior de navegación de pestañas ejecutivas -->
+    <!-- Barra superior de marca -->
     <div class="standalone-topbar">
       <div class="topbar-inner">
         <div class="brand-block">
           <span class="brand-badge">TERRACON</span>
-          <span class="brand-subtitle">Portal Ejecutivo de Validación HSEC &amp; Cumplimiento DT</span>
+          <span class="brand-subtitle">Portal Ejecutivo de Validación HSEC, Estructura de Seguridad &amp; Cumplimiento DT</span>
         </div>
-        <v-tabs
-          v-model="activeTab"
-          color="amber-darken-2"
-          bg-color="transparent"
-          density="comfortable"
-          dark
-        >
-          <v-tab value="karina" prepend-icon="mdi-clipboard-check-outline" class="text-none font-weight-bold">
-            Cierre Observaciones Karina Castillo (98%)
-          </v-tab>
-          <v-tab value="dt428" prepend-icon="mdi-scale-balance" class="text-none font-weight-bold">
-            Estándar DT Ord. N° 428/2026 &amp; Autorización
-          </v-tab>
-        </v-tabs>
       </div>
     </div>
 
     <div class="standalone-body">
-      <v-window v-model="activeTab">
-        <v-window-item value="karina">
-          <VerificationTab
-            :standalone="true"
-            :initial-presentation="true"
-          />
-        </v-window-item>
-        <v-window-item value="dt428">
-          <EstandarDt428Tab />
-        </v-window-item>
-      </v-window>
+      <PortalValidacionSeguridad
+        :standalone="true"
+        :initial-presentation="true"
+      />
     </div>
 
     <footer class="standalone-footer">
@@ -48,11 +27,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import VerificationTab from '@/components/seguridad/VerificationTab.vue'
-import EstandarDt428Tab from '@/components/seguridad/EstandarDt428Tab.vue'
-
-const activeTab = ref('karina')
+import PortalValidacionSeguridad from '@/components/seguridad/PortalValidacionSeguridad.vue'
 </script>
 
 <style scoped>
@@ -65,7 +40,7 @@ const activeTab = ref('karina')
 .standalone-topbar {
   background: #0f172a;
   border-bottom: 2px solid #d97706;
-  padding: 6px 20px 0;
+  padding: 10px 20px;
 }
 .topbar-inner {
   max-width: 1360px;
@@ -80,7 +55,6 @@ const activeTab = ref('karina')
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-bottom: 6px;
 }
 .brand-badge {
   background: #d97706;

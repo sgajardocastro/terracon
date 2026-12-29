@@ -50,6 +50,16 @@
     <div v-if="!estadoMonitor.cerrado">
       <div class="d-flex flex-wrap ga-2 mb-3">
         <v-btn
+          size="small"
+          color="blue-darken-3"
+          variant="elevated"
+          prepend-icon="mdi-qrcode"
+          :loading="cargandoQr"
+          @click="abrirModalQr"
+        >
+          Mostrar QR en Terreno
+        </v-btn>
+        <v-btn
           v-if="sugeridosProyecto.length"
           size="small"
           color="primary"
@@ -231,6 +241,60 @@
       </v-btn>
     </div>
 
+    <!-- Modal QR de Asistencia en Terreno (B13) -->
+    <v-dialog v-model="dialogQr" max-width="440">
+      <v-card class="rounded-xl text-center pa-4">
+        <v-card-title class="text-subtitle-1 font-weight-bold d-flex align-center justify-center ga-2">
+          <v-icon color="blue-darken-3" icon="mdi-qrcode-scan" />
+          QR de Registro en Terreno
+        </v-card-title>
+        <v-card-subtitle class="text-wrap">
+          {{ qrData.actividad || 'Actividad Colectiva' }} • {{ qrData.proyecto || 'Faena Terracon' }}
+        </v-card-subtitle>
+        <v-card-text class="pt-3">
+          <div v-if="qrData.qr_data_url" class="d-flex justify-center mb-3">
+            <img
+              :src="qrData.qr_data_url"
+              alt="QR Asistencia Terreno"
+              style="width: 260px; height: 260px; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px; background: #fff;"
+            >
+          </div>
+          <v-chip color="success" variant="flat" size="small" class="font-weight-bold mb-2">
+            {{ estadoMonitor.firmados }} asistente(s) firmado(s) en vivo
+          </v-chip>
+          <div class="text-caption text-medium-emphasis">
+            Cualquier trabajador (interno o subcontratista externo) puede escanear este QR con su cámara, ingresar su RUT y firmar con PIN FES sin instalar la PWA.
+          </div>
+        </v-card-text>
+        <v-card-actions class="justify-center flex-wrap ga-2 pb-3">
+          <v-btn
+            v-if="qrData.url_qr"
+            size="small"
+            variant="tonal"
+            color="primary"
+            prepend-icon="mdi-content-copy"
+            @click="copiarEnlace(qrData.url_qr)"
+          >
+            Copiar Enlace
+          </v-btn>
+          <v-btn
+            v-if="qrData.url_qr"
+            size="small"
+            variant="tonal"
+            color="amber-darken-3"
+            prepend-icon="mdi-open-in-new"
+            :href="qrData.url_qr"
+            target="_blank"
+          >
+            Abrir Vista Móvil
+          </v-btn>
+          <v-btn size="small" variant="text" @click="dialogQr = false">
+            Cerrar
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
     <!-- Modal Agregar Externo / Subcontratista -->
     <v-dialog v-model="dialogExterno" max-width="460">
       <v-card class="rounded-xl">
@@ -374,6 +438,42 @@ const estadoMonitor = reactive({
 })
 
 const dialogExterno = ref(false)
+const dialogQr = ref(false)
+const cargandoQr = ref(false)
+const qrData = reactive({
+  token_qr: null,
+  url_qr: null,
+  qr_data_url: null,
+  actividad: '',
+  proyecto: ''
+})
+
+async function abrirModalQr() {
+  if (!idSurvey.value) {
+    notify('Guarda primero el formulario para generar el QR.', 'warning')
+    return
+  }
+  cargandoQr.value = true
+  try {
+    const idRel = userDetailStore.userDetail?.id_user || ''
+    const q = idRel ? `?id_user_relator=${idRel}` : ''
+    const { data } = await apiAxios.get(`/colectiva/qr-sesion/${idSurvey.value}${q}`)
+    if (!data?.ok || !data?.qr_data_url) {
+      notify(data?.cerrado ? 'Esta actividad ya fue cerrada.' : 'No se pudo generar el QR de sesión.', 'warning')
+      return
+    }
+    qrData.token_qr = data.token_qr
+    qrData.url_qr = data.url_qr
+    qrData.qr_data_url = data.qr_data_url
+    qrData.actividad = data.actividad || ''
+    qrData.proyecto = data.proyecto || ''
+    dialogQr.value = true
+  } catch (e) {
+    notify(e?.response?.data?.error || 'Error generando QR en terreno.', 'error')
+  } finally {
+    cargandoQr.value = false
+  }
+}
 const formExterno = reactive({
   nombre: '',
   rut: '',
