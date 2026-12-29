@@ -7,6 +7,10 @@
           <span class="brand-badge">TERRACON</span>
           <span class="brand-subtitle">Portal Ejecutivo de Validación HSEC, Estructura de Seguridad &amp; Cumplimiento DT</span>
         </div>
+        <router-link to="/seguridad" class="btn-go-system">
+          <v-icon size="16" icon="mdi-open-in-app" />
+          <span>Ir al Sistema (Terracon DEV)</span>
+        </router-link>
       </div>
     </div>
 
@@ -69,6 +73,22 @@ import PortalValidacionSeguridad from '@/components/seguridad/PortalValidacionSe
   color: #e2e8f0;
   font-size: 13px;
   font-weight: 600;
+}
+.btn-go-system {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.btn-go-system:hover {
+  background: #b45309;
 }
 .standalone-body {
   flex: 1;

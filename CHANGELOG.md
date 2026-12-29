@@ -4,6 +4,11 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-29] - PWA v1.0.147 / Web v1.0.150
+- **Ambiente:** DEV
+- **Cambios:** Agregar boton Ir al Sistema (Terracon DEV) en barra superior de /validacion-seguridad
+
+
 ## [2026-12-29] - PWA v1.0.146 / Web v1.0.149
 - **Ambiente:** DEV
 - **Cambios:** Ocultar agrupador temporal Auxiliar en Pestana 1: 100% cumplimiento oficial (44/44 con PDF real)
