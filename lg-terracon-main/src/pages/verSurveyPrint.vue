@@ -1824,8 +1824,16 @@
                   >
                     <div class="mono-wrap">
                       <h4 class="mono-title">
-                        {{ attr.label || 'CHECK MONOFASICO TRIFASICO (PRUEBA)' }}
+                        {{ attr.label || 'CHECK MONOFASICO TRIFASICO' }}
                       </h4>
+                      <div
+                        v-if="attr.numeroInterno || attr.codigoColorMes"
+                        style="font-size: 9px; padding: 3px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: none;"
+                      >
+                        <span v-if="attr.numeroInterno"><strong>N° Interno:</strong> {{ attr.numeroInterno }}</span>
+                        <span v-if="attr.numeroInterno && attr.codigoColorMes"> &nbsp;|&nbsp; </span>
+                        <span v-if="attr.codigoColorMes"><strong>Código de Color (Mes):</strong> {{ attr.codigoColorMes }}</span>
+                      </div>
 
                       <table class="data-table mono-table">
                         <thead>
@@ -2552,6 +2560,12 @@
                     style="padding:0;"
                   >
                     <div class="vibro-wrap">
+                      <div
+                        v-if="attr.codigoColorMes"
+                        style="font-size: 9px; padding: 3px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: none;"
+                      >
+                        <strong>Código de Color Mantención (Mes):</strong> {{ attr.codigoColorMes }}
+                      </div>
                       <table class="data-table ilum-table">
                         <thead>
                           <tr>
@@ -2771,6 +2785,14 @@
                     style="padding:0;"
                   >
                     <div class="vibro-wrap">
+                      <div
+                        v-if="attr.identificadorEquipo || attr.operadorEquipo || attr.codigoColorMes"
+                        style="font-size: 9px; padding: 3px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: none;"
+                      >
+                        <span v-if="attr.identificadorEquipo"><strong>N° Interno / Marca:</strong> {{ attr.identificadorEquipo }}</span>
+                        <span v-if="attr.operadorEquipo"> &nbsp;|&nbsp; <strong>Operador:</strong> {{ attr.operadorEquipo }}</span>
+                        <span v-if="attr.codigoColorMes"> &nbsp;|&nbsp; <strong>Código de Color (Mes):</strong> {{ attr.codigoColorMes }}</span>
+                      </div>
                       <table class="data-table vibro-table">
                         <thead>
                           <tr>
@@ -2882,6 +2904,14 @@
                     style="padding:0;"
                   >
                     <div class="vibro-wrap">
+                      <div
+                        v-if="attr.identificadorEquipo || attr.operadorEquipo || attr.codigoColorMes"
+                        style="font-size: 9px; padding: 3px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: none;"
+                      >
+                        <span v-if="attr.identificadorEquipo"><strong>N° Interno / Marca:</strong> {{ attr.identificadorEquipo }}</span>
+                        <span v-if="attr.operadorEquipo"> &nbsp;|&nbsp; <strong>Operador:</strong> {{ attr.operadorEquipo }}</span>
+                        <span v-if="attr.codigoColorMes"> &nbsp;|&nbsp; <strong>Código de Color (Mes):</strong> {{ attr.codigoColorMes }}</span>
+                      </div>
                       <table class="data-table vibro-table">
                         <thead>
                           <tr>
@@ -4925,7 +4955,16 @@ function getSpecialItemLabel(item) {
 
 function getSpecialObs(item) {
   if (!item || typeof item !== 'object') return '';
-  return item.obs ?? item.observacion ?? item.observaciones ?? '';
+  const direct = item.obs ?? item.observacion ?? item.observaciones ?? '';
+  if (String(direct).trim()) return String(direct).trim();
+  if (item.obsByDay && typeof item.obsByDay === 'object' && !Array.isArray(item.obsByDay)) {
+    const dayLabels = { l: 'Lun', lun: 'Lun', ma: 'Mar', mar: 'Mar', mi: 'Mié', mie: 'Mié', j: 'Jue', jue: 'Jue', v: 'Vie', vie: 'Vie' };
+    const parts = Object.entries(item.obsByDay)
+      .filter(([, val]) => val !== null && val !== undefined && String(val).trim() !== '')
+      .map(([k, val]) => `${dayLabels[String(k).toLowerCase()] || k.toUpperCase()}: ${String(val).trim()}`);
+    if (parts.length) return parts.join(' | ');
+  }
+  return '';
 }
 
 function isTruthyDayValue(v) {

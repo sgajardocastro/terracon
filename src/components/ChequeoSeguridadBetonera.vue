@@ -1,5 +1,44 @@
 <template>
   <div class="betonera-check">
+    <v-card variant="outlined" class="pa-3 mb-3 rounded-lg">
+      <v-row dense>
+        <v-col cols="12" md="4">
+          <v-text-field
+            v-model="attr.identificadorEquipo"
+            :disabled="disabled"
+            variant="outlined"
+            density="compact"
+            hide-details
+            label="N° Interno / Marca Betonera"
+            @update:model-value="emitChange"
+          />
+        </v-col>
+        <v-col cols="12" md="4">
+          <v-text-field
+            v-model="attr.operadorEquipo"
+            :disabled="disabled"
+            variant="outlined"
+            density="compact"
+            hide-details
+            label="Operador / Persona que utilizará el equipo"
+            @update:model-value="emitChange"
+          />
+        </v-col>
+        <v-col cols="12" md="4">
+          <v-select
+            v-model="attr.codigoColorMes"
+            :items="['AMARILLO (Ene/May/Sep)', 'ROJO (Feb/Jun/Oct)', 'AZUL (Mar/Jul/Nov)', 'VERDE (Abr/Ago/Dic)']"
+            :disabled="disabled"
+            variant="outlined"
+            density="compact"
+            hide-details
+            label="Código de Color Mantención (Mes)"
+            @update:model-value="emitChange"
+          />
+        </v-col>
+      </v-row>
+    </v-card>
+
     <v-expansion-panels multiple>
       <v-expansion-panel
         v-for="day in days"

@@ -1,0 +1,65 @@
+[
+  {
+    "id_template": 89,
+    "name_template_srv": "AST",
+    "codi_template_srv": "TPI-XXX-PRR-REG-003",
+    "id_flow_tmpl": 2,
+    "id_survey": 7500,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 143,
+    "name_template_srv": "REPORTE BRECHA DE CONTROL / PARALIZACIÓN DE FAENA",
+    "codi_template_srv": "TPI-XXX-PRR-REG-007",
+    "id_flow_tmpl": 7,
+    "id_survey": 7501,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 144,
+    "name_template_srv": "Reporte Flash",
+    "codi_template_srv": "TRV-PRR-REG-040",
+    "id_flow_tmpl": 7,
+    "id_survey": 7502,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 150,
+    "name_template_srv": "PERMISO DE BLOQUEO",
+    "codi_template_srv": "TPI-XXX-PRR-REG-027",
+    "id_flow_tmpl": 2,
+    "id_survey": 7503,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 168,
+    "name_template_srv": "CheckMonofasicoTrifasico",
+    "codi_template_srv": "CHK-MONO-TRI",
+    "id_flow_tmpl": 7,
+    "id_survey": 7504,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 170,
+    "name_template_srv": "CheckListBetonera",
+    "codi_template_srv": "CHK-BET",
+    "id_flow_tmpl": 7,
+    "id_survey": 7505,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 172,
+    "name_template_srv": "CheckListEquiposIluminacion",
+    "codi_template_srv": "CHK-ILUM",
+    "id_flow_tmpl": 7,
+    "id_survey": 7506,
+    "id_user": 58,
+    "id_proyecto": 9
+  }
+]

@@ -1,5 +1,16 @@
 <template>
   <div class="check-equipos-iluminacion">
+    <v-select
+      v-model="attr.codigoColorMes"
+      :items="['AMARILLO (Ene/May/Sep)', 'ROJO (Feb/Jun/Oct)', 'AZUL (Mar/Jul/Nov)', 'VERDE (Abr/Ago/Dic)']"
+      :disabled="disabled"
+      variant="outlined"
+      density="compact"
+      hide-details
+      label="Código de Color Mantención (Mes)"
+      class="mb-3"
+      @update:model-value="emitChange"
+    />
     <v-expansion-panels multiple>
       <v-expansion-panel v-for="day in days" :key="day.key" class="mb-3">
         <v-expansion-panel-title class="font-weight-bold">

@@ -129,6 +129,8 @@ import { computed, ref } from 'vue'
 import PdfViewer from '@/components/PdfViewer.vue'
 import FirmaDialog from '@/components/FirmaDialog.vue'
 
+const BASE_API = (process.env.VUE_APP_API_BASE_URL || '').replace(/\/$/, '')
+
 const props = defineProps({
   flujos: {
     type: Array,
@@ -227,7 +229,7 @@ function abrirCierre (flujo) {
   const docName = resolverDocumento(flujo)
 
   pdfUrl.value = docName
-    ? `/archivo/terracon/${docName}`
+    ? `${BASE_API}/archivo/terracon/${docName}`
     : ''
 
   dialogVerPdf.value = true
@@ -237,7 +239,7 @@ function abrirDialogFirma (flujo) {
   flujoSeleccionadoFirma.value = flujo
   const docName = resolverDocumento(flujo)
   pdfUrlFirma.value = docName
-    ? `/archivo/terracon/${docName}`
+    ? `${BASE_API}/archivo/terracon/${docName}`
     : ''
 
   dialogFirma.value = true

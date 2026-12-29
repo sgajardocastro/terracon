@@ -1,14 +1,30 @@
 <template>
   <div class="check-mono-tri">
-    <v-text-field
-      v-model="attr.numeroInterno"
-      :disabled="disabled"
-      variant="outlined"
-      density="compact"
-      label="N° interno del elemento inspeccionado"
-      class="mb-3"
-      @update:model-value="emitChange"
-    />
+    <v-row dense class="mb-3">
+      <v-col cols="12" md="6">
+        <v-text-field
+          v-model="attr.numeroInterno"
+          :disabled="disabled"
+          variant="outlined"
+          density="compact"
+          hide-details
+          label="N° interno del elemento inspeccionado"
+          @update:model-value="emitChange"
+        />
+      </v-col>
+      <v-col cols="12" md="6">
+        <v-select
+          v-model="attr.codigoColorMes"
+          :items="['AMARILLO (Ene/May/Sep)', 'ROJO (Feb/Jun/Oct)', 'AZUL (Mar/Jul/Nov)', 'VERDE (Abr/Ago/Dic)']"
+          :disabled="disabled"
+          variant="outlined"
+          density="compact"
+          hide-details
+          label="Código de Color Mantención (Mes)"
+          @update:model-value="emitChange"
+        />
+      </v-col>
+    </v-row>
 
     <v-expansion-panels multiple>
       <v-expansion-panel

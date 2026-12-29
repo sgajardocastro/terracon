@@ -1,0 +1,83 @@
+[
+  {
+    "id_template": 77,
+    "name_template_srv": "OBSERVACIÓN DE CONDUCTA - OPERACIÓN DE MÓVILES",
+    "codi_template_srv": "TPI-XXX-PRR-REG-013",
+    "id_flow_tmpl": 7,
+    "id_survey": 7507,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 86,
+    "name_template_srv": "Vehículos y Equipos Móviles",
+    "codi_template_srv": "TPI-XXX-PRR-REG-002",
+    "id_flow_tmpl": 7,
+    "id_survey": 7508,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 108,
+    "name_template_srv": "Inspección de Camión",
+    "codi_template_srv": "TPI-XXX-PRR-REG-008",
+    "id_flow_tmpl": 7,
+    "id_survey": 7509,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 109,
+    "name_template_srv": "EPP",
+    "codi_template_srv": "XXX",
+    "id_flow_tmpl": 7,
+    "id_survey": 7510,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 131,
+    "name_template_srv": "V4 - IRL-Soldador",
+    "codi_template_srv": "TPI-PRR-IRL-009",
+    "id_flow_tmpl": 21,
+    "id_survey": 7511,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 186,
+    "name_template_srv": "INSPECCIÓN DE MAQUINARIAS",
+    "codi_template_srv": "TPI-PRR-REG-010",
+    "id_flow_tmpl": 12,
+    "id_survey": 7512,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 187,
+    "name_template_srv": "INSPECCIÓN ACCESORIOS DE IZAJE (REG-018)",
+    "codi_template_srv": "REG-018",
+    "id_flow_tmpl": 12,
+    "id_survey": 7513,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 189,
+    "name_template_srv": "INSPECCIÓN DE ORDEN Y ASEO (REG-022)",
+    "codi_template_srv": "REG-022",
+    "id_flow_tmpl": 12,
+    "id_survey": 7514,
+    "id_user": 58,
+    "id_proyecto": 9
+  },
+  {
+    "id_template": 201,
+    "name_template_srv": "ANÁLISIS DE TRABAJO SEGURO (ATS)",
+    "codi_template_srv": "TPI-MET-PRR-REG-001",
+    "id_flow_tmpl": 7,
+    "id_survey": 7515,
+    "id_user": 58,
+    "id_proyecto": 9
+  }
+]

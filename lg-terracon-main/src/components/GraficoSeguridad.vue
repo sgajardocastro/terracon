@@ -21,9 +21,16 @@ import Highcharts from 'highcharts'
 const chartEl = ref(null)
 let chart = null
 
-// Categorías y datos (puedes traerlos de tu API y actualizar `data`)
+const props = defineProps({
+  seriesData: {
+    type: Array,
+    default: () => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+})
+
+// Categorías y datos (actualizados desde API /api/sst/dashboard-kpis)
 const categories = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
-const data = ref([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+const data = ref([...props.seriesData])
 
 // Configuración del chart
 const options = {
@@ -85,6 +92,16 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
   chart?.destroy()
 })
+
+watch(() => props.seriesData, (vals) => {
+  const arr = Array.isArray(vals) && vals.length === 12 ? vals : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  data.value = [...arr]
+  if (chart) {
+    const maxVal = Math.max(20, ...arr.map(v => Number(v) || 0))
+    chart.yAxis[0].update({ max: Math.ceil(maxVal * 1.2) }, false)
+    chart.series[0].setData(arr, true)
+  }
+}, { deep: true })
 
 // Si `data` cambia (por ejemplo, tras una llamada a tu API), actualizamos el gráfico
 watch(data, (vals) => {

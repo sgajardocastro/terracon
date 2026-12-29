@@ -1284,9 +1284,15 @@ async function obtenerPeriodos(){
   try {
     const response = await apiAxios.get('/servicio/leanglobal/obtenerPeriodos');
     const periodos = response.data?.datos || response.data || [];
-    mockPeriodos.value = periodos.filter(
-      (p) => String(p?.estado || '').trim().toLowerCase() === 'abierto'
-    );
+    const hoy = new Date();
+    const inicioMesActual = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    mockPeriodos.value = periodos.filter((p) => {
+      const esAbierto = String(p?.estado || '').trim().toLowerCase() === 'abierto';
+      if (!esAbierto) return false;
+      if (!p?.fecha_fin) return true;
+      const fin = new Date(String(p.fecha_fin).split('T')[0] + 'T23:59:59');
+      return fin >= inicioMesActual;
+    });
     console.log("mockPeriodos.value", mockPeriodos.value);
   } catch (err) {
     console.error(err);

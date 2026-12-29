@@ -1,1081 +1,520 @@
 <!-- src/components/seguridad/VerificationTab.vue -->
 <template>
-  <v-container
-    fluid
-    class="pa-2 custom-bg"
-  >
-    <!-- Compact Header / Toolbar -->
-    <v-card
-      flat
-      class="compact-header mb-2 pa-2 d-flex align-center justify-space-between flex-wrap ga-2 border-bottom"
-    >
-      <div class="d-flex align-center ga-2">
-        <v-avatar
-          color="primary"
-          size="32"
-        >
-          <v-icon
-            size="18"
-            icon="mdi-shield-check-outline"
-            class="text-white"
-          />
-        </v-avatar>
-        <div>
-          <h1 class="text-subtitle-2 font-weight-bold mb-0">
-            Trazabilidad de Seguridad (BD ref. gestion.md)
-          </h1>
-          <div class="text-caption text-grey-darken-1">
-            Base de datos: tpar_area (2) ➔ tsrv_tipo_template ➔ tstv_templates
+  <div class="exec-portal" :class="{ 'is-standalone': standalone }">
+    <div class="exec-container">
+      <!-- HERO EJECUTIVO DARK SLATE + AMBAR TERRACON -->
+      <section class="hero-card">
+        <div class="hero-accent-bar" />
+        <div class="hero-top">
+          <div class="hero-brand">
+            <div class="hero-icon-box">
+              <v-icon size="24" icon="mdi-shield-check" color="#f59e0b" />
+            </div>
+            <div>
+              <div class="hero-eyebrow">
+                TERRACON • SEGURIDAD &amp; SALUD OCUPACIONAL (HSEC)
+              </div>
+              <h1 class="hero-title">
+                Validación Ejecutiva — Trazabilidad DT
+              </h1>
+              <p class="hero-subtitle">
+                Estado consolidado de plantillas, checklists, informes SST, firma colectiva e IRL D.S. N° 44 con acceso directo a evidencias PDF.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <div class="mode-pill" v-if="!standalone">
+              <v-switch
+                v-model="modoPresentacion"
+                label="Modo Cliente"
+                color="amber"
+                density="compact"
+                hide-details
+                inset
+              />
+            </div>
+
+            <v-btn
+              size="small"
+              variant="flat"
+              class="btn-amber"
+              prepend-icon="mdi-share-variant"
+              @click="copiarLinkCliente"
+            >
+              Copiar Link Cliente
+            </v-btn>
+
+            <v-btn
+              v-if="!modoPresentacion && !standalone"
+              size="small"
+              variant="outlined"
+              class="btn-ghost"
+              prepend-icon="mdi-download-outline"
+              @click="exportState"
+            >
+              JSON
+            </v-btn>
+
+            <span class="status-dot-pill" :class="isServerConnected ? 'online' : 'local'">
+              <span class="dot" />
+              {{ isServerConnected ? 'En vivo' : 'Local' }}
+            </span>
+
+            <span v-if="autoSaveSuccess" class="saved-pill">
+              Guardado
+            </span>
           </div>
         </div>
-      </div>
 
-      <!-- Compact Stats summary inline -->
-      <div class="d-flex align-center ga-2 text-caption">
-        <v-chip
-          size="x-small"
-          color="primary"
-          variant="flat"
-        >
-          Total: {{ totalCount }}
-        </v-chip>
-        <v-chip
-          size="x-small"
-          color="info"
-          variant="flat"
-        >
-          Evidencias: {{ evidenceCount }}
-        </v-chip>
-        <v-chip
-          size="x-small"
-          color="success"
-          variant="flat"
-        >
-          PDF OK: {{ pdfOkCount }}
-        </v-chip>
-        <v-chip
-          size="x-small"
-          color="error"
-          variant="flat"
-        >
-          Con Obs Excel: {{ obsExcelCount }}
-        </v-chip>
-      </div>
+        <!-- KPIs + DONUT DE CUMPLIMIENTO -->
+        <div class="hero-metrics">
+          <div class="donut-panel">
+            <svg viewBox="0 0 120 120" class="donut-svg">
+              <circle cx="60" cy="60" r="50" class="donut-track" />
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                class="donut-progress"
+                :stroke-dasharray="donutCircumference"
+                :stroke-dashoffset="donutOffset"
+              />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct">{{ cumplimientoGlobalPct }}%</span>
+              <span class="donut-lbl">Cumplimiento</span>
+            </div>
+          </div>
 
-      <!-- Action tools -->
-      <div class="d-flex align-center ga-1">
-        <v-btn
-          size="x-small"
-          color="primary"
-          variant="outlined"
-          prepend-icon="mdi-export-variant"
-          class="text-none font-weight-bold"
-          @click="exportState"
-        >
-          Exportar JSON
-        </v-btn>
-        <v-btn
-          size="x-small"
-          color="primary"
-          variant="outlined"
-          prepend-icon="mdi-import"
-          class="text-none font-weight-bold"
-          @click="triggerImport"
-        >
-          Importar JSON
-        </v-btn>
-        
-        <v-chip
-          v-if="isServerConnected"
-          color="success"
-          variant="flat"
-          size="x-small"
-          prepend-icon="mdi-server"
-        >
-          Servidor (Compartido /data)
-        </v-chip>
-        <v-chip
-          v-else
-          color="grey-darken-1"
-          variant="tonal"
-          size="x-small"
-          prepend-icon="mdi-database-outline"
-        >
-          Navegador (Local)
-        </v-chip>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-label">Universo Total</div>
+              <div class="kpi-value text-white">{{ totalCount }}</div>
+              <div class="kpi-sub">{{ resumenFamilias.length }} familias evaluadas</div>
+            </div>
+            <div class="kpi-tile kpi-green">
+              <div class="kpi-label">Resueltos con PDF</div>
+              <div class="kpi-value">{{ pdfOkCount }}</div>
+              <div class="kpi-sub">Con respaldo verificable</div>
+            </div>
+            <div class="kpi-tile kpi-rose">
+              <div class="kpi-label">Pendientes Reales</div>
+              <div class="kpi-value">{{ pendientesRealesCount }}</div>
+              <div class="kpi-sub">Por confirmar o cerrar</div>
+            </div>
+            <div class="kpi-tile kpi-amber">
+              <div class="kpi-label">Con Obs. Karina</div>
+              <div class="kpi-value">{{ obsExcelCount }}</div>
+              <div class="kpi-sub">Planilla 260616</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <v-chip
-          v-if="autoSaveSuccess"
-          color="success"
-          variant="tonal"
-          size="x-small"
-          class="ml-1"
-        >
-          Guardado OK
-        </v-chip>
-        
-        <input
-          ref="fileInput"
-          type="file"
-          style="display: none;"
-          accept=".json"
-          @change="importState"
-        >
-      </div>
-    </v-card>
+      <!-- MATRIZ VISUAL DE FAMILIAS (CARDS CLICKEABLES) -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Resumen por Familia</h2>
+            <p class="section-desc">Haz clic en cualquier tarjeta para filtrar sus documentos y evidencias abajo.</p>
+          </div>
+          <v-btn
+            v-if="selectedFamiliaId !== null"
+            size="small"
+            variant="tonal"
+            color="primary"
+            prepend-icon="mdi-filter-remove-outline"
+            @click="selectedFamiliaId = null"
+          >
+            Mostrar todas ({{ totalCount }})
+          </v-btn>
+        </div>
 
-    <!-- Global Filter and Search Bar -->
-    <v-card
-      flat
-      class="mb-3 pa-2 border"
-    >
-      <v-row
-        dense
-        align="center"
-      >
-        <v-col
-          cols="12"
-          sm="6"
-          md="4"
-        >
-          <v-text-field
+        <div class="family-grid">
+          <button
+            v-for="fam in resumenFamilias"
+            :key="'fam-card-' + fam.id"
+            type="button"
+            class="family-card"
+            :class="{
+              'is-selected': selectedFamiliaId === fam.id,
+              'fam-complete': fam.pct === 100,
+              'fam-partial': fam.pct >= 70 && fam.pct < 100,
+              'fam-pending': fam.pct < 70
+            }"
+            @click="selectedFamiliaId = selectedFamiliaId === fam.id ? null : fam.id"
+          >
+            <div class="fam-top">
+              <span class="fam-name">{{ fam.nombre }}</span>
+              <span class="fam-pct-badge">{{ fam.pct }}%</span>
+            </div>
+            <div class="fam-bar-bg">
+              <div class="fam-bar-fill" :style="{ width: fam.pct + '%' }" />
+            </div>
+            <div class="fam-foot">
+              <span class="fam-ok">{{ fam.resueltos }} resueltos</span>
+              <span class="fam-pend" v-if="fam.pendientes > 0">{{ fam.pendientes }} pend.</span>
+              <span class="fam-all-ok" v-else>100% OK</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- BARRA DE FILTROS Y BÚSQUEDA -->
+      <section class="toolbar-card">
+        <div class="filter-pills">
+          <button
+            type="button"
+            class="pill-btn"
+            :class="{ active: quickFilter === 'ALL' }"
+            @click="quickFilter = 'ALL'"
+          >
+            Todos <span>{{ totalCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-rose"
+            :class="{ active: quickFilter === 'PENDING' }"
+            @click="quickFilter = 'PENDING'"
+          >
+            Pendientes <span>{{ pendientesRealesCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-green"
+            :class="{ active: quickFilter === 'RESOLVED' }"
+            @click="quickFilter = 'RESOLVED'"
+          >
+            Resueltos <span>{{ pdfOkCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-amber"
+            :class="{ active: quickFilter === 'OBS' }"
+            @click="quickFilter = 'OBS'"
+          >
+            Obs. Karina <span>{{ obsExcelCount }}</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <v-icon size="18" icon="mdi-magnify" class="search-icon" />
+          <input
             v-model="searchQuery"
-            label="Buscar por template, código u observación..."
-            density="compact"
-            variant="outlined"
-            prepend-inner-icon="mdi-magnify"
-            hide-details
-            clearable
-          />
-        </v-col>
-        <v-col
-          cols="12"
-          sm="6"
-          md="3"
-        >
-          <v-checkbox
-            v-model="filterOnlyObs"
-            label="Ver solo con observaciones de Excel"
-            density="compact"
-            hide-details
-            class="mt-0"
-          />
-        </v-col>
-        <v-spacer />
-        <v-col
-          cols="auto"
-          class="d-flex ga-1"
-        >
-          <v-btn
-            size="x-small"
-            variant="text"
-            color="primary"
-            @click="expandAll(true)"
+            type="text"
+            class="search-input"
+            placeholder="Buscar por nombre, código, familia u observación..."
           >
-            Expandir Todo (excl. 37)
-          </v-btn>
-          <v-btn
-            size="x-small"
-            variant="text"
-            color="primary"
-            @click="expandAll(false)"
+          <button
+            v-if="searchQuery"
+            type="button"
+            class="search-clear"
+            @click="searchQuery = ''"
           >
-            Colapsar Todo
-          </v-btn>
-        </v-col>
-      </v-row>
-    </v-card>
+            <v-icon size="16" icon="mdi-close" />
+          </button>
+        </div>
+      </section>
 
-    <!-- 1. SECCIÓN: Inspecciones y Checklist -->
-    <v-card
-      flat
-      class="mb-4 pa-2 border rounded-xl bg-section-inspecciones"
-    >
-      <div class="d-flex align-center px-2 py-1 mb-2">
-        <v-icon
-          color="primary"
-          icon="mdi-clipboard-check-multiple-outline"
-          class="mr-2"
-        />
-        <h2 class="text-subtitle-2 font-weight-bold mb-0">
-          Inspecciones y Checklist
-        </h2>
-      </div>
+      <!-- LISTADO MODERNO DE DOCUMENTOS Y EVIDENCIAS -->
+      <section class="results-block">
+        <div class="results-meta">
+          Mostrando <strong>{{ filteredTemplates.length }}</strong> de <strong>{{ totalCount }}</strong> documentos
+          <span v-if="selectedFamiliaId !== null" class="meta-chip">
+            Familia filtrada
+          </span>
+        </div>
 
-      <v-expansion-panels
-        v-model="expandedPanels"
-        multiple
-        variant="accordion"
-        class="compact-panels"
-      >
-        <v-expansion-panel
-          v-for="family in groupedTemplates"
-          v-show="family.templates.length > 0"
-          :key="family.id"
-          :value="family.id"
-          class="mb-1 border rounded-lg"
-          :class="{ 'panel-auxiliar': family.id === 37 }"
-        >
-          <v-expansion-panel-title
-            hide-actions
-            class="py-2 px-3 text-caption font-weight-bold"
+        <div v-if="!filteredTemplates.length" class="empty-state">
+          <v-icon size="42" color="#94a3b8" icon="mdi-file-search-outline" />
+          <h3>Sin resultados para el filtro actual</h3>
+          <p>Prueba cambiando el filtro rápido o limpiando el texto de búsqueda.</p>
+        </div>
+
+        <div class="doc-list">
+          <article
+            v-for="t in filteredTemplates"
+            :key="'doc-' + t.template_id"
+            class="doc-card"
+            :class="t.isFullyResolved ? 'state-ok' : (t.resolvedPointsCount > 0 ? 'state-partial' : 'state-pending')"
           >
-            <template #default="{ expanded }">
-              <div class="d-flex align-center w-100">
-                <!-- Chevron on the left -->
-                <v-icon
-                  size="16"
-                  :icon="expanded ? 'mdi-chevron-down' : 'mdi-chevron-right'"
-                  class="mr-2 text-primary"
-                />
-                <v-icon
-                  size="16"
-                  icon="mdi-folder-outline"
-                  class="mr-2 text-grey-darken-1"
-                />
-                <span>Familia {{ family.name }}</span>
-                <v-chip
-                  v-if="family.id === 37"
-                  size="x-small"
-                  color="grey"
-                  variant="flat"
-                  class="ml-2 font-weight-bold"
-                >
-                  Auxiliar (Comprimido)
-                </v-chip>
-                <v-spacer />
-                <v-chip
-                  size="x-small"
-                  color="primary"
-                  variant="tonal"
-                  class="font-weight-bold"
-                >
-                  {{ family.templates.length }} templates
-                </v-chip>
-                <v-chip
-                  v-if="family.hasObs && family.id !== 37"
-                  size="x-small"
-                  color="error"
-                  variant="flat"
-                  class="ml-2 font-weight-bold"
-                >
-                  Tiene Obs
-                </v-chip>
+            <div class="doc-main">
+              <div class="doc-info">
+                <div class="doc-tags">
+                  <span class="id-chip">#{{ t.template_id }}</span>
+                  <span class="fam-chip">{{ t.familia_nombre }}</span>
+                  <span class="code-chip">{{ t.template_codigo }}</span>
+                </div>
+                <h3 class="doc-title">{{ t.template_nombre }}</h3>
               </div>
-            </template>
-          </v-expansion-panel-title>
-          
-          <v-expansion-panel-text class="pa-0">
-            <v-table
-              density="compact"
-              class="dense-table"
-            >
-              <thead>
-                <tr>
-                  <th
-                    class="text-center font-weight-bold"
-                    style="width: 50px;"
-                  >
-                    ID Temp
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 180px;"
-                  >
-                    Template / Checklist
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 110px;"
-                  >
-                    Código
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 130px;"
-                  >
-                    Render en PWA
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 280px;"
-                  >
-                    Observación del Cliente (Excel)
-                  </th>
-                  <th class="text-left font-weight-bold">
-                    Notas Dev / Solución (Puntos)
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 110px;"
-                  >
-                    Evidencia (ID)
-                  </th>
-                  <th
-                    class="text-center font-weight-bold"
-                    style="width: 70px;"
-                  >
-                    PDF OK?
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="t in family.templates"
-                  :key="t.template_id"
-                  :class="{ 
-                    'row-has-obs': t.excelObs && family.id !== 37 && !t.isFullyResolved, 
-                    'row-pdf-ok': t.pdfOk || t.isFullyResolved, 
-                    'row-excel-green': t.isExcelGreen && family.id !== 37
-                  }"
+
+              <div class="doc-controls">
+                <span
+                  class="state-badge"
+                  :class="t.isFullyResolved ? 'ok' : (t.resolvedPointsCount > 0 ? 'partial' : 'pending')"
                 >
-                  <!-- ID Template -->
-                  <td class="text-center text-caption font-weight-bold">
-                    {{ t.template_id }}
-                  </td>
-                  
-                  <!-- Template Nombre -->
-                  <td class="text-caption font-weight-medium text-grey-darken-4">
-                    {{ t.template_nombre }}
-                  </td>
-                  
-                  <!-- Template Código -->
-                  <td class="text-caption text-mono">
-                    {{ t.template_codigo }}
-                  </td>
-                  
-                  <!-- Render PWA Mode -->
-                  <td class="text-caption">
-                    <v-chip
-                      size="x-small"
-                      :color="t.isCustom ? 'indigo' : 'grey'"
-                      variant="tonal"
-                      class="font-weight-medium"
-                    >
-                      {{ t.renderModeLabel }}
-                    </v-chip>
-                  </td>
-                  
-                  <!-- Excel Observation (CLIENT) -->
-                  <td class="text-caption py-1">
-                    <div
-                      v-if="t.excelObs && family.id !== 37"
-                      class="d-flex align-start ga-1 cell-obs"
-                    >
-                      <v-icon
-                        size="14"
-                        :icon="t.isExcelGreen ? 'mdi-check-decagram' : 'mdi-alert-circle'"
-                        :color="t.isExcelGreen ? 'success' : 'error'"
-                        class="mt-0-5"
-                      />
-                      <div
-                        class="obs-text"
-                        :class="{ 'text-success-dark': t.isExcelGreen }"
-                        :title="t.excelObs.comentarios"
+                  <v-icon
+                    size="14"
+                    :icon="t.isFullyResolved ? 'mdi-check-circle' : (t.resolvedPointsCount > 0 ? 'mdi-clock-outline' : 'mdi-alert-circle-outline')"
+                  />
+                  <template v-if="t.excelObsPoints.length > 0">
+                    {{ t.isFullyResolved ? 'Resuelto' : 'Pendiente' }} ({{ t.resolvedPointsCount }}/{{ t.excelObsPoints.length }})
+                  </template>
+                  <template v-else>
+                    {{ t.isFullyResolved ? 'Resuelto' : 'Pendiente' }}
+                  </template>
+                </span>
+
+                <button
+                  v-if="t.excelObs || t.notes || !modoPresentacion"
+                  type="button"
+                  class="btn-points"
+                  @click="toggleRow(t.template_id)"
+                >
+                  <v-icon size="16" :icon="expandedRows[t.template_id] ? 'mdi-chevron-up' : 'mdi-chevron-down'" />
+                  {{ expandedRows[t.template_id] ? 'Ocultar' : (t.excelObsPoints.length ? `Puntos (${t.excelObsPoints.length})` : 'Detalle') }}
+                </button>
+
+                <a
+                  v-if="getDirectPdfUrl(t)"
+                  :href="getDirectPdfUrl(t)"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-pdf"
+                >
+                  <v-icon size="16" icon="mdi-file-pdf-box" />
+                  Ver PDF
+                </a>
+                <span v-else class="no-pdf-label">Sin PDF</span>
+
+                <v-checkbox
+                  v-if="!modoPresentacion && !standalone"
+                  v-model="t.pdfOk"
+                  density="compact"
+                  hide-details
+                  color="success"
+                  class="ml-1"
+                  @update:model-value="val => updateState(t.template_id, 'pdfOk', val)"
+                />
+              </div>
+            </div>
+
+            <!-- DRAWER EXPANDIBLE DE PUNTOS / RESPUESTAS -->
+            <v-expand-transition>
+              <div v-if="expandedRows[t.template_id]" class="doc-drawer">
+                <div v-if="!modoPresentacion && !standalone" class="drawer-edit-bar">
+                  <v-text-field
+                    v-model="t.pdfUrl"
+                    label="URL directa al PDF oficial sellado"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    class="flex-grow-1 bg-white"
+                    placeholder="https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/..."
+                    @update:model-value="val => updateState(t.template_id, 'pdfUrl', val)"
+                  />
+                  <v-text-field
+                    v-model="t.evidenceId"
+                    label="ID Survey"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    style="max-width: 140px;"
+                    class="bg-white"
+                    @update:model-value="val => updateState(t.template_id, 'evidenceId', val)"
+                  />
+                </div>
+
+                <div v-if="t.excelObsPoints.length > 0" class="points-list">
+                  <div
+                    v-for="(ptText, pIdx) in t.excelObsPoints"
+                    :key="`pt-${t.template_id}-${pIdx}`"
+                    class="point-item"
+                    :class="t.pointsState[pIdx]?.resolved ? 'pt-ok' : 'pt-pending'"
+                  >
+                    <div class="point-head">
+                      <button
+                        type="button"
+                        class="pt-status-chip"
+                        :class="[t.pointsState[pIdx]?.resolved ? 'ok' : 'pending', { editable: !modoPresentacion && !standalone }]"
+                        @click="(!modoPresentacion && !standalone) && togglePointState(t.template_id, pIdx)"
                       >
-                        <strong>Obs {{ t.excelObs.num }}:</strong> 
-                        <span v-html="formatComment(t.excelObs.comentarios)" />
-                        <v-chip
-                          v-if="t.isExcelGreen"
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="ml-1 px-1 py-0 height-14 text-9"
-                        >
-                          Resuelto
-                        </v-chip>
-                      </div>
+                        {{ t.pointsState[pIdx]?.resolved ? 'Resuelto' : 'Pendiente' }}
+                      </button>
+                      <span class="pt-question">
+                        <strong>Punto {{ pIdx + 1 }}:</strong> {{ ptText }}
+                      </span>
                     </div>
-                    <span
-                      v-else
-                      class="text-grey-lighten-1 d-flex align-center ga-1 text-xs"
-                    >
-                      <v-icon
-                        size="12"
-                        icon="mdi-check-circle-outline"
-                        color="success"
-                      />
-                      Sin observaciones
-                    </span>
-                  </td>
-                  
-                  <!-- Notes Dev / Solución (Puntos del Excel) -->
-                  <td class="py-1">
-                    <div
-                      v-if="t.excelObs && family.id !== 37"
-                      class="d-flex flex-column ga-2 py-1"
-                    >
-                      <!-- Badge indicating resolved status -->
-                      <div class="d-flex align-center ga-2 mb-1">
-                        <v-chip
-                          v-if="t.isFullyResolved"
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="font-weight-bold"
-                        >
-                          🟢 Resuelto en Notas Dev
-                        </v-chip>
-                        <v-chip
-                          v-else
-                          size="x-small"
-                          color="error"
-                          variant="tonal"
-                          class="font-weight-bold"
-                        >
-                          🔴 Pendiente
-                        </v-chip>
-                      </div>
-                      
-                      <div 
-                        v-for="(pointText, pIdx) in t.excelObsPoints" 
-                        :key="pIdx"
-                        class="d-flex flex-column border-bottom-dashed pb-1"
-                      >
-                        <div class="d-flex align-center ga-2 mb-1">
-                          <v-btn
-                            size="x-small"
-                            :color="t.pointsState[pIdx]?.resolved ? 'success' : 'error'"
-                            variant="flat"
-                            class="px-2 py-0 height-18 font-weight-bold text-9 text-none rounded-pill"
-                            @click="togglePointState(t.template_id, pIdx)"
-                          >
-                            {{ t.pointsState[pIdx]?.resolved ? '🟢 Resuelto' : '🔴 Pendiente' }}
-                          </v-btn>
-                          <span class="text-caption font-weight-medium text-grey-darken-3">
-                            Punto {{ pIdx + 1 }}: {{ pointText }}
-                          </span>
-                        </div>
-                        <v-text-field
-                          v-model="t.pointsState[pIdx].note"
-                          density="compact"
-                          variant="outlined"
-                          hide-details
-                          placeholder="Nota de solución del punto..."
-                          class="compact-point-input text-caption"
-                          @update:model-value="val => updatePointNote(t.template_id, pIdx, val)"
-                        />
-                      </div>
+                    <div v-if="modoPresentacion || standalone" class="pt-answer">
+                      {{ t.pointsState[pIdx]?.note || (t.pointsState[pIdx]?.resolved ? 'Observación subsanada y verificada.' : 'En revisión / pendiente de confirmación.') }}
                     </div>
-                    <div v-else>
-                      <div
-                        v-if="t.isFullyResolved"
-                        class="d-flex align-center ga-2 mb-1"
-                      >
-                        <v-chip
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="font-weight-bold"
-                        >
-                          🟢 Resuelto
-                        </v-chip>
-                      </div>
-                      <v-textarea
-                        v-model="t.notes"
-                        rows="1"
-                        auto-grow
-                        density="compact"
-                        variant="outlined"
-                        hide-details
-                        placeholder="Notas generales..."
-                        class="compact-textarea text-caption"
-                        @update:model-value="val => updateState(t.template_id, 'notes', val)"
-                      />
-                    </div>
-                  </td>
-                  
-                  <!-- Evidencia Input -->
-                  <td class="py-1">
                     <v-text-field
-                      v-model="t.evidenceId"
+                      v-else
+                      v-model="t.pointsState[pIdx].note"
                       density="compact"
                       variant="outlined"
                       hide-details
-                      placeholder="ID Survey"
-                      class="compact-input text-caption"
-                      @update:model-value="val => updateState(t.template_id, 'evidenceId', val)"
-                    >
-                      <template
-                        v-if="t.evidenceId"
-                        #append-inner
-                      >
-                        <v-icon
-                          size="14"
-                          icon="mdi-open-in-new"
-                          color="primary"
-                          class="cursor-pointer"
-                          @click.stop="openSurveyLink(t.evidenceId)"
-                        />
-                      </template>
-                    </v-text-field>
-                  </td>
-                  
-                  <!-- PDF OK Checkbox -->
-                  <td class="text-center py-1">
-                    <v-checkbox
-                      v-model="t.pdfOk"
-                      density="compact"
-                      hide-details
-                      color="success"
-                      class="d-inline-flex justify-center"
-                      @update:model-value="val => updateState(t.template_id, 'pdfOk', val)"
+                      placeholder="Escribe la respuesta o solución para el cliente..."
+                      class="mt-2 bg-white"
+                      @update:model-value="val => updatePointNote(t.template_id, pIdx, val)"
                     />
-                  </td>
-                </tr>
-              </tbody>
-            </v-table>
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-      </v-expansion-panels>
-    </v-card>
+                  </div>
+                </div>
 
-    <!-- 2. SECCIÓN: Informes (SST y Auditoría) -->
-    <v-card
-      flat
-      class="mb-4 pa-2 border rounded-xl bg-section-informes"
-    >
-      <div class="d-flex align-center px-2 py-1 mb-2">
-        <v-icon
-          color="secondary"
-          icon="mdi-file-document-multiple-outline"
-          class="mr-2"
-        />
-        <h2 class="text-subtitle-2 font-weight-bold mb-0">
-          Informes (Seguridad)
-        </h2>
-      </div>
-
-      <v-expansion-panels
-        v-model="expandedInformesPanels"
-        multiple
-        variant="accordion"
-        class="compact-panels"
-      >
-        <v-expansion-panel
-          v-for="group in informesGroups"
-          v-show="group.templates.length > 0"
-          :key="group.id"
-          :value="group.id"
-          class="mb-1 border rounded-lg"
-        >
-          <v-expansion-panel-title
-            hide-actions
-            class="py-2 px-3 text-caption font-weight-bold"
-          >
-            <template #default="{ expanded }">
-              <div class="d-flex align-center w-100">
-                <!-- Chevron on the left -->
-                <v-icon
-                  size="16"
-                  :icon="expanded ? 'mdi-chevron-down' : 'mdi-chevron-right'"
-                  class="mr-2 text-secondary"
-                />
-                <v-icon
-                  size="16"
-                  icon="mdi-file-document-outline"
-                  class="mr-2 text-grey-darken-1"
-                />
-                <span>{{ group.name }}</span>
-                <v-spacer />
-                <v-chip
-                  size="x-small"
-                  color="secondary"
-                  variant="tonal"
-                  class="font-weight-bold"
-                >
-                  {{ group.templates.length }} reportes
-                </v-chip>
+                <div v-else class="note-box">
+                  <template v-if="modoPresentacion || standalone">
+                    <strong>Nota de verificación:</strong> {{ t.notes || 'Sin observaciones registradas.' }}
+                  </template>
+                  <v-textarea
+                    v-else
+                    v-model="t.notes"
+                    label="Notas generales / Solución"
+                    rows="2"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    class="bg-white"
+                    @update:model-value="val => updateState(t.template_id, 'notes', val)"
+                  />
+                </div>
               </div>
-            </template>
-          </v-expansion-panel-title>
+            </v-expand-transition>
+          </article>
+        </div>
+      </section>
+    </div>
 
-          <v-expansion-panel-text class="pa-0">
-            <v-table
-              density="compact"
-              class="dense-table"
-            >
-              <thead>
-                <tr>
-                  <th
-                    class="text-center font-weight-bold"
-                    style="width: 50px;"
-                  >
-                    ID Temp
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 180px;"
-                  >
-                    Template / Checklist
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 110px;"
-                  >
-                    Código
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 130px;"
-                  >
-                    Render en PWA
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 280px;"
-                  >
-                    Observación del Cliente (Excel)
-                  </th>
-                  <th class="text-left font-weight-bold">
-                    Notas Dev / Solución (Puntos)
-                  </th>
-                  <th
-                    class="text-left font-weight-bold"
-                    style="width: 110px;"
-                  >
-                    Evidencia (ID)
-                  </th>
-                  <th
-                    class="text-center font-weight-bold"
-                    style="width: 70px;"
-                  >
-                    PDF OK?
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="t in group.templates"
-                  :key="t.template_id"
-                  :class="{ 
-                    'row-has-obs': t.excelObs && !t.isFullyResolved, 
-                    'row-pdf-ok': t.pdfOk || t.isFullyResolved, 
-                    'row-excel-green': t.isExcelGreen 
-                  }"
-                >
-                  <!-- ID Template -->
-                  <td class="text-center text-caption font-weight-bold">
-                    {{ t.template_id }}
-                  </td>
-                  
-                  <!-- Template Nombre -->
-                  <td class="text-caption font-weight-medium text-grey-darken-4">
-                    {{ t.template_nombre }}
-                  </td>
-                  
-                  <!-- Template Código -->
-                  <td class="text-caption text-mono">
-                    {{ t.template_codigo }}
-                  </td>
-                  
-                  <!-- Render PWA Mode -->
-                  <td class="text-caption">
-                    <v-chip
-                      size="x-small"
-                      :color="t.isCustom ? 'indigo' : 'grey'"
-                      variant="tonal"
-                      class="font-weight-medium"
-                    >
-                      {{ t.renderModeLabel }}
-                    </v-chip>
-                  </td>
-                  
-                  <!-- Excel Observation (CLIENT) -->
-                  <td class="text-caption py-1">
-                    <div
-                      v-if="t.excelObs"
-                      class="d-flex align-start ga-1 cell-obs"
-                    >
-                      <v-icon
-                        size="14"
-                        :icon="t.isExcelGreen ? 'mdi-check-decagram' : 'mdi-alert-circle'"
-                        :color="t.isExcelGreen ? 'success' : 'error'"
-                        class="mt-0-5"
-                      />
-                      <div
-                        class="obs-text"
-                        :class="{ 'text-success-dark': t.isExcelGreen }"
-                        :title="t.excelObs.comentarios"
-                      >
-                        <strong>Obs {{ t.excelObs.num }}:</strong> 
-                        <span v-html="formatComment(t.excelObs.comentarios)" />
-                        <v-chip
-                          v-if="t.isExcelGreen"
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="ml-1 px-1 py-0 height-14 text-9"
-                        >
-                          Resuelto
-                        </v-chip>
-                      </div>
-                    </div>
-                    <span
-                      v-else
-                      class="text-grey-lighten-1 d-flex align-center ga-1 text-xs"
-                    >
-                      <v-icon
-                        size="12"
-                        icon="mdi-check-circle-outline"
-                        color="success"
-                      />
-                      Sin observaciones
-                    </span>
-                  </td>
-                  
-                  <!-- Notes Dev / Solución (Puntos del Excel) -->
-                  <td class="py-1">
-                    <div
-                      v-if="t.excelObs"
-                      class="d-flex flex-column ga-2 py-1"
-                    >
-                      <!-- Badge indicating resolved status -->
-                      <div class="d-flex align-center ga-2 mb-1">
-                        <v-chip
-                          v-if="t.isFullyResolved"
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="font-weight-bold"
-                        >
-                          🟢 Resuelto en Notas Dev
-                        </v-chip>
-                        <v-chip
-                          v-else
-                          size="x-small"
-                          color="error"
-                          variant="tonal"
-                          class="font-weight-bold"
-                        >
-                          🔴 Pendiente
-                        </v-chip>
-                      </div>
-                      
-                      <div 
-                        v-for="(pointText, pIdx) in t.excelObsPoints" 
-                        :key="pIdx"
-                        class="d-flex flex-column border-bottom-dashed pb-1"
-                      >
-                        <div class="d-flex align-center ga-2 mb-1">
-                          <v-btn
-                            size="x-small"
-                            :color="t.pointsState[pIdx]?.resolved ? 'success' : 'error'"
-                            variant="flat"
-                            class="px-2 py-0 height-18 font-weight-bold text-9 text-none rounded-pill"
-                            @click="togglePointState(t.template_id, pIdx)"
-                          >
-                            {{ t.pointsState[pIdx]?.resolved ? '🟢 Resuelto' : '🔴 Pendiente' }}
-                          </v-btn>
-                          <span class="text-caption font-weight-medium text-grey-darken-3">
-                            Punto {{ pIdx + 1 }}: {{ pointText }}
-                          </span>
-                        </div>
-                        <v-text-field
-                          v-model="t.pointsState[pIdx].note"
-                          density="compact"
-                          variant="outlined"
-                          hide-details
-                          placeholder="Nota de solución del punto..."
-                          class="compact-point-input text-caption"
-                          @update:model-value="val => updatePointNote(t.template_id, pIdx, val)"
-                        />
-                      </div>
-                    </div>
-                    <div v-else>
-                      <div
-                        v-if="t.isFullyResolved"
-                        class="d-flex align-center ga-2 mb-1"
-                      >
-                        <v-chip
-                          size="x-small"
-                          color="success"
-                          variant="flat"
-                          class="font-weight-bold"
-                        >
-                          🟢 Resuelto
-                        </v-chip>
-                      </div>
-                      <v-textarea
-                        v-model="t.notes"
-                        rows="1"
-                        auto-grow
-                        density="compact"
-                        variant="outlined"
-                        hide-details
-                        placeholder="Notas generales..."
-                        class="compact-textarea text-caption"
-                        @update:model-value="val => updateState(t.template_id, 'notes', val)"
-                      />
-                    </div>
-                  </td>
-                  
-                  <!-- Evidencia Input -->
-                  <td class="py-1">
-                    <v-text-field
-                      v-model="t.evidenceId"
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      placeholder="ID Survey"
-                      class="compact-input text-caption"
-                      @update:model-value="val => updateState(t.template_id, 'evidenceId', val)"
-                    >
-                      <template
-                        v-if="t.evidenceId"
-                        #append-inner
-                      >
-                        <v-icon
-                          size="14"
-                          icon="mdi-open-in-new"
-                          color="primary"
-                          class="cursor-pointer"
-                          @click.stop="openSurveyLink(t.evidenceId)"
-                        />
-                      </template>
-                    </v-text-field>
-                  </td>
-                  
-                  <!-- PDF OK Checkbox -->
-                  <td class="text-center py-1">
-                    <v-checkbox
-                      v-model="t.pdfOk"
-                      density="compact"
-                      hide-details
-                      color="success"
-                      class="d-inline-flex justify-center"
-                      @update:model-value="val => updateState(t.template_id, 'pdfOk', val)"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </v-table>
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-      </v-expansion-panels>
-    </v-card>
-
-
-    <!-- Import Dialog -->
-    <v-dialog
-      v-model="importDialog"
-      max-width="400"
-      rounded="xl"
-    >
-      <v-card class="pa-4 text-center">
-        <v-icon
-          size="48"
-          color="primary"
-          icon="mdi-file-import-outline"
-          class="mb-2"
-        />
-        <h3 class="text-subtitle-1 font-weight-bold">
-          Importar trazabilidad
-        </h3>
-        <p class="text-caption text-grey-darken-1 mt-2">
-          Esto reemplazará todos tus IDs de evidencia, notas y estados de la sesión actual. ¿Deseas continuar?
-        </p>
-        <v-card-actions class="justify-center mt-3">
-          <v-btn
-            size="small"
-            color="grey"
-            variant="text"
-            @click="cancelImport"
-          >
-            Cancelar
-          </v-btn>
-          <v-btn
-            size="small"
-            color="primary"
-            variant="flat"
-            rounded="pill"
-            @click="confirmImport"
-          >
-            Confirmar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
-  </v-container>
+    <v-snackbar v-model="snack.open" :color="snack.color" timeout="2800" location="bottom right">
+      {{ snack.text }}
+    </v-snackbar>
+  </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import apiAxios from '@/services/api'
-
-// Data sources
 import rawDbTemplates from '../../assets/database_templates.json'
-const rawExcelObs = ref([])
 
-const router = useRouter()
-const fileInput = ref(null)
-const importDialog = ref(false)
-const importFileContent = ref(null)
-const autoSaveSuccess = ref(false)
-
-const searchQuery = ref('')
-const filterOnlyObs = ref(false)
-
-// Expansion panels model arrays
-const expandedPanels = ref([])
-const expandedInformesPanels = ref([])
-
-// Shared Server Mode Configuration
-const isServerConnected = ref(false)
-const apiUrl = ref('')
-
-// Define virtual IDs for the actual Web Modules
-const sstTemplateIds = ['WEB-SST']
-const auditoriaTemplateIds = ['WEB-AUD']
-const informesTemplateIds = [...sstTemplateIds, ...auditoriaTemplateIds]
-
-// Safety Templates mappings
-const customTemplatesMap = {
-  169: 'Custom: <Vibropison>',
-  170: 'Custom: <ChequeoSeguridadBetonera>',
-  165: 'Custom: <CheckListTecles>',
-  171: 'Custom: <checkeoMartilloDemoledor>',
-  172: 'Custom: <checkEquiposIluminacion>',
-  167: 'Custom: <chequeoExtensionElectrica>',
-  168: 'Custom: <checkMonofasicoTrifasico>',
-  108: 'Custom: <ListaInspeccionCamion>',
-  86: 'Custom: <inspeccionCamion>',
-  200: 'Custom: <checkBanosInstalaciones>',
-  173: 'Custom: <checkDispensadorAguaPotable>',
-  174: 'Custom: <checkListHerramientasManuales>',
-  101: 'Custom: <checkListHerramientasManuales>',
-  109: 'Custom: <checkEpp>',
-  199: 'Custom: <checkEpp>',
-  166: 'Custom: <ingresoZanja>',
-  89: 'Custom: <atsBloquesToggle>',
-  201: 'Custom: <atsBloquesToggle>',
-  180: 'Custom: <condicionesSeguridadTrabajo>',
-  202: 'Custom: <EstructuraMultiple>',
-  175: 'Custom: <ArtefactosCheck> (BHP)'
-}
-
-// Map database templates name or code to Excel Observations row index
-const templateToExcelMapping = {
-  169: '9',
-  170: '3',
-  165: '8',
-  171: '7',
-  172: '5',
-  167: '11',
-  168: '10',
-  108: '27',
-  86: '20',
-  200: '26',
-  173: '4',
-  174: '6',
-  101: '30',
-  109: '38',
-  199: '28',
-  166: '12',
-  89: '1',
-  201: '24',
-  180: '33',
-  175: '13',
-  82: '21',
-  94: '21',
-  194: '23',
-  195: '22',
-  74: '42',
-  78: '41',
-  77: '40',
-  76: '43',
-  96: '14',
-  100: '15',
-  146: '45',
-  147: '48',
-  148: '46',
-  149: '47',
-  150: '44',
-  143: '49',
-  'WEB-SST': '16',
-  'WEB-AUD': '51',
-  187: '25',
-  197: '29',
-  189: '32',
-  186: '31',
-  198: '35',
-  104: '34',
-  105: '36'
-}
-
-// Full reactived template list
-const dbTemplates = ref([])
-
-onMounted(async () => {
-  await loadData()
+const props = defineProps({
+  standalone: { type: Boolean, default: false },
+  initialPresentation: { type: Boolean, default: false }
 })
 
-// Splits Excel comments into structured points
-function parseCommentsIntoPoints(commentText) {
-  if (!commentText) return [];
-  const normalized = commentText.replace(/\r\n/g, '\n');
-  const rawLines = normalized.split(/\n/);
-  const points = [];
-  let currentPoint = '';
+const router = useRouter()
+const rawExcelObs = ref([])
+const dbTemplates = ref([])
+const expandedRows = reactive({})
 
-  for (const line of rawLines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    
-    // Split by numbered list "1.", "2." or asterisks
-    const isNewPoint = /^\d+\s*[\.\)]/.test(trimmed) || trimmed.startsWith('*');
-    
-    if (isNewPoint) {
-      if (currentPoint) {
-        points.push(currentPoint);
-      }
-      currentPoint = trimmed;
-    } else {
-      if (currentPoint) {
-        currentPoint += ' ' + trimmed;
-      } else {
-        currentPoint = trimmed;
-      }
-    }
-  }
-  
-  if (currentPoint) {
-    points.push(currentPoint);
-  }
-  
-  if (points.length === 0 && commentText.trim()) {
-    points.push(commentText.trim());
-  }
-  
-  return points.map(p => p.trim());
+const searchQuery = ref('')
+const quickFilter = ref('ALL')
+const selectedFamiliaId = ref(null)
+const modoPresentacion = ref(props.initialPresentation)
+const isServerConnected = ref(false)
+const autoSaveSuccess = ref(false)
+const snack = reactive({ open: false, text: '', color: 'success' })
+
+const templateToExcelMapping = {
+  169: '9', 170: '3', 165: '8', 171: '7', 172: '5', 167: '11', 168: '10',
+  108: '27', 86: '20', 200: '26', 173: '4', 174: '6', 101: '30', 109: '38',
+  199: '28', 166: '12', 89: '1', 201: '24', 180: '33', 175: '13', 82: '21',
+  94: '21', 194: '23', 195: '22', 74: '42', 78: '41', 77: '40', 76: '43',
+  96: '14', 100: '15', 146: '45', 147: '48', 148: '46', 149: '47', 150: '44',
+  143: '49', 'WEB-SST': '16', 'WEB-AUD': '51', 187: '25', 197: '29', 189: '32',
+  186: '31', 198: '35', 104: '34', 105: '36'
 }
 
-// Load and process templates
-async function loadData() {
-  // Load excel observations dynamically
-  try {
-    const responseExcel = await fetch('./excel_observations.json?t=' + Date.now())
-    if (responseExcel.ok) {
-      rawExcelObs.value = await responseExcel.json()
+const donutRadius = 50
+const donutCircumference = 2 * Math.PI * donutRadius
+const donutOffset = computed(() => donutCircumference - (cumplimientoGlobalPct.value / 100) * donutCircumference)
+
+function notify(text, color = 'success') {
+  snack.text = text
+  snack.color = color
+  snack.open = true
+}
+
+function copiarLinkCliente() {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+  const url = `${window.location.origin}${base}/validacion-seguridad`
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url)
+      .then(() => notify('Enlace ejecutivo copiado para compartir con el cliente.'))
+      .catch(() => window.prompt('Copia este enlace:', url))
+  } else {
+    window.prompt('Copia este enlace:', url)
+  }
+}
+
+function toggleRow(id) {
+  expandedRows[id] = !expandedRows[id]
+}
+
+function parseCommentsIntoPoints(commentText) {
+  if (!commentText) return []
+  const lines = String(commentText).replace(/\r\n/g, '\n').split('\n')
+  const points = []
+  let current = ''
+  for (const line of lines) {
+    const t = line.trim()
+    if (!t) continue
+    if (/^\d+\s*[.\)-]/.test(t) || t.startsWith('*')) {
+      if (current) points.push(current)
+      current = t
     } else {
-      console.error('Failed to load excel_observations.json')
+      current = current ? `${current} ${t}` : t
     }
-  } catch (excelErr) {
-    console.error('Error fetching excel_observations.json:', excelErr)
+  }
+  if (current) points.push(current)
+  return points.length ? points : (commentText.trim() ? [commentText.trim()] : [])
+}
+
+function extractUrlFromText(text) {
+  const m = String(text || '').match(/https?:\/\/[^\s"'<>]+\.pdf/i)
+  return m ? m[0] : ''
+}
+
+function getDirectPdfUrl(t) {
+  const url = String(t.pdfUrl || '').trim()
+  if (/^https?:\/\/.+\.pdf(\?.*)?$/i.test(url)) return url
+  const fromNotes = extractUrlFromText(t.notes)
+  if (fromNotes) return fromNotes
+  if (t.pointsState) {
+    for (const pt of Object.values(t.pointsState)) {
+      const fromPt = extractUrlFromText(pt?.note)
+      if (fromPt) return fromPt
+    }
+  }
+  return ''
+}
+
+function computeTemplateMeta(t) {
+  const pts = Object.values(t.pointsState || {})
+  const resolvedCount = pts.filter(p => p && p.resolved).length
+  t.resolvedPointsCount = resolvedCount
+  t.isFullyResolved = !!t.pdfOk
+}
+
+async function loadData() {
+  try {
+    const respExcel = await fetch(`${import.meta.env.BASE_URL}excel_observations.json?t=` + Date.now())
+    if (respExcel.ok) rawExcelObs.value = await respExcel.json()
+  } catch (e) {
+    console.error('Error cargando excel_observations.json:', e)
   }
 
   let savedState = {}
   isServerConnected.value = false
-
   try {
-    const res = await apiAxios.get('/observaciones', { timeout: 2500 })
-    if (res.data && Array.isArray(res.data)) {
+    const res = await apiAxios.get('/observaciones', { timeout: 3500 })
+    if (Array.isArray(res.data)) {
       res.data.forEach(item => {
         if (item.template_id) {
           savedState[String(item.template_id)] = {
             evidenceId: item.evidenceId || '',
-            pdfOk: item.pdfOk || false,
+            pdfUrl: item.pdfUrl || '',
+            pdfOk: !!item.pdfOk,
             notes: item.notes || '',
             pointsState: item.pointsState || {}
           }
@@ -1084,314 +523,103 @@ async function loadData() {
       isServerConnected.value = true
     }
   } catch (err) {
-    console.warn('Using LocalStorage fallback:', err.message || err);
-  }
-
-  if (!isServerConnected.value) {
     try {
-      const saved = localStorage.getItem('terracon_survey_trazabilidad')
-      if (saved) {
-        savedState = JSON.parse(saved)
-      }
-    } catch (err) {
-      console.error('Error loading stored traces:', err)
-    }
+      const local = localStorage.getItem('terracon_survey_trazabilidad')
+      if (local) savedState = JSON.parse(local)
+    } catch (_) {}
   }
 
-  const filteredRaw = [...rawDbTemplates.filter(t => t.area_id === 2 || t.area_nombre === 'Seguridad'), 
+  const baseList = [
+    ...rawDbTemplates.filter(t => t.area_id === 2 || t.area_nombre === 'Seguridad'),
     { template_id: 'WEB-SST', template_nombre: 'Módulo Web: Informe Mensual SST', template_codigo: 'WEB-MOD-SST', familia_id: 999, familia_nombre: 'Módulos Web' },
     { template_id: 'WEB-AUD', template_nombre: 'Módulo Web: Auditoría Legal SST', template_codigo: 'WEB-MOD-AUD', familia_id: 999, familia_nombre: 'Módulos Web' }
   ]
 
-  dbTemplates.value = filteredRaw.map(t => {
+  dbTemplates.value = baseList.map(t => {
     const key = String(t.template_id)
     const stored = savedState[key] || {}
-    
-    // Find mapped Excel observation
-    const excelRowStr = templateToExcelMapping[key]
-    
+    const exNum = templateToExcelMapping[key]
     let matchedObs = null
+
     if (key === 'WEB-SST') {
-      matchedObs = {
-        num: 'QA-WEB-SST',
-        comentarios: '1.- <b>Registro de accidente:</b> zona corporal afectada falta incluir la lista desplegable de las zonas\n2.- Sexo: incluir la alternativa de otro\n3.- Ingreso a mutualidad dice Mutual, debe indicar ACHS\n4.- <b>Registro incidente y sucesos peligrosos:</b> El botón para generar aparece en blanco\n5.- Sexo: incluir otro\n6.- No permite asignar al grupo de procesos\n7.- <b>Informe detallado:</b> En antecedentes generales no permite ingresar nombre de administrador y prevención (quedan en blanco)\n8.- En antecedentes generales no suman los días perdidos\n9.- En antecedentes generales no esta automatizado los datos de la tasa\n10.- En métrica de accidente no suma los días perdidos, el % de ev. de cumplimiento no arroja datos\n11.- En el punto de capacitaciones, columna de relatoría indica mutual, se abrir la selección a: Prevención, CPHS, Organismo Administrador, Proveedor, Otec, Otro), en el caso de seleccionar otro ingresar cuál.\n12.- En el punto campaña SST, evaluar si se puede cargar alguna evidencia al reporte (imagen, pdf, excel)\n13.- Punto Protocolos, no arroja dato de avance total, para lo cual, previo al programa se debe incluir el total de actividades.\n14.- En el punto medición de índice, no arroja el índice de gravedad\n15.- Finalmente, al generar el informe NO está alimentando el dashboard',
-        isGreen: false
-      }
+      matchedObs = { num: '16', comentarios: '1. Zona corporal afectada\n2. Sexo Otro\n3. Mutualidad ACHS\n4. Botón incidente\n5. Sexo Otro incidente\n6. Grupo de procesos\n7. Nombres admin/prevención\n8. Suma días perdidos\n9. Automatización tasa\n10. Métrica días perdidos / cumplimiento\n11. Relatoría capacitaciones\n12. Evidencia Campaña SST\n13. Avance total Protocolos MINSAL\n14. Índice de gravedad\n15. Alimentación real al Dashboard', isGreen: false }
     } else if (key === 'WEB-AUD') {
-      matchedObs = {
-        num: 'QA-WEB-AUD',
-        comentarios: '1.- No reconoce la dotación del contrato para definición de la categoría para las multa (Primera hasta 49 trabajadores, segunda de 5 a 199 trabajadores, tercera mas de 200 trabajadores)\n2.- El resultado de la auditoria no alimenta el dashboard\n3.- Se aplica la auditoría revisando puntos normativos y criterios, en el informe PDF adjunto quedaron registrado como NO CUMPLE todos los puntos que requieren cambios, en el plan de resolución se ingresaron los comentarios de los ajustes que se deben realizar.',
-        isGreen: false
-      }
-    } else if (excelRowStr) {
-      matchedObs = rawExcelObs.value.find(row => String(row.num) === excelRowStr)
+      matchedObs = { num: '51', comentarios: '1. Categoría de multa por dotación del contrato (1-49, 50-199, 200+)\n2. Resultado de auditoría alimenta Dashboard\n3. Aplicación de los 26 ajustes literales de Auditoria SST.pdf', isGreen: false }
+    } else if (exNum) {
+      matchedObs = rawExcelObs.value.find(row => String(row.num) === String(exNum)) || null
     }
 
-    // Excel green logic
     const isExcelGreen = matchedObs ? !!matchedObs.isGreen : false
-
-    const customLabel = customTemplatesMap[t.template_id]
-    const isCustom = !!customLabel || key.startsWith('WEB-')
-
-    // Parse Excel comments to sub-points
     const excelObsPoints = matchedObs ? parseCommentsIntoPoints(matchedObs.comentarios) : []
-    
-    // Initialize sub-point states (default resolved = isExcelGreen)
     const pointsState = {}
-    excelObsPoints.forEach((pt, pIdx) => {
-      const storedPt = stored.pointsState?.[pIdx] || {}
+    excelObsPoints.forEach((_, pIdx) => {
+      const sPt = stored.pointsState?.[pIdx] || {}
       pointsState[pIdx] = {
-        resolved: storedPt.resolved !== undefined ? storedPt.resolved : isExcelGreen,
-        note: storedPt.note || (matchedObs && matchedObs.pointsState && matchedObs.pointsState[pIdx] ? matchedObs.pointsState[pIdx].note : '')
+        resolved: sPt.resolved !== undefined ? !!sPt.resolved : isExcelGreen,
+        note: sPt.note || matchedObs?.pointsState?.[pIdx]?.note || ''
       }
     })
 
-    // Pre-fill fields from local storage or matchedObs
-    let finalEvidenceId = stored.evidenceId
-    if (finalEvidenceId === undefined || finalEvidenceId === '') {
-      finalEvidenceId = (matchedObs && matchedObs.evidenceId) ? String(matchedObs.evidenceId) : ''
-    }
-
-    let isPdfOk = stored.pdfOk
-    if (isPdfOk === undefined) {
-      if (matchedObs && matchedObs.pdfOk !== undefined) {
-        isPdfOk = !!matchedObs.pdfOk
-      } else {
-        isPdfOk = isExcelGreen
-      }
-    }
-
-    // Set notes
-    let defaultNotes = stored.notes
-    if (defaultNotes === undefined || defaultNotes === '') {
-      if (matchedObs && matchedObs.notes) {
-        defaultNotes = matchedObs.notes
-      } else if (excelObsPoints.length > 0) {
-        const allPointsResolved = Object.values(pointsState).every(pt => pt.resolved)
-        if (allPointsResolved) {
-          defaultNotes = 'Resuelto'
-          isPdfOk = true
-        } else {
-          defaultNotes = ''
-        }
-      } else if (isExcelGreen) {
-        defaultNotes = 'Resuelto'
-      } else {
-        defaultNotes = ''
-      }
-    }
-
-    return {
+    const item = {
       template_id: t.template_id,
       template_nombre: t.template_nombre,
       template_codigo: t.template_codigo,
-      template_descripcion: t.template_descripcion,
       familia_id: t.familia_id,
       familia_nombre: t.familia_nombre,
-      familia_codigo: t.familia_codigo,
-      
-      isCustom: isCustom,
-      renderModeLabel: customLabel || (key.startsWith('WEB-') ? 'Aplicación Web Nativa' : 'Dinámico (Pure DB)'),
       excelObs: matchedObs,
-      excelObsPoints: excelObsPoints,
-      isExcelGreen: isExcelGreen,
-      
-      // Tracer states
-      evidenceId: finalEvidenceId,
-      pdfOk: isPdfOk,
-      notes: defaultNotes,
-      pointsState: pointsState
+      excelObsPoints,
+      evidenceId: stored.evidenceId || '',
+      pdfUrl: stored.pdfUrl || '',
+      pdfOk: !!stored.pdfOk,
+      notes: stored.notes || matchedObs?.notes || '',
+      pointsState,
+      isFullyResolved: false,
+      resolvedPointsCount: 0
     }
+    computeTemplateMeta(item)
+    return item
   })
-
-  // Expand all panels by default at load (except Family 37 and Informes panels)
-  expandAll(true)
 }
 
-// Expand/Collapse all helpers
-function expandAll(expand) {
-  if (expand) {
-    // 1. Expand Inspections except Family 37
-    const familyIds = new Set(
-      dbTemplates.value
-        .filter(t => !informesTemplateIds.includes(t.template_id))
-        .map(t => t.familia_id)
-        .filter(id => id !== 37)
-    )
-    expandedPanels.value = Array.from(familyIds)
-
-    // 2. Expand Informes
-    expandedInformesPanels.value = ['sst', 'auditoria']
-  } else {
-    expandedPanels.value = []
-    expandedInformesPanels.value = []
-  }
-}
-
-// Group templates by family for rendering (EXCLUDING Informes)
-const groupedTemplates = computed(() => {
-  const groups = {}
-  
-  dbTemplates.value.forEach(t => {
-    // Exclude templates mapped to "Informes"
-    if (informesTemplateIds.includes(t.template_id)) return
-
-    // Apply filters
-    const matchesSearch = !searchQuery.value ||
-      t.template_nombre.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      t.template_codigo.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      (t.excelObs && t.excelObs.comentarios.toLowerCase().includes(searchQuery.value.toLowerCase())) ||
-      t.notes.toLowerCase().includes(searchQuery.value.toLowerCase())
-
-    const matchesObsFilter = !filterOnlyObs.value || !!t.excelObs
-
-    if (matchesSearch && matchesObsFilter) {
-      if (!groups[t.familia_id]) {
-        groups[t.familia_id] = {
-          id: t.familia_id,
-          name: `${t.familia_id} - ${t.familia_nombre} (${t.familia_codigo})`,
-          templates: [],
-          hasObs: false
-        }
-      }
-      groups[t.familia_id].templates.push(t)
-      if (t.excelObs) {
-        groups[t.familia_id].hasObs = true
-      }
-    }
-  })
-
-  // Setup resolution states
-  Object.values(groups).forEach(g => {
-    g.templates.forEach(t => {
-      if (t.excelObs && g.id !== 37 && t.excelObsPoints.length > 0) {
-        t.isFullyResolved = Object.values(t.pointsState).every(pt => pt.resolved)
-        if (t.isFullyResolved) {
-          t.pdfOk = true
-          t.notes = 'Resuelto'
-        }
-      } else {
-        t.isFullyResolved = t.pdfOk
-        if (t.pdfOk) {
-          t.notes = 'Resuelto'
-        }
-      }
-    })
-  })
-
-  return Object.values(groups).sort((a, b) => a.id - b.id)
-})
-
-// Group templates for "Informes" Section (SST & Auditoría)
-const informesGroups = computed(() => {
-  const sstTemplates = dbTemplates.value.filter(t => sstTemplateIds.includes(t.template_id))
-  const auditoriaTemplates = dbTemplates.value.filter(t => auditoriaTemplateIds.includes(t.template_id))
-
-  const setupTemplateState = (t) => {
-    if (t.excelObs && t.excelObsPoints.length > 0) {
-      t.isFullyResolved = Object.values(t.pointsState).every(pt => pt.resolved)
-      if (t.isFullyResolved) {
-        t.pdfOk = true
-        t.notes = 'Resuelto'
-      }
-    } else {
-      t.isFullyResolved = t.pdfOk
-      if (t.pdfOk) {
-        t.notes = 'Resuelto'
-      }
-    }
-  }
-
-  sstTemplates.forEach(setupTemplateState)
-  auditoriaTemplates.forEach(setupTemplateState)
-
-  return [
-    {
-      id: 'sst',
-      name: 'SST (Seguridad y Salud en el Trabajo)',
-      templates: sstTemplates.filter(t => {
-        const matchesSearch = !searchQuery.value ||
-          t.template_nombre.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-          t.template_codigo.toLowerCase().includes(searchQuery.value.toLowerCase())
-        const matchesObsFilter = !filterOnlyObs.value || !!t.excelObs
-        return matchesSearch && matchesObsFilter;
-      })
-    },
-    {
-      id: 'auditoria',
-      name: 'Auditoría de Seguridad',
-      templates: auditoriaTemplates.filter(t => {
-        const matchesSearch = !searchQuery.value ||
-          t.template_nombre.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-          t.template_codigo.toLowerCase().includes(searchQuery.value.toLowerCase())
-        const matchesObsFilter = !filterOnlyObs.value || !!t.excelObs
-        return matchesSearch && matchesObsFilter;
-      })
-    }
-  ]
-})
-// Metrics
 const totalCount = computed(() => dbTemplates.value.length)
-const evidenceCount = computed(() => dbTemplates.value.filter(t => t.evidenceId.trim() !== '').length)
-const pdfOkCount = computed(() => dbTemplates.value.filter(t => t.pdfOk).length)
-const obsExcelCount = computed(() => dbTemplates.value.filter(t => !!t.excelObs && t.familia_id !== 37).length)
+const pdfOkCount = computed(() => dbTemplates.value.filter(t => t.isFullyResolved).length)
+const pendientesRealesCount = computed(() => dbTemplates.value.filter(t => !t.isFullyResolved).length)
+const obsExcelCount = computed(() => dbTemplates.value.filter(t => !!t.excelObs).length)
+const cumplimientoGlobalPct = computed(() => totalCount.value > 0 ? Math.round((pdfOkCount.value / totalCount.value) * 100) : 0)
 
-// State Update
-async function updateState(id, key, value) {
-  const idx = dbTemplates.value.findIndex(t => t.template_id === id)
-  if (idx !== -1) {
-    dbTemplates.value[idx][key] = value
-    
-    // Automatically set notes to 'Resuelto' if pdfOk is checked
-    if (key === 'pdfOk') {
-      if (value) {
-        dbTemplates.value[idx].notes = 'Resuelto'
-      } else if (dbTemplates.value[idx].notes === 'Resuelto') {
-        dbTemplates.value[idx].notes = ''
-      }
+const resumenFamilias = computed(() => {
+  const map = new Map()
+  dbTemplates.value.forEach(t => {
+    if (!map.has(t.familia_id)) {
+      map.set(t.familia_id, { id: t.familia_id, nombre: t.familia_nombre, total: 0, resueltos: 0, pendientes: 0, pct: 0 })
     }
-    
-    await saveStateData()
-  }
-}
+    const g = map.get(t.familia_id)
+    g.total++
+    if (t.isFullyResolved) g.resueltos++
+    else g.pendientes++
+  })
+  return [...map.values()]
+    .map(g => ({ ...g, pct: g.total > 0 ? Math.round((g.resueltos / g.total) * 100) : 0 }))
+    .sort((a, b) => a.id - b.id)
+})
 
-// Point specific updates
-async function togglePointState(templateId, pointIdx) {
-  const idx = dbTemplates.value.findIndex(t => t.template_id === templateId)
-  if (idx !== -1) {
-    const t = dbTemplates.value[idx]
-    if (t.pointsState[pointIdx]) {
-      t.pointsState[pointIdx].resolved = !t.pointsState[pointIdx].resolved
-      
-      const allResolved = Object.values(t.pointsState).every(pt => pt.resolved)
-      if (allResolved) {
-        t.pdfOk = true
-        t.notes = 'Resuelto'
-      } else {
-        t.pdfOk = false
-        if (t.notes === 'Resuelto') {
-          t.notes = ''
-        }
-      }
-      
-      await saveStateData()
+const filteredTemplates = computed(() => {
+  const q = String(searchQuery.value || '').trim().toLowerCase()
+  return dbTemplates.value.filter(t => {
+    if (selectedFamiliaId.value !== null && t.familia_id !== selectedFamiliaId.value) return false
+    if (quickFilter.value === 'PENDING' && t.isFullyResolved) return false
+    if (quickFilter.value === 'RESOLVED' && !t.isFullyResolved) return false
+    if (quickFilter.value === 'OBS' && !t.excelObs) return false
+    if (q) {
+      const hay = [t.template_nombre, t.template_codigo, t.familia_nombre, t.notes, t.excelObs?.comentarios || '']
+        .some(v => String(v || '').toLowerCase().includes(q))
+      if (!hay) return false
     }
-  }
-}
-
-async function updatePointNote(templateId, pointIdx, noteValue) {
-  const idx = dbTemplates.value.findIndex(t => t.template_id === templateId)
-  if (idx !== -1) {
-    const t = dbTemplates.value[idx]
-    if (t.pointsState[pointIdx]) {
-      t.pointsState[pointIdx].note = noteValue
-      await saveStateData()
-    }
-  }
-}
+    return true
+  })
+})
 
 async function saveStateData() {
-  const saveState = {}
   const rawArray = dbTemplates.value.map(t => ({
     template_id: t.template_id,
     template_nombre: t.template_nombre,
@@ -1399,6 +627,7 @@ async function saveStateData() {
     familia_id: t.familia_id,
     familia_nombre: t.familia_nombre,
     evidenceId: t.evidenceId,
+    pdfUrl: t.pdfUrl,
     pdfOk: t.pdfOk,
     notes: t.notes,
     pointsState: t.pointsState
@@ -1406,286 +635,443 @@ async function saveStateData() {
 
   if (isServerConnected.value) {
     try {
-      const res = await apiAxios.post('/observaciones', rawArray)
-      if (res.status === 200 || res.status === 201) {
-        autoSaveSuccess.value = true
-        setTimeout(() => { autoSaveSuccess.value = false }, 1000)
-        return
-      }
-    } catch (err) {
-      console.error('Error saving to server:', err.message || err)
+      await apiAxios.post('/observaciones', rawArray)
+      autoSaveSuccess.value = true
+      setTimeout(() => { autoSaveSuccess.value = false }, 1200)
+      return
+    } catch (e) {
       isServerConnected.value = false
     }
   }
-
-  dbTemplates.value.forEach(t => {
-    saveState[String(t.template_id)] = {
-      evidenceId: t.evidenceId,
-      pdfOk: t.pdfOk,
-      notes: t.notes,
-      pointsState: t.pointsState
-    }
-  })
-  localStorage.setItem('terracon_survey_trazabilidad', JSON.stringify(saveState))
-  
+  const obj = {}
+  rawArray.forEach(i => { obj[String(i.template_id)] = i })
+  localStorage.setItem('terracon_survey_trazabilidad', JSON.stringify(obj))
   autoSaveSuccess.value = true
-  setTimeout(() => { autoSaveSuccess.value = false }, 1000)
+  setTimeout(() => { autoSaveSuccess.value = false }, 1200)
 }
 
-// Redirection
-function openSurveyLink(id) {
-  if (!id) return
-  const href = router.resolve({
-    name: 'verSurveyPrint',
-    query: { idInspeccion: id }
-  }).href
-  window.open(href, '_blank')
+async function updateState(id, key, val) {
+  const t = dbTemplates.value.find(x => x.template_id === id)
+  if (!t) return
+  t[key] = val
+  computeTemplateMeta(t)
+  await saveStateData()
 }
 
-// Excel formatter helper
-function formatComment(comment) {
-  if (!comment) return ''
-  return comment.replace(/\r\n/g, '<br>').replace(/\n/g, '<br>')
+async function togglePointState(id, pIdx) {
+  const t = dbTemplates.value.find(x => x.template_id === id)
+  if (!t || !t.pointsState[pIdx]) return
+  t.pointsState[pIdx].resolved = !t.pointsState[pIdx].resolved
+  t.pdfOk = Object.values(t.pointsState).every(p => p.resolved)
+  computeTemplateMeta(t)
+  await saveStateData()
 }
 
-// Export trace log
+async function updatePointNote(id, pIdx, val) {
+  const t = dbTemplates.value.find(x => x.template_id === id)
+  if (!t || !t.pointsState[pIdx]) return
+  t.pointsState[pIdx].note = val
+  await saveStateData()
+}
+
 function exportState() {
-  const exportData = dbTemplates.value.map(t => ({
-    template_id: t.template_id,
-    template_nombre: t.template_nombre,
-    template_codigo: t.template_codigo,
-    familia_id: t.familia_id,
-    familia_nombre: t.familia_nombre,
-    evidenceId: t.evidenceId,
-    pdfOk: t.pdfOk,
-    notes: t.notes,
-    pointsState: t.pointsState
-  }))
-  
-  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify(dbTemplates.value, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
-  
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'terracon_trazabilidad_QA.json'
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'terracon_validacion_seguridad_dev.json'
+  a.click()
   URL.revokeObjectURL(url)
 }
 
-// Import tracer log
-function triggerImport() {
-  if (fileInput.value) {
-    fileInput.value.click()
-  }
-}
-
-function importState(event) {
-  const file = event.target.files[0]
-  if (!file) return
-
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    try {
-      const parsed = JSON.parse(e.target.result)
-      if (Array.isArray(parsed)) {
-        importFileContent.value = parsed
-        importDialog.value = true
-      } else {
-        alert('Archivo inválido. Debe ser una lista JSON.')
-      }
-    } catch (err) {
-      alert('Error: ' + err.message)
-    }
-  }
-  reader.readAsText(file)
-  event.target.value = ''
-}
-
-async function confirmImport() {
-  if (importFileContent.value) {
-    const importObj = {}
-    importFileContent.value.forEach(item => {
-      const id = item.template_id || item.id
-      if (id) {
-        importObj[String(id)] = {
-          evidenceId: item.evidenceId || '',
-          pdfOk: item.pdfOk || false,
-          notes: item.notes || '',
-          pointsState: item.pointsState || {}
-        }
-      }
-    })
-    
-    if (isServerConnected.value) {
-      try {
-        await fetch(apiUrl.value, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(importFileContent.value)
-        })
-      } catch (err) {
-        console.error('Error saving imported data to server:', err.message)
-      }
-    } else {
-      localStorage.setItem('terracon_survey_trazabilidad', JSON.stringify(importObj))
-    }
-
-    await loadData()
-    importDialog.value = false
-    importFileContent.value = null
-  }
-}
-
-function cancelImport() {
-  importDialog.value = false
-  importFileContent.value = null
-}
+onMounted(loadData)
 </script>
 
 <style scoped>
-.custom-bg {
-  background-color: #fcfdfe;
-  min-height: 100vh;
+.exec-portal {
+  background: #f1f5f9;
+  padding: 16px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+}
+.exec-portal.is-standalone {
+  padding: 28px 20px 44px;
+}
+.exec-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* HERO CARD */
+.hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+  border-radius: 22px;
+  padding: 28px;
+  color: #f8fafc;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.45);
+}
+.hero-accent-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 55%, #10b981 100%);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.hero-brand {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  max-width: 720px;
+}
+.hero-icon-box {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #f59e0b;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+.hero-subtitle {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mode-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 2px 12px 2px 6px;
+  color: #f8fafc;
+}
+.mode-pill :deep(.v-label) {
+  color: #e2e8f0 !important;
   font-size: 12px;
+  font-weight: 600;
+  opacity: 1 !important;
 }
-
-.compact-header {
-  border-bottom: 2px solid #e0e0e0;
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #0b1120 !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
 }
-
-.text-mono {
-  font-family: monospace;
-  font-size: 11px;
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #e2e8f0 !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
 }
-
-.text-xs {
-  font-size: 10px;
+.status-dot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
 }
+.status-dot-pill.online { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+.status-dot-pill.local { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+.status-dot-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.saved-pill { font-size: 11px; font-weight: 700; color: #052e16; background: #4ade80; padding: 5px 10px; border-radius: 999px; }
 
-.text-9 {
-  font-size: 9px !important;
+/* HERO METRICS */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: center;
 }
-
-.height-14 {
-  height: 14px !important;
+@media (max-width: 760px) {
+  .hero-metrics { grid-template-columns: 1fr; justify-items: center; }
+  .kpi-grid { width: 100%; }
 }
-
-.height-18 {
-  height: 18px !important;
+.donut-panel {
+  position: relative;
+  width: 132px; height: 132px;
+  display: flex; align-items: center; justify-content: center;
 }
-
-/* Section styling */
-.bg-section-inspecciones {
-  background-color: #fbfcfe !important;
+.donut-svg { width: 132px; height: 132px; transform: rotate(-90deg); }
+.donut-track { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 12; }
+.donut-progress {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
 }
-
-.bg-section-informes {
-  background-color: #fdfbfc !important;
+.donut-center {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center;
 }
+.donut-pct { font-size: 28px; font-weight: 900; color: #ffffff; line-height: 1; }
+.donut-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px; }
 
-/* Custom super compact table styling */
-.dense-table {
-  font-size: 11px !important;
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
-
-.dense-table th {
-  font-size: 11px !important;
-  color: #555555 !important;
-  background-color: #f1f3f5 !important;
-  height: 28px !important;
-  padding: 0 6px !important;
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi-tile {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px 18px;
 }
+.kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8; }
+.kpi-value { font-size: 30px; font-weight: 900; line-height: 1.15; margin: 4px 0; }
+.kpi-sub { font-size: 11.5px; color: #64748b; }
+.kpi-green .kpi-value { color: #34d399; }
+.kpi-rose .kpi-value { color: #fb7185; }
+.kpi-amber .kpi-value { color: #fbbf24; }
 
-.dense-table td {
-  height: auto !important;
-  padding: 3px 6px !important;
-  border-bottom: 1px solid #eef0f2 !important;
+/* FAMILIAS */
+.section-block {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.08);
 }
-
-.dense-table tr:hover {
-  background-color: #f8fafc !important;
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
 }
+.section-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; }
+.section-desc { font-size: 12.5px; color: #64748b; margin: 2px 0 0; }
 
-.row-has-obs {
-  background-color: #fff8f8; /* subtle reddish tint for rows with active pending observations */
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
 }
-
-.row-excel-green {
-  background-color: #f4faf6 !important; /* light green for resolved in Excel */
+.family-card {
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: all 0.16s ease;
 }
-
-.row-pdf-ok {
-  background-color: #ebf7ee !important; /* green tint for validated rows */
+.family-card:hover {
+  transform: translateY(-2px);
+  border-color: #94a3b8;
+  box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.15);
 }
-
-/* Compact input styling */
-.compact-input :deep(.v-field__input) {
-  min-height: 24px !important;
-  padding-top: 1px !important;
-  padding-bottom: 1px !important;
-  font-size: 11px !important;
+.family-card.is-selected {
+  background: #fffbeb;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
 }
+.fam-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+.fam-name { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fam-pct-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+.fam-complete .fam-pct-badge { background: #dcfce7; color: #166534; }
+.fam-partial .fam-pct-badge { background: #fef3c7; color: #92400e; }
+.fam-pending .fam-pct-badge { background: #fee2e2; color: #991b1b; }
+.fam-bar-bg { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 8px; }
+.fam-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+.fam-complete .fam-bar-fill { background: #10b981; }
+.fam-partial .fam-bar-fill { background: #f59e0b; }
+.fam-pending .fam-bar-fill { background: #ef4444; }
+.fam-foot { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
+.fam-ok { color: #475569; }
+.fam-pend { color: #dc2626; font-weight: 700; }
+.fam-all-ok { color: #059669; font-weight: 700; }
 
-.compact-input :deep(.v-field) {
-  --v-input-control-height: 24px !important;
-  border-radius: 4px !important;
+/* TOOLBAR */
+.toolbar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
-.compact-point-input :deep(.v-field__input) {
-  min-height: 20px !important;
-  padding-top: 1px !important;
-  padding-bottom: 1px !important;
-  font-size: 10px !important;
+.filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
+.pill-btn span { background: rgba(15, 23, 42, 0.08); padding: 1px 7px; border-radius: 999px; font-size: 11px; }
+.pill-btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+.pill-btn.active span { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+.pill-rose.active { background: #dc2626; border-color: #dc2626; }
+.pill-green.active { background: #059669; border-color: #059669; }
+.pill-amber.active { background: #d97706; border-color: #d97706; }
 
-.compact-point-input :deep(.v-field) {
-  --v-input-control-height: 20px !important;
-  border-radius: 4px !important;
+.search-wrap { position: relative; min-width: 280px; flex: 1; max-width: 400px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b; }
+.search-input {
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 9px 34px 9px 38px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
 }
+.search-input:focus { border-color: #d97706; background: #ffffff; }
+.search-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; }
 
-.compact-textarea :deep(.v-field__input) {
-  min-height: 24px !important;
-  padding-top: 2px !important;
-  padding-bottom: 2px !important;
-  font-size: 11px !important;
-  line-height: 1.2 !important;
+/* DOC LIST */
+.results-meta { font-size: 12.5px; color: #64748b; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.meta-chip { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.empty-state { background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 18px; padding: 48px 20px; text-align: center; color: #64748b; }
+.empty-state h3 { margin: 12px 0 4px; color: #0f172a; font-size: 16px; }
+
+.doc-list { display: flex; flex-direction: column; gap: 10px; }
+.doc-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #cbd5e1;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease;
 }
+.doc-card:hover { box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.2); }
+.doc-card.state-ok { border-left-color: #10b981; }
+.doc-card.state-partial { border-left-color: #f59e0b; }
+.doc-card.state-pending { border-left-color: #ef4444; }
 
-.compact-textarea :deep(.v-field) {
-  border-radius: 4px !important;
+.doc-main {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+.doc-info { min-width: 240px; flex: 1; }
+.doc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; align-items: center; }
+.id-chip { background: #0f172a; color: #f8fafc; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
+.fam-chip { background: #eff6ff; color: #1d4ed8; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+.code-chip { font-family: monospace; font-size: 11px; color: #64748b; }
+.doc-title { font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.3; }
 
-.border-bottom-dashed {
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+.doc-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.state-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
 }
+.state-badge.ok { background: #dcfce7; color: #166534; }
+.state-badge.partial { background: #fef3c7; color: #92400e; }
+.state-badge.pending { background: #fee2e2; color: #991b1b; }
 
-.cell-obs {
-  max-width: 280px;
-}
-
-.obs-text {
-  font-size: 11px;
-  line-height: 1.25;
-  color: #c62828; /* clear red color for pending observations */
-}
-
-.text-success-dark {
-  color: #2e7d32 !important;
-}
-
-.mt-0-5 {
-  margin-top: 2px;
-}
-
-.cursor-pointer {
+.btn-points {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
   cursor: pointer;
 }
+.btn-points:hover { background: #e2e8f0; }
 
-/* Specific styling to compress the Auxiliar family panel visual weight */
-.panel-auxiliar :deep(.v-expansion-panel-title) {
-  background-color: #fafafa !important;
-  color: #757575 !important;
+.btn-pdf {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px -2px rgba(220, 38, 38, 0.35);
 }
+.btn-pdf:hover { background: #b91c1c; }
+.no-pdf-label { font-size: 11.5px; color: #94a3b8; font-weight: 600; padding: 0 8px; }
+
+/* DRAWER */
+.doc-drawer {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 16px 18px;
+}
+.drawer-edit-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.points-list { display: flex; flex-direction: column; gap: 9px; }
+.point-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 11px 14px;
+}
+.point-item.pt-ok { border-left-color: #10b981; }
+.point-item.pt-pending { border-left-color: #ef4444; }
+.point-head { display: flex; align-items: flex-start; gap: 10px; }
+.pt-status-chip {
+  border: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  cursor: default;
+}
+.pt-status-chip.editable { cursor: pointer; }
+.pt-status-chip.ok { background: #dcfce7; color: #166534; }
+.pt-status-chip.pending { background: #fee2e2; color: #991b1b; }
+.pt-question { font-size: 12.5px; color: #0f172a; line-height: 1.4; }
+.pt-answer { margin: 6px 0 0 0; font-size: 12.5px; color: #475569; padding-left: 10px; border-left: 2px solid #cbd5e1; }
+.note-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-size: 13px; color: #334155; }
 </style>

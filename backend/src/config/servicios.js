@@ -498,8 +498,8 @@ module.exports = [
     "tipo": "indicador",
     "filtro": "ts.id_empresa_cliente",
     "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Seguridad'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "indicador": "SELECT COUNT(*)::int AS valor FROM tsrv_survey ts WHERE ts.id_template = 143 $filtro $secatrib",
+    "datos": "SELECT 'Brechas de Control' AS serie, COUNT(*)::int AS cantidad FROM tsrv_survey ts WHERE ts.id_template = 143 $filtro $secatrib",
     "where": true
   },
   {
@@ -514,19 +514,19 @@ module.exports = [
   {
     "uri": "/seg/kpi/accidentabilidad",
     "tipo": "indicador",
-    "filtro": "ts.id_empresa_cliente",
-    "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Accidentabilidad'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "filtro": "i.id_empresa",
+    "secatrib": "i.id_proyecto",
+    "indicador": "SELECT COUNT(*)::int AS valor FROM tsst_accidentabilidad a INNER JOIN tsst_informes i ON a.id_informe = i.id_informe WHERE i.tipo_informe = 'SST' $filtro $secatrib",
+    "datos": "SELECT COALESCE(NULLIF(TRIM(a.stp_ctp), ''), 'Sin Clasificar') AS serie, COUNT(*)::int AS cantidad FROM tsst_accidentabilidad a INNER JOIN tsst_informes i ON a.id_informe = i.id_informe WHERE i.tipo_informe = 'SST' $filtro $secatrib GROUP BY 1",
     "where": true
   },
   {
     "uri": "/seg/kpi/minsal",
     "tipo": "indicador",
-    "filtro": "ts.id_empresa_cliente",
-    "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Protocolos MINSAL'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "filtro": "i.id_empresa",
+    "secatrib": "i.id_proyecto",
+    "indicador": "SELECT COALESCE(ROUND(AVG((p->>'real')::numeric * 100.0 / NULLIF((p->>'programado')::numeric, 0))), 0)::int AS valor FROM tsst_informes i CROSS JOIN LATERAL jsonb_array_elements(COALESCE(i.data_json->'protocolosMinsal', '[]'::jsonb)) p WHERE i.tipo_informe = 'SST' AND COALESCE((p->>'programado')::numeric, 0) > 0 $filtro $secatrib",
+    "datos": "SELECT COALESCE(p->>'nombre', 'Protocolo') AS serie, COALESCE(ROUND(AVG((p->>'real')::numeric * 100.0 / NULLIF((p->>'programado')::numeric, 0))), 0)::int AS cantidad FROM tsst_informes i CROSS JOIN LATERAL jsonb_array_elements(COALESCE(i.data_json->'protocolosMinsal', '[]'::jsonb)) p WHERE i.tipo_informe = 'SST' AND COALESCE((p->>'programado')::numeric, 0) > 0 $filtro $secatrib GROUP BY 1",
     "where": true
   },
   {
@@ -534,26 +534,26 @@ module.exports = [
     "tipo": "indicador",
     "filtro": "ts.id_empresa_cliente",
     "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Capacitaciones'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "indicador": "SELECT (SELECT COUNT(*)::int FROM tsrv_survey ts WHERE ts.id_template IN (82, 94, 194, 195) $filtro $secatrib) + (SELECT COALESCE(SUM(jsonb_array_length(COALESCE(i.data_json->'capacitaciones', '[]'::jsonb))), 0)::int FROM tsst_informes i WHERE i.tipo_informe = 'SST') AS valor",
+    "datos": "SELECT COALESCE(c->>'nombre', 'Capacitación') AS serie, COUNT(*)::int AS cantidad FROM tsst_informes i CROSS JOIN LATERAL jsonb_array_elements(COALESCE(i.data_json->'capacitaciones', '[]'::jsonb)) c WHERE i.tipo_informe = 'SST' GROUP BY 1",
     "where": true
   },
   {
     "uri": "/seg/kpi/campanas",
     "tipo": "indicador",
-    "filtro": "ts.id_empresa_cliente",
-    "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Campañas'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "filtro": "i.id_empresa",
+    "secatrib": "i.id_proyecto",
+    "indicador": "SELECT COUNT(*)::int AS valor FROM tsst_informes i CROSS JOIN LATERAL jsonb_array_elements(COALESCE(i.data_json->'campanasSST', '[]'::jsonb)) c WHERE i.tipo_informe = 'SST' AND TRIM(COALESCE(c->>'nombre', '')) <> '' $filtro $secatrib",
+    "datos": "SELECT COALESCE(c->>'nombre', 'Campaña') AS serie, 1 AS cantidad FROM tsst_informes i CROSS JOIN LATERAL jsonb_array_elements(COALESCE(i.data_json->'campanasSST', '[]'::jsonb)) c WHERE i.tipo_informe = 'SST' AND TRIM(COALESCE(c->>'nombre', '')) <> '' $filtro $secatrib",
     "where": true
   },
   {
     "uri": "/seg/kpi/auditoria",
     "tipo": "indicador",
-    "filtro": "ts.id_empresa_cliente",
-    "secatrib": "ts.id_proyecto",
-    "indicador": "\n\t\t\tSELECT\n        COUNT(*) AS cantidad\n      FROM vw_procesossurvey ts\n      WHERE ts.id_area = 2\n        AND ts.name_tipo_srv = 'Auditoría'\n        AND DATE(ts.fecha_plan_ini) >= DATE('$fecha_desde')\n        AND DATE(ts.fecha_plan_fin) <= DATE('$fecha_hasta')\n        $filtro\n        $secatrib\n\t\t",
-    "datos": "\n\t\t\tSELECT\n\t\t\t\t1\n\t\t\tFROM\n\t\t\t\ttpar_area a\n\t\t",
+    "filtro": "i.id_empresa",
+    "secatrib": "i.id_proyecto",
+    "indicador": "SELECT COUNT(*)::int AS valor FROM tsst_informes i WHERE i.tipo_informe = 'AUDITORIA' $filtro $secatrib",
+    "datos": "SELECT i.id_periodo AS serie, COALESCE((i.data_json->'metricas_auditoria'->>'cumplimiento_pct')::int, 0) AS cantidad FROM tsst_informes i WHERE i.tipo_informe = 'AUDITORIA' $filtro $secatrib ORDER BY i.fecha_creacion DESC LIMIT 12",
     "where": true
   },
   {

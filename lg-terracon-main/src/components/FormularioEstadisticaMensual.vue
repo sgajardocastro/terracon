@@ -888,7 +888,7 @@
                           flat
                           hide-details
                           readonly
-                          :model-value="tasaAccidentabilidad || '-'"
+                          :model-value="tasaAccidentabilidad"
                           suffix="%"
                           class="modern-input-min mb-2"
                         />
@@ -901,7 +901,7 @@
                           flat
                           hide-details
                           readonly
-                          :model-value="tasaSiniestralidad || '-'"
+                          :model-value="tasaSiniestralidad"
                           class="modern-input-min mb-2"
                         />
                         <div class="field-label-min">
@@ -913,7 +913,7 @@
                           flat
                           hide-details
                           readonly
-                          :model-value="indiceFrecuencia || '-'"
+                          :model-value="indiceFrecuencia"
                           class="modern-input-min mb-2"
                         />
                         <div class="field-label-min">
@@ -925,7 +925,7 @@
                           flat
                           hide-details
                           readonly
-                          :model-value="promedioTrabajadoresTerracon || '-'"
+                          :model-value="promedioTrabajadoresTerracon"
                           class="modern-input-min"
                         />
                       </v-col>
@@ -1510,6 +1510,12 @@
                             Fecha Término
                           </th>
                           <th
+                            class="text-center font-weight-bold py-2"
+                            style="width: 12%"
+                          >
+                            Evidencia
+                          </th>
+                          <th
                             class="text-center py-2"
                             style="width: 5%"
                           />
@@ -1595,6 +1601,30 @@
                             />
                           </td>
                           <td class="pa-1 text-center">
+                            <div class="d-flex align-center justify-center ga-1">
+                              <v-file-input
+                                v-if="!isReadOnly"
+                                accept="image/*,.pdf,.xlsx,.xls"
+                                density="compact"
+                                variant="plain"
+                                hide-details
+                                prepend-icon="mdi-paperclip"
+                                style="max-width: 110px;"
+                                @update:model-value="files => subirEvidenciaCampana(idx, files)"
+                              />
+                              <v-btn
+                                v-if="camp.evidencia && camp.evidencia.url"
+                                icon="mdi-open-in-new"
+                                size="x-small"
+                                color="primary"
+                                variant="text"
+                                :href="camp.evidencia.url"
+                                target="_blank"
+                                :title="camp.evidencia.nombre || 'Ver evidencia'"
+                              />
+                            </div>
+                          </td>
+                          <td class="pa-1 text-center">
                             <v-btn
                               icon="mdi-delete"
                               size="x-small"
@@ -1606,7 +1636,7 @@
                         </tr>
                         <!-- Fila para agregar -->
                         <tr class="bg-blue-grey-lighten-5">
-                          <td colspan="7" />
+                          <td colspan="8" />
                           <td class="text-center py-1">
                             <v-btn
                               icon="mdi-plus"
@@ -1795,13 +1825,27 @@
                             </v-chip>
                           </td>
                           <td class="pa-1 text-center">
+                            <span class="text-caption font-weight-bold">{{ calculateCumplimientoProtocolo(prot) }}%</span>
                             <v-btn
                               icon="mdi-delete"
                               size="x-small"
                               color="red-lighten-4"
                               flat
+                              class="ml-1"
                               @click="removeProtocolo(idx)"
                             />
+                          </td>
+                        </tr>
+                        <!-- Fila de promedio total -->
+                        <tr class="bg-green-lighten-5 font-weight-bold">
+                          <td
+                            colspan="7"
+                            class="pa-2 text-right text-caption font-weight-black text-green-darken-4"
+                          >
+                            PROMEDIO AVANCE TOTAL PROTOCOLOS MINSAL:
+                          </td>
+                          <td class="pa-2 text-center text-caption font-weight-black text-green-darken-4">
+                            {{ promedioAvanceProtocolos }}%
                           </td>
                         </tr>
                         <!-- Fila para agregar -->
@@ -2513,6 +2557,11 @@
                                   OBRA / ÁREA
                                 </div><div class="v2-value">
                                   {{ incidente.obra }} / {{ incidente.area }}
+                                </div>
+                                <div class="v2-label">
+                                  GRUPO DE PROCESOS
+                                </div><div class="v2-value">
+                                  {{ incidente.grupo_procesos || 'Sin asignar' }}
                                 </div>
                                 <div class="v2-label">
                                   JEFATURA DIRECTA
@@ -3328,6 +3377,21 @@
                   hide-details
                 />
               </v-col>
+              <v-col
+                cols="12"
+                class="mt-2"
+              >
+                <v-select
+                  v-model="formIncidente.grupo_procesos"
+                  :items="gruposProcesosOpciones"
+                  label="Grupo de Procesos"
+                  density="compact"
+                  variant="outlined"
+                  bg-color="white"
+                  hide-details
+                  clearable
+                />
+              </v-col>
             </v-row>
           </v-form>
         </v-card-text>
@@ -3416,10 +3480,6 @@ const toggleExpandInc = (id) => {
 
 // DATA MOCK / REAL
 // DATA MOCK / REAL
-const tasaAccidentabilidad = ref(null);
-const tasaSiniestralidad = ref(null);
-const indiceFrecuencia = ref(null);
-const promedioTrabajadoresTerracon = ref(null);
 const proyectoEjecucion = ref("");
 const periodoEvaluado = ref("");
 const administrador = ref("Cargando...");
@@ -3516,11 +3576,7 @@ const fetchReportData = async () => {
     diasTrabajados.value = calculateBusinessDays(id_periodo);
     horasTrabajadasDia.value = informe.horas_trabajadas_dia || 9;
     
-    // Tasas e Índices (deben ser nulos según requerimiento)
-    tasaAccidentabilidad.value = null;
-    tasaSiniestralidad.value = null;
-    indiceFrecuencia.value = null;
-    promedioTrabajadoresTerracon.value = null;
+    // Tasas e índices se calculan reactivamente desde metricasCalculadasSnapshot
     
     // Contextos visuales
     // Formatear periodo YYYYMM a "Mes YYYY" para vista
@@ -3611,8 +3667,15 @@ const fetchReportData = async () => {
 
       // Poblamos la tabla de métricas basada en los accidentes del periodo
       metricasAccidentabilidad.value = nominaAccidentes.value.map(acc => {
-        const { diasPeriodo, diasAcum } = calculateAccidentDays(acc, id_periodo);
-        const total = diasAcum + diasPeriodo;
+        const calc = calculateAccidentDays(acc, id_periodo);
+        let diasPeriodo = calc.diasPeriodo;
+        const diasAcum = calc.diasAcum;
+        let total = diasAcum + diasPeriodo;
+        const manualDias = Number(acc.diasPerdidos) || 0;
+        if (total === 0 && manualDias > 0) {
+          diasPeriodo = manualDias;
+          total = manualDias;
+        }
         return {
           descripcion: acc.descripcion,
           jefatura: acc.jefatura,
@@ -3643,7 +3706,8 @@ const fetchReportData = async () => {
         area: i.area,
         obra: i.obra,
         jefatura: i.jefatura_directa,
-        administrador: i.administrador_obra
+        administrador: i.administrador_obra,
+        grupo_procesos: i.grupo_procesos || ''
       }));
     }
   } catch (err) {
@@ -3701,7 +3765,8 @@ const saveFullReport = async (quiet = false) => {
         indicesObra: indicesObra.value,
         url_pdf: urlStoredPdf.value,
         administrador: administrador.value,
-        expertoAsesor: expertoAsesor.value
+        expertoAsesor: expertoAsesor.value,
+        metricas_calculadas: metricasCalculadasSnapshot.value
       }
     };
     await sstService.updateInforme(idInforme.value, payload);
@@ -4198,9 +4263,26 @@ const gruposCapacitacion = [
 ];
 
 const relatoriasCapacitacion = [
-  'APR Faenas',
-  'Mutual',
-  'APR/CPHS'
+  'Prevención',
+  'CPHS',
+  'Organismo Administrador',
+  'Proveedor',
+  'OTEC',
+  'Otro'
+];
+
+const gruposProcesosOpciones = [
+  'Movimiento de tierra',
+  'Área mecánica',
+  'Cruces y túneles',
+  'Cierre y restitución',
+  'Ensayos y pruebas',
+  'Obras civiles',
+  'Medio ambiente',
+  'Control del trabajo',
+  'Conducción',
+  'Máquinas, equipos y herramientas motrices',
+  'Otro'
 ];
 
 const capacitaciones = ref([
@@ -4225,8 +4307,36 @@ const totalHHCapacitacion = computed(() => {
 });
 
 const campanasSST = ref([
-  { nombre: '', valorizacion: '', objetivo: '', hhEstimada: 0, cantidadPersonas: 0, fechaInicio: '', fechaTermino: '' }
+  { nombre: '', valorizacion: '', objetivo: '', hhEstimada: 0, cantidadPersonas: 0, fechaInicio: '', fechaTermino: '', evidencia: null }
 ]);
+
+const subirEvidenciaCampana = async (idx, fileInputVal) => {
+  const file = Array.isArray(fileInputVal) ? fileInputVal[0] : fileInputVal;
+  if (!file) return;
+  const formData = new FormData();
+  formData.append('archivo', file);
+  formData.append('tipo_doc', 'EVIDENCIA_CAMPANA_SST');
+  formData.append('mimetype', file.type);
+  formData.append('id_user', 1);
+  formData.append('path_doc', '/u05/LeanDocs/sst_informes/');
+  formData.append('estado', 'ACTIVO');
+  try {
+    loading.value = true;
+    const res = await api.post('/archivo', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+    const interno = res.data?.archivo?.name_doc_interno || res.data?.name_doc_interno;
+    const orig = res.data?.archivo?.name_doc_orig || file.name;
+    const baseApi = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+    campanasSST.value[idx].evidencia = {
+      nombre: orig,
+      url: interno ? `${baseApi}/archivo/sst_informes/${interno}` : ''
+    };
+  } catch (err) {
+    console.error('Error subiendo evidencia de campaña SST:', err);
+    alert('No se pudo subir la evidencia.');
+  } finally {
+    loading.value = false;
+  }
+};
 
 const formatCurrency = (idx) => {
   let val = campanasSST.value[idx].valorizacion.replace(/\D/g, "");
@@ -4265,25 +4375,49 @@ const removeProtocolo = (idx) => {
 
 
 
-const indicesObra = computed(() => {
+const promedioAvanceProtocolos = computed(() => {
+  const aplicables = protocolosMinsal.value.filter(p => String(p.aplica || '').toLowerCase() !== 'no' && String(p.aplica || '').toLowerCase() !== 'na' && Number(p.programado) > 0);
+  if (!aplicables.length) return 0;
+  const sum = aplicables.reduce((acc, p) => acc + calculateCumplimientoProtocolo(p), 0);
+  return Math.round(sum / aplicables.length);
+});
+
+const metricasCalculadasSnapshot = computed(() => {
   const hh = Number(horasHombrePeriodo.value) || 0;
   const promTrab = Number(promedioTrabajadoresDia.value) || 0;
-  
-  // Para IF y TA se consideran accidentes Con Tiempo Perdido (CTP)
-  const nAccidentesCTP = nominaAccidentes.value.filter(a => a.stp_ctp === 'Con Tiempo Perdido').length;
-  
-  // Para IG se consideran los días perdidos de los datos de accidentabilidad del periodo reportado
-  const diasPerdidosPeriodo = nominaAccidentes.value.reduce((sum, m) => sum + (Number(m.diasPerdidos) || 0), 0);
+  const nAccCTP = nominaAccidentes.value.filter(a => String(a.stp_ctp || '').toUpperCase().includes('CTP') || String(a.stp_ctp || '').toLowerCase().includes('con tiempo perdido') || Number(a.diasPerdidos) > 0).length;
+  const diasPerd = nominaAccidentes.value.reduce((s, a) => s + (Number(a.diasPerdidos) || 0), 0);
+  return {
+    total_accidentes: nominaAccidentes.value.length,
+    total_accidentes_ctp: nAccCTP,
+    total_dias_perdidos: diasPerd,
+    total_incidentes: nominaIncidentes.value.length,
+    promedio_trabajadores: promTrab,
+    horas_hombre: hh,
+    indice_accidentabilidad: promTrab > 0 ? Number(((nAccCTP / promTrab) * 100).toFixed(2)) : 0,
+    indice_frecuencia: hh > 0 ? Number(((nAccCTP * 1000000) / hh).toFixed(2)) : 0,
+    indice_gravedad: hh > 0 ? Number(((diasPerd * 1000000) / hh).toFixed(2)) : 0,
+    avance_protocolos_pct: promedioAvanceProtocolos.value,
+    total_capacitaciones: capacitaciones.value.filter(c => String(c.nombre || '').trim() !== '').length
+  };
+});
 
-  const ifPeriodo = hh > 0 ? (nAccidentesCTP * 1000000) / hh : 0;
-  const igPeriodo = hh > 0 ? (diasPerdidosPeriodo * 1000000) / hh : 0;
-  const taPeriodo = promTrab > 0 ? (nAccidentesCTP / promTrab) * 100 : 0;
-
+const indicesObra = computed(() => {
+  const m = metricasCalculadasSnapshot.value;
   return [
-    { label: 'ÍNDICE DE FRECUENCIA DEL PERIODO', value: ifPeriodo.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
-    { label: 'ÍNDICE DE GRAVEDAD DEL PERIODO', value: igPeriodo.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
-    { label: 'TASA DE ACCIDENTABILIDAD DEL PERIODO', value: taPeriodo.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
+    { label: 'ÍNDICE DE FRECUENCIA DEL PERIODO', value: m.indice_frecuencia.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
+    { label: 'ÍNDICE DE GRAVEDAD DEL PERIODO', value: m.indice_gravedad.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
+    { label: 'TASA DE ACCIDENTABILIDAD DEL PERIODO', value: m.indice_accidentabilidad.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
   ];
+});
+
+const promedioTrabajadoresTerracon = computed(() => Number(promedioTrabajadoresDia.value || 0));
+const indiceFrecuencia = computed(() => Number(metricasCalculadasSnapshot.value?.indice_frecuencia || 0).toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const tasaAccidentabilidad = computed(() => Number(metricasCalculadasSnapshot.value?.indice_accidentabilidad || 0).toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const tasaSiniestralidad = computed(() => {
+  const p = Number(promedioTrabajadoresDia.value || 0);
+  const val = p > 0 ? Number(((totalDiasPerdidos.value / p) * 100).toFixed(2)) : 0;
+  return val.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 });
 
 const nominaAccidentes = ref([
@@ -4571,7 +4705,7 @@ const formIncidente = ref({
   id_incidente: null,
   fecha: '', hora: '', empresa: '', nombre: '', rut: '', sexo: 'M', cargo: '',
   lugar: '', tarea: '', descripcion: '', causa: '', medidas: '',
-  area: '', obra: '', jefatura: '', administrador: ''
+  area: '', obra: '', jefatura: '', administrador: '', grupo_procesos: ''
 });
 
 const openDialogIncidente = (item = null) => {
@@ -4590,7 +4724,7 @@ const openDialogIncidente = (item = null) => {
       hora: new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false }),
       empresa: '', nombre: '', rut: '', sexo: 'M', cargo: '',
       lugar: '', tarea: '', descripcion: '', causa: '', medidas: '',
-      area: '', obra: '', jefatura: '', administrador: ''
+      area: '', obra: '', jefatura: '', administrador: '', grupo_procesos: ''
     };
   }
   dialogIncidente.value = true;
@@ -4681,7 +4815,8 @@ const guardarIncidente = async () => {
       area: formIncidente.value.area,
       obra: formIncidente.value.obra,
       jefatura_directa: formIncidente.value.jefatura,
-      administrador_obra: formIncidente.value.administrador
+      administrador_obra: formIncidente.value.administrador,
+      grupo_procesos: formIncidente.value.grupo_procesos || null
     };
 
     console.log("Enviando payload al API:", payload);
@@ -4783,7 +4918,8 @@ const ejecutarGeneracionYCierre = async () => {
         indicesObra: indicesObra.value,
         url_pdf: urlStoredPdf.value,
         administrador: administrador.value,
-        expertoAsesor: expertoAsesor.value
+        expertoAsesor: expertoAsesor.value,
+        metricas_calculadas: metricasCalculadasSnapshot.value
       }
     });
     

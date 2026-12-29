@@ -4,6 +4,51 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-28] - PWA v1.0.131 / Web v1.0.134
+- **Ambiente:** DEV
+- **Cambios:** Fix URL PDF en CierreFirmas.vue usando BASE_API (elimina 404 en Cierre Docs. Colectivos)
+
+
+## [2026-12-28] - PWA v1.0.130 / Web v1.0.133
+- **Ambiente:** DEV
+- **Cambios:** Fix getSpecialObs obsByDay en verSurveyPrint.vue (#172 y checklists semanales)
+
+
+## [2026-12-28] - PWA v1.0.129 / Web v1.0.132
+- **Ambiente:** DEV
+- **Cambios:** Ola 2: Fix D5 flujo autonomo PWA Seguridad y D6/D8-D17 templates BD DEV
+
+
+## [2026-12-28] - PWA v1.0.128 / Web v1.0.131
+- **Ambiente:** QA
+- **Cambios:** Dashboard ENAP v1: Curva S PPD, Track B Soldadura CCO y Protocolos informativos
+
+
+## [2026-12-28] - PWA v1.0.127 / Web v1.0.130
+- **Ambiente:** QA-ENAP
+- **Cambios:** PPD ENAP v2: jornada 9 HH, paralelismo Civil/Piping y camisas PK
+
+
+## [2026-12-28] - PWA v1.0.126 / Web v1.0.129
+- **Ambiente:** DEV
+- **Cambios:** Ola 1: Fix D1 informes-estados, D2 periodos personalizados, D3 tasas/dias SST, D4 auditoria dashboard
+
+
+## [2026-12-28] - PWA v1.0.125 / Web v1.0.128
+- **Ambiente:** DEV
+- **Cambios:** Bloque 0: Saneamiento honesto VerificationTab sin fallback falso ni IDs cruzados en DEV
+
+
+## [2026-12-28] - PWA v1.0.124 / Web v1.0.127
+- **Ambiente:** DEV
+- **Cambios:** Rediseño ejecutivo VerificationTab y portal publico validacion-seguridad en DEV
+
+
+## [2026-12-28] - PWA v1.0.123 / Web v1.0.126
+- **Ambiente:** DEV
+- **Cambios:** Cierre integral Informes SST, Auditoria Legal, Dashboard, Checklists y Tablero Ejecutivo en DEV
+
+
 ## [2026-12-24] - PWA v1.0.122 / Web v1.0.125
 - **Ambiente:** DEV
 - **Cambios:** Implementacion Firma Colectiva DT e IRL DS 44 Doble Firma en DEV

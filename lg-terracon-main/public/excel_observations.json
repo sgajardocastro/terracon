@@ -432,8 +432,8 @@
     "tipo": "Observación de conducta / OBSERVACION CONDUCTA - OPERACIÓN DE MÓVILES",
     "comentarios": "1.En ítem 3.8 toma respuesta \"No\" como falta, descontando puntaje en resultado. La respuesta \"No\" debe favorecer el resultado\r\n2.ítem 3.11 ocurre igual que en 3.8",
     "isGreen": true,
-    "evidenceId": "4124",
-    "pdfOk": true,
+    "evidenceId": "",
+    "pdfOk": false,
     "notes": "ENTONCES LA PREGUNTA ESTA MAL FORMULADA. LA PREGUNTA DEBE SER \"CUMPLE CON NO FUMAR AL INTERIOR DE LA CABINA?\". Un solo criterio de evaluación.",
     "pointsState": {
       "0": {
@@ -457,8 +457,8 @@
     "tipo": "Observación de conducta / MAESTROS",
     "comentarios": "1.Punto 2 (2.2) error digitación \"área\" debe decir \"aérea\"\r\n2.En punto 3 (ejecución trabajos) error digitación  \"el trabajadores\"",
     "isGreen": true,
-    "evidenceId": "4123",
-    "notes": "Evidencia en https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/66eb20d4-15d0-4859-a36a-1fe4c47aab1f.pdf. Se corrigió el ancho de columnas en el PDF y la secuencia de los ítems.",
+    "evidenceId": "",
+    "notes": ". Se corrigió el ancho de columnas en el PDF y la secuencia de los ítems.",
     "pointsState": {
       "0": {
         "resolved": true,
@@ -481,7 +481,7 @@
     "tipo": "Permiso de trabajo / PERMISO DE BLOQUEO",
     "comentarios": "1.Documento no entrega detalles como: Trabajadores asociados a actividad, firma de involucrados, tramos bloqueados, herramientas de bloqueos.",
     "isGreen": false,
-    "evidenceId": "4092",
+    "evidenceId": "",
     "pointsState": {
       "0": {
         "note": "El template no indica tramos bloqueados, herramientas de bloqueos. El tratamiento de firmas colectivas tiene el tratamiento que ya fue declarado anteriormente, se debe asignar a un flujo colectivo, permitiendo modificar el equipo."
@@ -511,11 +511,11 @@
     "tipo": "Permiso de trabajo / ESMERIL ANGULAR",
     "comentarios": "1.Punto 1 refiere tipo de madera y espesor. Esto no aplica  para esmeril",
     "isGreen": true,
-    "evidenceId": "4094",
-    "pdfOk": true,
+    "evidenceId": "",
+    "pdfOk": false,
     "pointsState": {
       "0": {
-        "note": "Evidencia en https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/5de62cb2-13c9-43c6-9287-80003520b274.pdf"
+        "note": ""
       }
     }
   },
@@ -530,11 +530,11 @@
     "tipo": "Permiso de trabajo / REPORTE BRECHA DE CONTROL/PARALIZACIÓN DE FAENA",
     "comentarios": "1.En punto 6 cargo administrador de obra está de más",
     "isGreen": true,
-    "evidenceId": "4086",
-    "pdfOk": true,
+    "evidenceId": "",
+    "pdfOk": false,
     "pointsState": {
       "0": {
-        "note": "Evidencia en https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/db759555-c79e-47f5-ac70-f4aadb7ffa7c.pdf"
+        "note": ""
       }
     }
   },

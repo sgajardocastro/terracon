@@ -1,0 +1,1243 @@
+[
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4128",
+    "familia_id": 25,
+    "pointsState": {
+      "0": {
+        "note": "Se especificó en la etiqueta que la duración se registra en minutos.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se habilitó el campo de firma del creador de la charla.",
+        "resolved": true
+      }
+    },
+    "template_id": 82,
+    "familia_nombre": "Capacitaciones",
+    "template_codigo": "TPI-XXX-PRR-REG-004",
+    "template_nombre": "Charla Operacional Diaria"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4129",
+    "familia_id": 25,
+    "pointsState": {
+      "0": {
+        "note": "Se agregó selector de unidad de tiempo (Minutos/Horas) para duración.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se agregó el bloque de firma digital para el ejecutor.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Se habilitó el flujo de firmas colectivas para registrar datos y firmas de todos los participantes.",
+        "resolved": true
+      }
+    },
+    "template_id": 195,
+    "familia_nombre": "Capacitaciones",
+    "template_codigo": "TPI-XXX-PRR-REG-001",
+    "template_nombre": "Registro de Asistencia y Comunicaciones"
+  },
+  {
+    "notes": "Actualizado en DEV: flag_autonomo=true, Grupo de Procesos como comboBox (11 opciones) y etiqueta Nombre y Cargo en Seg 4.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/db759555-c79e-47f5-ac70-f4aadb7ffa7c.pdf",
+    "evidenceId": "4086",
+    "familia_id": 16,
+    "pointsState": {
+      "0": {
+        "note": "Evidencia en https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/db759555-c79e-47f5-ac70-f4aadb7ffa7c.pdf",
+        "resolved": true
+      }
+    },
+    "template_id": 143,
+    "familia_nombre": "Seguridad",
+    "template_codigo": "TPI-XXX-PRR-REG-007",
+    "template_nombre": "REPORTE BRECHA DE CONTROL / PARALIZACIÓN DE FAENA"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 17,
+    "pointsState": {
+      "0": {
+        "note": "Actualmente en Flujo 2 (Firma Colectiva Dinámica DT). Pendiente confirmar con cliente si mantiene Colectiva + Cierre Relator o suma pasos APR/ITO.",
+        "resolved": false
+      },
+      "1": {
+        "note": "Seg 1 incluye campo de secuencia de trabajos y tareas del día.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Referencia estándar ISL por familia de riesgos agregada en Seg 3 (DEV).",
+        "resolved": true
+      },
+      "3": {
+        "note": "Texto de conducción defensiva generalizado para todos los contratos en Seg 4 (DEV).",
+        "resolved": true
+      },
+      "4": {
+        "note": "Ítem duplicado de conexión a tierra eliminado en Seg 4 (DEV).",
+        "resolved": true
+      },
+      "5": {
+        "note": "Tabla corporativa de código de colores mensual agregada en Seg 5 (DEV).",
+        "resolved": true
+      },
+      "6": {
+        "note": "Campos opcionales N° PT Asociado y Lugar / Sector agregados en Seg 1 (DEV).",
+        "resolved": true
+      },
+      "7": {
+        "note": "Habilitada Firma Colectiva Dinámica DT (FirmaColectivaSelector.vue) con RUT, cargo y hash FES.",
+        "resolved": true
+      }
+    },
+    "template_id": 89,
+    "familia_nombre": "AST",
+    "template_codigo": "TPI-XXX-PRR-REG-003",
+    "template_nombre": "AST"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4144",
+    "familia_id": 20,
+    "pointsState": {
+      "0": {
+        "note": "Se habilitó el módulo de firma colectiva de involucrados.",
+        "resolved": true
+      }
+    },
+    "template_id": 146,
+    "familia_nombre": "Permiso de Trabajo",
+    "template_codigo": "TPI-XXX-PRR-REG-023",
+    "template_nombre": "PERMISO DE TRABAJO ALTURA"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 20,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 147,
+    "familia_nombre": "Permiso de Trabajo",
+    "template_codigo": "TPI-XXX-PRR-REG-024",
+    "template_nombre": "PERMISO DE TRABAJO EXCAVACIONES Y ZANJA"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 20,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 148,
+    "familia_nombre": "Permiso de Trabajo",
+    "template_codigo": "TPI-XXX-PRR-REG-025",
+    "template_nombre": "PERMISO DE TRABAJO CIERRA CIRCULAR"
+  },
+  {
+    "notes": "Resuelto en DEV: Campos LOTO + Firma Colectiva Dinámica DT.",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4092",
+    "familia_id": 20,
+    "pointsState": {
+      "0": {
+        "note": "Agregados campos Tramos/Puntos Bloqueados y Herramientas/Dispositivos de Bloqueo en DEV + Firma Colectiva Dinámica DT (Flujo 2).",
+        "resolved": true
+      }
+    },
+    "template_id": 150,
+    "familia_nombre": "Permiso de Trabajo",
+    "template_codigo": "TPI-XXX-PRR-REG-027",
+    "template_nombre": "PERMISO DE BLOQUEO"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/5de62cb2-13c9-43c6-9287-80003520b274.pdf",
+    "evidenceId": "4094",
+    "familia_id": 20,
+    "pointsState": {
+      "0": {
+        "note": "Evidencia en https://servidor.leanglobal.cl/lean-services-qa/api/archivo/terracon/5de62cb2-13c9-43c6-9287-80003520b274.pdf",
+        "resolved": true
+      }
+    },
+    "template_id": 149,
+    "familia_nombre": "Permiso de Trabajo",
+    "template_codigo": "TPI-XXX-PRR-REG-026",
+    "template_nombre": "PERMISO DE TRABAJO ESMERIL ANGULAR"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4123",
+    "familia_id": 22,
+    "pointsState": {
+      "0": {
+        "note": "Corregido a aérea",
+        "resolved": true
+      },
+      "1": {
+        "note": "Corregido a el trabajador",
+        "resolved": true
+      }
+    },
+    "template_id": 74,
+    "familia_nombre": "Observaciones de Conducta",
+    "template_codigo": "TPI-XXX-PRR-REG-015",
+    "template_nombre": "OBSERVACION DE CONDUCTA / MAESTROS"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 22,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 76,
+    "familia_nombre": "Observaciones de Conducta",
+    "template_codigo": "TPI-XXX-PRR-REG-014",
+    "template_nombre": "OBSERVACIÓN DE CONDUCTA TRABAJOS EN CALIENTE"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 22,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 78,
+    "familia_nombre": "Observaciones de Conducta",
+    "template_codigo": "TPI-XXX-PRR-REG-012",
+    "template_nombre": "OBSERVACION DE CONDUCTA / LINEA DE CONTROL - SUPERVISIÓN"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4124",
+    "familia_id": 22,
+    "pointsState": {
+      "0": {
+        "note": "ENTONCES LA PREGUNTA ESTA MAL FORMULADA. LA PREGUNTA DEBE SER \"CUMPLE CON NO FUMAR AL INTERIOR DE LA CABINA?\". Un solo criterio de evaluación.",
+        "resolved": true
+      },
+      "1": {
+        "note": "ENTONCES LA PREGUNTA ESTA MAL FORMULADA. LA PREGUNTA DEBE SER \"CUMPLE CON NO FUMAR AL INTERIOR DE LA CABINA?\". Un solo criterio de evaluación.",
+        "resolved": true
+      }
+    },
+    "template_id": 77,
+    "familia_nombre": "Observaciones de Conducta",
+    "template_codigo": "TPI-XXX-PRR-REG-013",
+    "template_nombre": "OBSERVACIÓN DE CONDUCTA - OPERACIÓN DE MÓVILES"
+  },
+  {
+    "notes": "Resuelto en DEV: Firma Colectiva Dinámica DT (internos + externos), correo HTML Dark Mode y PDF sellado con QR + TSA.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/6cd060b6-1251-4388-8e72-3149e0e851f4.pdf",
+    "evidenceId": "7498",
+    "familia_id": 32,
+    "pointsState": {
+      "0": {
+        "note": "Se depuró el catálogo de formularios eliminando el registro duplicado.",
+        "resolved": true
+      }
+    },
+    "template_id": 194,
+    "familia_nombre": "Charla Diaria ",
+    "template_codigo": "TPI-XXX-PRR-REG-004",
+    "template_nombre": "Charla Operacional Diaria"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 109,
+    "familia_nombre": "IRL",
+    "template_codigo": "XXX",
+    "template_nombre": "EPP"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 126,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-013",
+    "template_nombre": "IRL-Administrador"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 128,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-011",
+    "template_nombre": "IRL-Conductor"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 136,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-005",
+    "template_nombre": "IRL-Encargado de Control y Gestion de Proyectos"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 137,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-004",
+    "template_nombre": "IRL-Encargado de Estudio y Evaluacion de Proyectos"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 139,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-002",
+    "template_nombre": "IRL-Gerente de Proyectos"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 132,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-008",
+    "template_nombre": "IRL-Inspector de Terreno"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 138,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-003",
+    "template_nombre": "IRL-Jefe de Proyectos"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 135,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-006",
+    "template_nombre": "IRL-Maestro de Primera"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 133,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-007",
+    "template_nombre": "IRL-Maestro de Segunda"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 129,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-010",
+    "template_nombre": "IRL-Operador Maquinaria"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 127,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-012",
+    "template_nombre": "IRL-Prevencionista"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 131,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-009",
+    "template_nombre": "IRL-Soldador"
+  },
+  {
+    "notes": "Resuelto en DEV: Flujo 21 Doble Firma FES + Doble TSA vía Magic Link (PanelIrlDs44.vue). PDF completo con EPP, IRL y anexos HTML.",
+    "pdfOk": true,
+    "pdfUrl": "https://servidor.leanglobal.cl/lean-services-dev/api/archivo/terracon/0ca3d1dc-5483-4536-a339-4c2bdb12679a.pdf",
+    "evidenceId": "7499",
+    "familia_id": 35,
+    "pointsState": {},
+    "template_id": 140,
+    "familia_nombre": "IRL",
+    "template_codigo": "TPI-PRR-IRL-001",
+    "template_nombre": "IRL-Supervisor Terreno"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 31,
+    "pointsState": {},
+    "template_id": 79,
+    "familia_nombre": "Aplicación Protector Solar UV ",
+    "template_codigo": "TPI-XXX-PRR-REG-005",
+    "template_nombre": "Aplicación de protector solar / altas temperaturas"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4139",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se corrigió la lógica del cálculo matemático para excluir los ítems marcados como N/A de la ponderación final.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se habilitó la firma digital de ejecución.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Se agregaron campos identificadores de equipos inspeccionados.",
+        "resolved": true
+      },
+      "3": {
+        "note": "Se incorporó campo específico de zanja o excavación.",
+        "resolved": true
+      },
+      "4": {
+        "note": "Se agregaron campos descriptores del área de trabajo detallada.",
+        "resolved": true
+      }
+    },
+    "template_id": 180,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-PRR-REG-006",
+    "template_nombre": "INSPECCIÓN DOCUMENTADA DE SEGURIDAD"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4127",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se agregó la verificación de la barra antivuelco dentro de los ítems de seguridad vehicular.",
+        "resolved": true
+      }
+    },
+    "template_id": 86,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXX-PRR-REG-002",
+    "template_nombre": "Vehículos y Equipos Móviles"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4134",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se estandarizó la sección de documentos agregando campos de fecha de vigencia.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se modificó el criterio a evaluación visual e indicativa, no obligando a instrumento físico de precisión.",
+        "resolved": true
+      }
+    },
+    "template_id": 108,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXX-PRR-REG-008",
+    "template_nombre": "Inspección de Camión"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4141",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se especificaron detalladamente los aspectos a revisar por categoría.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se corrigió el texto del ítem de señalización eliminando la ambigüedad.",
+        "resolved": true
+      }
+    },
+    "template_id": 198,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXXX-GE-SSO-RE-0XX",
+    "template_nombre": "Listado de Verificación general"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4135",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se incorporó columna numérica para registrar el identificador único o número del extintor.",
+        "resolved": true
+      }
+    },
+    "template_id": 197,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXX-PRR-REG-016 ",
+    "template_nombre": "Inspección de Extintores"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 199,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXXX-GE-SSO-RE-0XX",
+    "template_nombre": "INSPECCIÓN DE ELEMENTOS DE PROTECCIÓN PERSONAL"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4133",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se incorporó campo abierto de texto para especificar la ubicación o sector del baño inspeccionado.",
+        "resolved": true
+      }
+    },
+    "template_id": 200,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXX-PRR-REG-019 ",
+    "template_nombre": "INSPECCIÓN DE BAÑOS Y DUCHAS"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4137",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se añadieron campos de vigencia para licencias y seguros.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se habilitó la asignación de equipos de trabajo vinculados al contrato.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Se agregó flujo de firma digital del ejecutor.",
+        "resolved": true
+      },
+      "3": {
+        "note": "Se incorporaron campos para patente y número interno de identificación.",
+        "resolved": true
+      }
+    },
+    "template_id": 186,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-PRR-REG-010",
+    "template_nombre": "INSPECCIÓN DE MAQUINARIAS"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4132",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se habilitó la firma digital de creación en el paso de flujo correspondiente.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se agregó el bloque para ingresar nombre y acreditación del Rigger.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Se integró la carga adjunta del plan de izaje como requisito.",
+        "resolved": true
+      }
+    },
+    "template_id": 187,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "REG-018",
+    "template_nombre": "INSPECCIÓN ACCESORIOS DE IZAJE (REG-018)"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4140",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se corrigió el problema de codificación del template de equipos en la base de datos.",
+        "resolved": true
+      }
+    },
+    "template_id": 104,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TRC-XXXXX-GE-SSO-RE-XXX",
+    "template_nombre": "Listado de Verificación Equipos"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4142",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se recargó la estructura JSON correcta de herramientas eléctricas en la base de datos.",
+        "resolved": true
+      }
+    },
+    "template_id": 105,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TRC-GO032024-GE-SSO-RE-010",
+    "template_nombre": "Listado de Verificación Herramientas Eléctricas"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4136",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se desglosó el checklist general en componentes individuales a revisar y se eliminó el formato duplicado.",
+        "resolved": true
+      }
+    },
+    "template_id": 101,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-XXX-PRR-REG-009",
+    "template_nombre": "Inspección de Herramientas Manuales"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4138",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se incluyó campo de sector o área para permitir su aplicación tanto en IIFF como en terreno.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se agregó la firma digital de generación.",
+        "resolved": true
+      }
+    },
+    "template_id": 189,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "REG-022",
+    "template_nombre": "INSPECCIÓN DE ORDEN Y ASEO (REG-022)"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4131",
+    "familia_id": 33,
+    "pointsState": {
+      "0": {
+        "note": "Se expandió el cuerpo para permitir la descripción paso a paso de la tarea.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se agregaron filas para identificar los peligros y medidas de control asociadas.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Se incorporó campo numérico para relacionar el Permiso de Trabajo.",
+        "resolved": true
+      }
+    },
+    "template_id": 201,
+    "familia_nombre": "Inspecciones ",
+    "template_codigo": "TPI-MET-PRR-REG-001",
+    "template_nombre": "ANÁLISIS DE TRABAJO SEGURO (ATS)"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 96,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-XXX-PRR-REG-012",
+    "template_nombre": "OBSERVACION DE CONDUCTA / LINEA DE CONTROL - SUPERVISIÓN"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      },
+      "1": {
+        "note": "",
+        "resolved": true
+      },
+      "2": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 165,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-TEC",
+    "template_nombre": "CheckListTecles"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 75,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "XXXXXX",
+    "template_nombre": "Registro de Observacion de conducta"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      },
+      "1": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 167,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-EXT-ELE",
+    "template_nombre": "ChequeoExtensionElectrica"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 175,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "MAT-OBS-REC",
+    "template_nombre": "MatrizObsRecomendaciones"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Selector Ubicación Adecuada implementado en ítem 1.6.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Campo Identificador Dispensador implementado en cabecera.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Pendiente confirmación con Karina si requiere template separado para Caseta de Hidratación / Lavado de manos.",
+        "resolved": false
+      },
+      "3": {
+        "note": "Observaciones impresas en PDF mediante getDispObs.",
+        "resolved": true
+      }
+    },
+    "template_id": 173,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-AGUA",
+    "template_nombre": "CheckListDispensadorAgua"
+  },
+  {
+    "notes": "",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Observación por ítem/día y resumen semanal implementados en CheckEquiposIluminacion.vue.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Agregado selector Código de Color Mantención (Mes) en PWA y PDF.",
+        "resolved": true
+      }
+    },
+    "template_id": 172,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-ILUM",
+    "template_nombre": "CheckListEquiposIluminacion"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      },
+      "1": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 171,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-MART",
+    "template_nombre": "CheckListMartilloDemoledor"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 169,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-VIB",
+    "template_nombre": "CheckListVibropison"
+  },
+  {
+    "notes": "",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Agregado selector Código de Color Mantención (Mes) en PWA y PDF.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Toggles diarios y fecha de reparación condicional implementados en CheckMonofasicoTrifasico.vue.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Campo N° interno del elemento inspeccionado activo en PWA y PDF.",
+        "resolved": true
+      }
+    },
+    "template_id": 168,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-MONO-TRI",
+    "template_nombre": "CheckMonofasicoTrifasico"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 166,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "ING-ZAN",
+    "template_nombre": "IngresoZanja"
+  },
+  {
+    "notes": "",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Agregado campo N° Interno / Marca Betonera en PWA y PDF.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Agregado campo Operador / Persona que utilizará el equipo en PWA y PDF.",
+        "resolved": true
+      },
+      "2": {
+        "note": "Agregado selector Código de Color Mantención (Mes) en PWA y PDF.",
+        "resolved": true
+      }
+    },
+    "template_id": 170,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-BET",
+    "template_nombre": "CheckListBetonera"
+  },
+  {
+    "notes": "",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Selector Estado de herramienta y Observación de anomalía ya implementados en CheckListHerramientasManuales.vue.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Cierre y estado verificado en flujo estándar.",
+        "resolved": true
+      }
+    },
+    "template_id": 174,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "CHK-HERR",
+    "template_nombre": "CheckListHerramientasManuales"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "4128",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "Se especificó en la etiqueta que la duración se registra en minutos.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Se habilitó el campo de firma del creador de la charla.",
+        "resolved": true
+      }
+    },
+    "template_id": 94,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-XXX-PRR-REG-004",
+    "template_nombre": "Charla Operacional Diaria"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 95,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-XXX-PRR-REG-004",
+    "template_nombre": "Vehículos y Equipos Móviles"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 99,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "XXXXXX",
+    "template_nombre": "Registro de Observacion de conducta"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 102,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-XXX-PRR-REG-009",
+    "template_nombre": "Registro de Informes MINSAL"
+  },
+  {
+    "notes": "Resuelto",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {
+      "0": {
+        "note": "",
+        "resolved": true
+      }
+    },
+    "template_id": 100,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-XXX-PRR-REG-015",
+    "template_nombre": "OBSERVACION DE CONDUCTA / MAESTROS"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 106,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TPI-PRR-INF-001",
+    "template_nombre": "Registro de Informes Accidentabilidad"
+  },
+  {
+    "notes": "",
+    "pdfOk": false,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 107,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "ND",
+    "template_nombre": "Registro de Informes Auditoría de Seguridad"
+  },
+  {
+    "notes": "Actualizado en DEV: reemplazo de Mutual por Organismo Administrador en Tipo de Sucesos.",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 37,
+    "pointsState": {},
+    "template_id": 144,
+    "familia_nombre": "Auxiliar",
+    "template_codigo": "TRV-PRR-REG-040",
+    "template_nombre": "Reporte Flash"
+  },
+  {
+    "notes": "Actualizado en DEV: grupo_procesos en tsst_incidentes, relatoría oficial, evidencia en Campañas SST, promedio avance MINSAL, índices automáticos y alimentación real al Dashboard.",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 999,
+    "pointsState": {
+      "0": {
+        "note": "zona corporar implementada, permite multi selección.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Implementado",
+        "resolved": true
+      },
+      "2": {
+        "note": "Implementado",
+        "resolved": true
+      },
+      "3": {
+        "note": "Está funcionando",
+        "resolved": true
+      },
+      "4": {
+        "note": "Implementado",
+        "resolved": true
+      },
+      "5": {
+        "note": "Debe espeficificar. No se entiende el punto.",
+        "resolved": true
+      },
+      "6": {
+        "note": "Quedó habilitado para asignar por defecto a los cargos \"Contrato de Terreno\" y \"Lider de Prevención de Riesgos\" respectivamente- Estos cargos tienen que estar configurados en el proyecto respectivo. Si no lo están los puede ingresar manualmente,",
+        "resolved": true
+      },
+      "7": {
+        "note": "Implementado",
+        "resolved": true
+      },
+      "8": {
+        "note": "Cual es el criterio de calculo? En la planilla que había en sharepoint este valor estaba en null.",
+        "resolved": true
+      },
+      "9": {
+        "note": "Cual es el criterio de calculo? En la planilla que había en sharepoint este valor estaba en null.",
+        "resolved": true
+      },
+      "10": {
+        "note": "Implementado",
+        "resolved": true
+      },
+      "11": {
+        "note": "Especificar si esta evidencia será adjuntada a cada registro de la tabla? O se requiere evidencia para todo el grupo?",
+        "resolved": true
+      },
+      "12": {
+        "note": "No se entiende el requerimiento",
+        "resolved": true
+      },
+      "13": {
+        "note": "Se calcula en base a 1000000*(NUMERO DE DÍAS PERDIDOS)/(HORAS HOMBRES DEL PERIODO)",
+        "resolved": true
+      },
+      "14": {
+        "note": "estas métricas mensuales, miesntras que el dashboard está por periodo abierto. Opciones, mostrar dashboard por mes?",
+        "resolved": true
+      }
+    },
+    "template_id": "WEB-SST",
+    "familia_nombre": "Módulos Web",
+    "template_codigo": "WEB-MOD-SST",
+    "template_nombre": "Módulo Web: Informe Mensual SST"
+  },
+  {
+    "notes": "",
+    "pdfOk": true,
+    "pdfUrl": "",
+    "evidenceId": "",
+    "familia_id": 999,
+    "pointsState": {
+      "0": {
+        "note": "Selector Dotación del Contrato (PRIMERA/SEGUNDA/TERCERA) + cálculo automático UTM implementado en DEV.",
+        "resolved": true
+      },
+      "1": {
+        "note": "Conectado a GET /api/sst/dashboard-kpis y tarjeta ejecutiva en Dashboard Seguridad (DEV).",
+        "resolved": true
+      },
+      "2": {
+        "note": "Aplicados los 26 ajustes literales de Auditoria_SST.pdf (incluye eliminación de S15 y S17) en DEV.",
+        "resolved": true
+      }
+    },
+    "template_id": "WEB-AUD",
+    "familia_nombre": "Módulos Web",
+    "template_codigo": "WEB-MOD-AUD",
+    "template_nombre": "Módulo Web: Auditoría Legal SST"
+  }
+]

@@ -442,3 +442,10 @@ Especificación completa en: [`gestion/especificacion_firma_colectiva_dt.md`](fi
   - [x] Prototipo visual HTML de métricas de avance (Curva S con banda de tolerancia ±10% + Tablero Especial de Soldadura + Matriz 360° + Vista Terreno PWA) publicado en QA: `https://servidor.leanglobal.cl/lg-terracon-qa/ENAP/reuniones/Prototipo-Metricas-Avance-ENAP.html` (22-Dic-2026).
   - [ ] Agendar reunión de 1 hora con Lorena López y Nicolás Gándara para el lunes 28-Dic a las 10:00.
   - [ ] Recibir nómina de usuarios participantes para enrolamiento.
+- [ ] **B10.12 - Revisión Prototipo (28-Dic) y Ajustes Maqueta v2 (Cierre Jueves 31-Dic):**
+  - [x] Acta oficial en `ENAP/gestion/reuniones/2026-12-28_Acta_Reunion_Revision_Prototipo_ENAP.md` y versión web en QA (`Acta-Reunion-20261228.html`).
+  - [x] Revisar formato de PPD de soldadura / piping (`ENAP/parte_soldadura_14dic/14 de diciembre/Soldadura/14-12-2026 NG01-NG02.jpg`): confirma jornada 9 HH (0,5 HH), actividades sin código (`Dimensionado, Corte y Soldadura de Camisas`, `END Tintas Penetrantes`), registro de 5 camisas 200mm con PK exacto e insumos/equipos propios.
+  - [x] Actualizar maqueta del dashboard (v2) publicada en QA (`https://servidor.leanglobal.cl/lg-terracon-qa/ENAP/reuniones/Prototipo-Metricas-Avance-ENAP-v2.html`): avance 100% PPD, protocolos informativos (Abiertos/En Revisión/Cerrados + PK Cinco Ingeniería) y bloque PPD independiente Piping/Soldadura (Eduardo Montesinos).
+  - [ ] Agendar reunión "Cierre maqueta" para el jueves 31-Dic-2026 a las 10:00 hrs.
+  - [ ] Recibir correo corporativo `@terracon.cl` de Eduardo Montesinos (y nómina restante) para enrolamiento.
+  - [ ] Nota BD futura: ajustar `UNIQUE (id_proyecto, fecha)` en `tppd_enap_parte` para permitir múltiples PPDs en paralelo (Civil + Piping/Soldadura).

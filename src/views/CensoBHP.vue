@@ -1695,7 +1695,9 @@ function resolverFlowIdAutonomo(tpl) {
   const tid = Number(tpl?.id_template)
   if ([10, 175, 176, 178, 186].includes(tid)) return 12
   const flowId = Number(tpl?.id_flow_tmpl) || null
-  if (!flowId || flowId === 1 || flowId === 7 || flowId === 16) return 12
+  // Respetar flujos propios de Seguridad (7 = FES Seguridad, 2 = FES Colectiva, 21 = IRL DS 44)
+  if (flowId === 7 || flowId === 2 || flowId === 21) return flowId
+  if (!flowId || flowId === 1 || flowId === 16) return 12
   return flowId
 }
 

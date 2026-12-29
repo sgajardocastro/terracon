@@ -16,6 +16,10 @@ router.get("/incidentes/:id_informe", sstController.getIncidentes);
 router.post("/incidentes", sstController.saveIncidente);
 router.delete("/incidentes/:id_incidente", sstController.deleteIncidente);
 
+// Dashboard KPIs y estados de informes
+router.get("/dashboard-kpis", sstController.getDashboardKpis);
+router.get("/informes-estados", sstController.getInformesEstados);
+
 // PDF Export
 router.post("/generate-pdf-html/:id_informe", sstController.savePDFFromHtml);
 

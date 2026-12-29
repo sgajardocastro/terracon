@@ -110,6 +110,12 @@ const router = createRouter({
       meta: { requireAuth: true },
     },
     {
+      path: '/validacion-seguridad',
+      name: 'validacionSeguridadPublic',
+      component: () => import('@/pages/validacionSeguridad.vue'),
+      meta: { public: true },
+    },
+    {
       path: '/seguimiento',
       name: 'seguimiento',
       component: () => import('@/pages/dashboardSeguimiento.vue'),
@@ -143,6 +149,12 @@ const router = createRouter({
       path: '/setupProyecto',
       name: 'setupProyecto',
       component: () => import('@/pages/setupProyecto.vue'),
+      meta: { requireAuth: true },
+    },
+    {
+      path: '/dashboardEnap',
+      name: 'dashboardEnap',
+      component: () => import('@/pages/dashboardEnap.vue'),
       meta: { requireAuth: true },
     },
   ],

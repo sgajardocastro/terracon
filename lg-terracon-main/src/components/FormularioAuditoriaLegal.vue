@@ -343,9 +343,23 @@
                   style="background-color: #0f172a; color: white;"
                 >
                   <v-card-text class="pa-8 d-flex flex-column h-100">
-                    <div class="text-overline font-black text-orange-400 tracking-widest mb-8">
+                    <div class="text-overline font-black text-orange-400 tracking-widest mb-4">
                       VALORIZACIÓN DE RIESGO
                     </div>
+
+                    <v-select
+                      v-model="dotacionCategoria"
+                      :items="dotacionCategoriaOptions"
+                      item-title="label"
+                      item-value="value"
+                      label="Dotación del Contrato (Categoría Multa DT)"
+                      variant="outlined"
+                      density="compact"
+                      hide-details
+                      bg-color="rgba(255,255,255,0.08)"
+                      class="mb-4 text-white"
+                      :disabled="isReadOnly"
+                    />
                     
                     <div class="d-flex align-center bg-white/5 pa-6 rounded-xl border border-white/10 mb-8">
                       <v-icon
@@ -407,7 +421,7 @@
             >
               <div class="pa-8">
                 <div class="text-overline font-black text-orange-400 mb-8 tracking-widest border-b border-white/10 pb-4">
-                  CUMPLIMIENTO POR PUNTO DE EVALUACIÓN (17 PUNTOS)
+                  CUMPLIMIENTO POR PUNTO DE EVALUACIÓN ({{ auditGroups.length }} PUNTOS)
                 </div>
                 <v-row>
                   <v-col
@@ -929,6 +943,12 @@ const isReadOnly = computed(() => informeStatus.value === 'TERMINADO');
 const idInforme = ref(null);
 const visibleGroups = ref([]);
 const employeeCount = ref(54);
+const dotacionCategoria = ref('SEGUNDA');
+const dotacionCategoriaOptions = [
+  { value: 'PRIMERA', label: '1 a 49 trabajadores (Pequeña Empresa — Tramo 1)' },
+  { value: 'SEGUNDA', label: '50 a 199 trabajadores (Mediana Empresa — Tramo 2)' },
+  { value: 'TERCERA', label: '200 o más trabajadores (Gran Empresa — Tramo 3)' }
+];
 const selectedProject = ref('Mantención Mayor de Oleoducto ENAP');
 const valorUTM = ref(69889); // Valor Abril 2026 por defecto (evita ceros)
 const utmDate = ref('01-04-2026');
@@ -1172,6 +1192,14 @@ const fetchAuditData = async () => {
       try { parsedData = JSON.parse(parsedData); } catch (e) { parsedData = {}; }
     }
     rawAuditData.value = parsedData;
+
+    // Dotación / Categoría Multa DT
+    if (parsedData && parsedData.dotacion_categoria && ['PRIMERA', 'SEGUNDA', 'TERCERA'].includes(parsedData.dotacion_categoria)) {
+      dotacionCategoria.value = parsedData.dotacion_categoria;
+    } else if (informe.promedio_trabajadores_dia) {
+      const c = Number(informe.promedio_trabajadores_dia);
+      dotacionCategoria.value = c <= 49 ? 'PRIMERA' : (c <= 199 ? 'SEGUNDA' : 'TERCERA');
+    }
     
     // Si hay datos previos en data_json, sincronizarlos con nuestra estructura de 17 puntos
     if (rawAuditData.value && rawAuditData.value.auditGroups) {
@@ -1255,6 +1283,16 @@ const ejecutarGeneracionYCierre = async () => {
     loadingAudit.value = true;
     const finalData = { 
       ...rawAuditData.value, 
+      dotacion_categoria: dotacionCategoria.value,
+      metricas_auditoria: {
+        cumplimiento_pct: Math.round(stats.value.cumplePct),
+        cumple: stats.value.cumple,
+        no_cumple: stats.value.noCumple,
+        no_aplica: stats.value.noAplica,
+        total_items: stats.value.totalItems,
+        sancion_utm: stats.value.totalUTM,
+        costo_clp: stats.value.totalCosto
+      },
       auditGroups: auditGroups.value, 
       url_pdf: pdfUrlStored.value, 
       closed_at: new Date().toISOString() 
@@ -1312,6 +1350,16 @@ const saveAudit = async (silent = false) => {
     const payload = {
       data_json: {
         ...rawAuditData.value,
+        dotacion_categoria: dotacionCategoria.value,
+        metricas_auditoria: {
+          cumplimiento_pct: Math.round(stats.value.cumplePct),
+          cumple: stats.value.cumple,
+          no_cumple: stats.value.noCumple,
+          no_aplica: stats.value.noAplica,
+          total_items: stats.value.totalItems,
+          sancion_utm: stats.value.totalUTM,
+          costo_clp: stats.value.totalCosto
+        },
         auditGroups: auditGroups.value
       }
     };
@@ -1379,7 +1427,7 @@ const getReportHtml = (headless = false) => {
         </tr>
         <tr>
           <td colspan="2" style="border: 1px solid #0f172a; padding: 5px; font-size: 8pt; background: #f8fafc;">
-            <strong>ADMINISTRADOR:</strong> ${administrador.value} | <strong>LIDER PREVENCIÓN:</strong> ${expertoAsesor.value}
+            <strong>ADMINISTRADOR:</strong> ${administrador.value} | <strong>LIDER PREVENCIÓN:</strong> ${expertoAsesor.value} | <strong>DOTACIÓN / CATEGORÍA MULTA:</strong> ${dotacionCategoriaLabel.value}
           </td>
         </tr>
       </table>
@@ -1442,7 +1490,7 @@ const getReportHtml = (headless = false) => {
       </div>
 
       <div class="table-container">
-        <div class="table-header">CUMPLIMIENTO POR PUNTO DE EVALUACIÓN (17 PUNTOS)</div>
+        <div class="table-header">CUMPLIMIENTO POR PUNTO DE EVALUACIÓN (${auditGroups.value.length} PUNTOS)</div>
         <div class="stats-grid">
           ${normativaStats.value.map(n => `
             <div class="stat-row">
@@ -1719,10 +1767,18 @@ watch(() => props.context, () => {
 }, { deep: true });
 
 const tramoActual = computed(() => {
+  if (dotacionCategoria.value === 'PRIMERA') return "1 A 49";
+  if (dotacionCategoria.value === 'SEGUNDA') return "50 A 199";
+  if (dotacionCategoria.value === 'TERCERA') return "200 Y MÁS";
   const count = employeeCount.value;
   if (count <= 49) return "1 A 49";
   if (count <= 199) return "50 A 199";
   return "200 Y MÁS";
+});
+
+const dotacionCategoriaLabel = computed(() => {
+  const hit = dotacionCategoriaOptions.find(o => o.value === dotacionCategoria.value);
+  return hit ? hit.label : tramoActual.value;
 });
 
 const periodoEvaluadoDisplay = computed(() => {
@@ -1737,12 +1793,21 @@ const periodoEvaluadoDisplay = computed(() => {
   return id_periodo;
 });
 
-const getUtmValue = (category, tramo) => {
-  const table = {
-    "GRAVÍSIMA": { "1 A 49": 10, "50 A 199": 40, "200 Y MÁS": 60 },
-    "GRAVE": { "1 A 49": 9, "50 A 199": 30, "200 Y MÁS": 40 }
+const calcularMultaItemUTM = (item, categoria) => {
+  const cat = String(categoria || dotacionCategoria.value || 'SEGUNDA').toUpperCase();
+  const sev = String(item?.category || 'GRAVÍSIMA').toUpperCase();
+  const scale = {
+    "LEVE": { "PRIMERA": 10, "SEGUNDA": 20, "TERCERA": 40 },
+    "GRAVE": { "PRIMERA": 20, "SEGUNDA": 40, "TERCERA": 60 },
+    "GRAVÍSIMA": { "PRIMERA": 30, "SEGUNDA": 40, "TERCERA": 60 },
+    "GRAVISIMA": { "PRIMERA": 30, "SEGUNDA": 40, "TERCERA": 60 }
   };
-  return table[category]?.[tramo] || 0;
+  return scale[sev]?.[cat] ?? scale["GRAVÍSIMA"]?.[cat] ?? 30;
+};
+
+const getUtmValue = (category, tramo) => {
+  const cat = tramo === "1 A 49" ? "PRIMERA" : (tramo === "50 A 199" ? "SEGUNDA" : "TERCERA");
+  return calcularMultaItemUTM({ category }, cat);
 };
 
 const auditGroups = ref([
@@ -1785,7 +1850,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Reglamento Interno de empresa Constructora Terracon SPA y Empresas Contratistas, actualizado, vigencia 1 año"
+        "criterio": "Reglamento Interno de empresa Terracon y Empresas Contratistas, actualizado, vigencia 1 año"
       },
       {
         "dt_code": "2602 - i",
@@ -1794,7 +1859,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Comprobante de ingreso del RIOHS  a la SEREMI y DT de Constructora  Terracon y Empresas Contratistas, acorde a última actualización del documento"
+        "criterio": "Comprobante de ingreso del RIOHS a la SEREMI y DT de Terracon y Empresas Contratistas, acorde a última actualización del documento"
       },
       {
         "dt_code": "1114 - e",
@@ -1812,7 +1877,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Reglamento Interno de empresa Constructora Terracon SPA y Empresas Contratistas, actualizado, vigencia 1 año"
+        "criterio": "Reglamento Interno de empresa Terracon y Empresas Contratistas, actualizado, vigencia 1 año"
       },
       {
         "dt_code": "2602 - k",
@@ -1838,7 +1903,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Matriz IPER , actualización de la matriz\r\nrealizada por Asesor, supervisor, profesional de terreno o jefe de obra, aprobada por Administrador, PT y entregada a (supervisores y empresas contratistas en caso de ellas quien ejecuten la labor).\r\nParticipación y consulta de los trabajadores, validado a través del CPHS dejar estipulado en reunión mensual.\r\nImpresa y firmada por los involucrados, además de difundida al personal que ejecuta la labor."
+        "criterio": "Matriz IPER desarrollada y actualizada, debe ser realizada por Líder de prevención con la participación de supervisor y/o jefe de terreno, aprobada por Administrador. Entregada a (supervisores y empresas contratistas en caso de ellas quien ejecuten la labor). Participación y consulta de los trabajadores, validado a través del CPHS dejar estipulado en reunión mensual. Impresa y firmada por los involucrados, además de difundida al personal que ejecuta la labor."
       },
       {
         "dt_code": "2600 -j",
@@ -1847,7 +1912,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Programa de Trabajo firmado por el administrador, difundido a las personas trabajadoras, verificación de cumplimiento de las medidas. (inicialmente, auditado acorde al procesos de implementación)"
+        "criterio": "Plan de SST actualizado al año en curso, firmado por el Gerente del Área y difundido a las personas trabajadoras, verificación de cumplimiento de las actividades planificadas en el programa preventivo de trabajo."
       },
       {
         "dt_code": "1127-c",
@@ -1856,7 +1921,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Se revisara procedimientos de trabajo impreso y/o a disposición para consulta.\r\nDebe existir registro de entrega de los procedimientos a cada supervisor, jefe de obra, PT, Administrador.\r\nEstos PTS deben estar ordenados y archivados de acuerdo a lo establecido (lomos)\r\nLa difusión será por parte del asesor al momento de ingreso de forma individualizada y luego el supervisor deberá difundir de forma especifica al personal relacionado con la actividad.\r\nEn el caso de no existir PTS y según el analice que se realice se requiera se debe confeccionar y enviar a validación."
+        "criterio": "Se revisara procedimientos de trabajo impreso y/o a disposición para consulta.\r\nDebe existir registro de entrega de los procedimientos a cada supervisor, jefe de terreno, Administrador.\r\nEstos PTS deben estar ordenados y archivados de acuerdo a lo establecido (lomos)\r\nLa difusión será por parte del asesor al momento de ingreso de forma individualizada y luego el supervisor deberá difundir de forma especifica al personal relacionado con la actividad.\r\nEn el caso de no existir PTS y según el analice que se realice se requiera se debe confeccionar y enviar a validación."
       },
       {
         "dt_code": "1127 - a",
@@ -1892,7 +1957,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Identificación Inicial de trabajadores expuestos \r\nIngreso a vigilancia a Mutual, exámenes ocupacional, revisar plataforma con antecedentes, según corresponda."
+        "criterio": "Identificación Inicial de trabajadores expuestos \r\nIngreso a vigilancia a Organismo Administrador, exámenes ocupacional, revisar plataforma con antecedentes, según corresponda."
       },
       {
         "dt_code": "2601 - e",
@@ -1919,7 +1984,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Listado de trabajadores que ingresan a vigilancia medica, solicitar a Mutual apertura del portal / cumplir con cronograma de trabajo ."
+        "criterio": "Listado de trabajadores que ingresan a vigilancia médica / cumplir con cronograma de trabajo."
       },
       {
         "dt_code": "2601 - d",
@@ -1928,7 +1993,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Paralización de faena de acuerdo a los estipulado en PPA"
+        "criterio": "Paralización de faena de acuerdo a los estipulado en Programa Preventivo de Trabajo"
       },
       {
         "dt_code": "1127-m",
@@ -1937,7 +2002,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Evidenciar algún hecho real de catástrofe o Simulacros con informe.\r\ncumplimiento cronograma Plan de emergencia"
+        "criterio": "Evidenciar algún hecho real de catástrofe o Simulacros con informe.\r\ncumplimiento cronograma Plan GRD"
       },
       {
         "dt_code": "1127-o",
@@ -1946,7 +2011,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "CDT",
         "final_utm": 0,
-        "criterio": "Informe de examen pre u ocupacional, Listado de examen de altura, Prohibición de trabajo en altura,  Instructivo de solicitud de examen de altura firmado, entregado y difundido a toda la línea de control.\r\n(Almacenamiento: Informes digitales en carpeta compartida de OneDrive con encargado de RRHH, informes físicos en archivador N°10 Salud Ocupacional)"
+        "criterio": "Informe de examen pre u ocupacional acorde a la exposición al riesgo (altura, espacios confinados, etc.) y/o de acuerdo con lo establecido en las bases del cliente."
       },
       {
         "dt_code": "1127-p",
@@ -1990,7 +2055,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS54",
         "final_utm": 0,
-        "criterio": "Minuta de reunión donde se definen las comisiones (Inspección, Investigación de accidentes, capacitación), Programa de trabajo y cumplimiento de sus actividades del PPA.\r\nCurso OPR Aprobado de sus 12 miembros y/o inscrito"
+        "criterio": "Minuta de reunión donde se definen las comisiones (Inspección, Investigación de accidentes, capacitación), Programa de trabajo y cumplimiento de sus actividades del Programa Preventivo de Trabajo.\r\nCurso OPR Aprobado de sus 12 miembros y/o inscrito"
       },
       {
         "dt_code": "1136-a",
@@ -2008,7 +2073,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Implementación del buzón de consulta y participación, apertura y revisión de las sugerencias del buzón en reunión dejando registrado en minuta."
+        "criterio": "Implementación del buzón de consulta y participación, apertura y revisión de las sugerencias del buzón en reunión dejando registrado en minuta. Incorporar en los registros de asistencia y comunicación la participación y consulta, cada vez que exista un cambio significativo en el SGI y/o surja la instancia en actividades de difusión y capacitación."
       }
     ]
   },
@@ -2034,7 +2099,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Sistema de Gestión Seguridad y Salud en el trabajo, \r\nPersonalizado a través de FOCO PREVENCIÓN, programa de capacitación SST y verificación de cumplimiento de cada uno."
+        "criterio": "Sistema de Gestión Seguridad y Salud en el trabajo, Programa Preventivo de Trabajo planificado y verificación de cumplimiento, programa de capacitación SST evidenciando su cumplimiento."
       },
       {
         "dt_code": "1138 - a",
@@ -2043,7 +2108,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS44",
         "final_utm": 0,
-        "criterio": "Informe semanal con cumplimiento de las actividades programadas, incluir las capacitaciones, casuística de reportabilidad e incidencia, verificar que estén ingresados los accidentes, incidentes, paralización y sanciones asociadas\r\nSeguimiento y cierre de las tolerancias cero. Lista chequeo coordinadora o correo durante  visita al centro de trabajo."
+        "criterio": "Informe estadístico mensual con cumplimiento de las actividades programadas, incluir las capacitaciones, casuística de reportabilidad e incidencia, verificar que estén ingresados los accidentes, incidentes, paralización y sanciones asociadas. Seguimiento y cierre de las brechas de control."
       }
     ]
   },
@@ -2055,7 +2120,7 @@ const auditGroups = ref([
     "items": [
       {
         "dt_code": "2601 - s",
-        "description": "No adoptar y/o poner en práctica las medidas prescritas por el organismo administrador de la Ley 16.744 en los informes técnicos entregados por MUTUAL (Evidencia de cumplimiento por parte de la empresa).",
+        "description": "No adoptar y/o poner en práctica las medidas prescritas por el organismo administrador de la Ley 16.744 en los informes técnicos entregados por el Organismo Administrador (Evidencia de cumplimiento por parte de la empresa).",
         "status": "PENDIENTE",
         "category": "GRAVE",
         "norm_type": "LEY 16744",
@@ -2139,7 +2204,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS594",
         "final_utm": 0,
-        "criterio": "Identificación Inicial de todos los puestos de trabajo, evaluación de los puestos expuesto en portal de Mutual de Seguridad, plan de acción para los puestos.\r\nPrograma  Musculo esquelético TMERT difundido a todo el personal interno, externo y línea de control.\r\nCronograma de actividades TMERT."
+        "criterio": "Cumplimiento de las actividades según planificación del cronograma, deben mostrar evidencia objetiva para verificar cumplimiento acorde a su planificación."
       }
     ]
   },
@@ -2156,7 +2221,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS63",
         "final_utm": 0,
-        "criterio": "Identificación Inicial de todos los puestos de trabajo, Evaluación a través de la Planilla del MMC  o portal de Mutual de Seguridad."
+        "criterio": "Cumplimiento de las actividades según planificación del cronograma, deben mostrar evidencia objetiva para verificar cumplimiento acorde a su planificación."
       },
       {
         "dt_code": "1179-c",
@@ -2227,7 +2292,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS594",
         "final_utm": 0,
-        "criterio": "Visual, lockers, estanterías, escalas, dawer o estacas, tableros eléctricos, armado de losa, Postes, plataforma de trabajo, andamios, ring perimetral, carreras, trepas, cierre perimetrales ( excavaciones, generadores, grúa torres, perímetro de obra)etc."
+        "criterio": "Visual, lockers, estanterías, escalas, dawer o estacas, tableros eléctricos, Postes, plataforma de trabajo, andamios, cierre perimetrales, barreras duras, pasarelas, pasamanos, accesos a excavaciones, entibaciones, entre otras. Todas verificadas acorde a lo que indique el procedimiento, especificaciones técnicas, modulaciones del proveedor, etc."
       },
       {
         "dt_code": "1164 - a",
@@ -2263,7 +2328,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS594",
         "final_utm": 0,
-        "criterio": "Permiso de trabajo (revisar cual)"
+        "criterio": "Permiso de trabajo para espacios confinados, mediciones de oxígeno, control de toma de presión arterial, sistema de renovación de aire."
       },
       {
         "dt_code": "1174-h",
@@ -2471,32 +2536,6 @@ const auditGroups = ref([
     ]
   },
   {
-    "id": "S15",
-    "num": "S15",
-    "legal_body": "Lay 21.015 del Ministerio de Desarrollo Social",
-    "generic_desc": "Inclusión Laboral",
-    "items": [
-      {
-        "dt_code": "1115-d",
-        "description": "No contratar o mantener contratado, la empresa…, al menos el 1% de personas con discapacidad o que sean asignatarios de pensión de invalidez, tratándose de una empresa que cuenta en la actualidad con 100 o más trabajadores. (Desde 01.04.2019, antes 200 trabajadores)",
-        "status": "PENDIENTE",
-        "category": "GRAVE",
-        "norm_type": "LEY 21015",
-        "final_utm": 0,
-        "criterio": "No aplica para obra"
-      },
-      {
-        "dt_code": "1115-e",
-        "description": "No cumplir con las medidas alternativas de celebración y ejecución de contratos de prestación de servicios con empresas que tengan contratadas personas con discapacidad, y que presten servicio en ella, en régimen de subcontratación o bajo modalidad de servicios transitorios; o haber efectuado donaciones en dinero a proyectos o programas de asociaciones o fundaciones que tengan por objetivo la capacitación, rehabilitación, promoción y fomento, creación de empleos, contratación o inserción de personas con discapacidad.",
-        "status": "PENDIENTE",
-        "category": "GRAVE",
-        "norm_type": "LEY 21015",
-        "final_utm": 0,
-        "criterio": "No aplica para obra"
-      }
-    ]
-  },
-  {
     "id": "S16",
     "num": "S16",
     "legal_body": "D.S. Nº 76 de 18.01.2007, del MINTRAB, en relación con el artículo 66 bis de la ley Nº 16.744.",
@@ -2536,7 +2575,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS76",
         "final_utm": 0,
-        "criterio": "1.- Registro de faena\r\n2.- Los primeros 5 días de ingreso de la empresa subcontratista se deberá generar Orden de subcontratación y una vez cumplido los 30 días desde la fecha de ingreso a obra se deberá  estar contrato civil firmado por representante legal de la EC y  firma de Rep. Legal de Terracon (la fecha de ingreso la pueden cotejar con fecha de enrolamiento de trabajadores en foco)\r\n3.- Solicitar las medidas prescritas por Organismo Administrador\r\n4.- Servicios transitorios deben tener orden de Subcontratación o contrato que los vincule entre sí"
+        "criterio": "1.- Registro de faena\r\n2.- Los primeros 5 días de ingreso de la empresa subcontratista se deberá generar Orden de subcontratación y una vez cumplido los 30 días desde la fecha de ingreso a obra se deberá  estar contrato civil firmado por representante legal de la EC y  firma de Rep. Legal de Terracon (la fecha de ingreso la pueden cotejar con fecha de enrolamiento de trabajadores en plataforma)\r\n3.- Solicitar las medidas prescritas por Organismo Administrador\r\n4.- Servicios transitorios deben tener orden de Subcontratación o contrato que los vincule entre sí"
       },
       {
         "dt_code": "1307-c",
@@ -2572,7 +2611,7 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS76",
         "final_utm": 0,
-        "criterio": "Registros asociados a las actividades del personalizado, actualización del programa control operacional y hoja de ruta."
+        "criterio": "Registros asociados a las actividades del programa preventivo de trabajo, actualización del programa control operacional y hoja de ruta."
       },
       {
         "dt_code": "1309-a",
@@ -2589,45 +2628,9 @@ const auditGroups = ref([
         "category": "GRAVE",
         "norm_type": "DS76",
         "final_utm": 0,
-        "criterio": "Planilla de Evaluación de Personalizados de contratistas"
+        "criterio": "Verificación de cumplimiento del programa preventivo de trabajo, resultados a través de plataforma digital y/o planilla de control, según corresponda."
       }
     ]
-  },
-  {
-    "id": "S17",
-    "num": "S17",
-    "legal_body": "DS 18 / Artículo 152 Quáter, y 506 del Código del Trabajo",
-    "generic_desc": "Teletrabajo o Trabajo a Distancia",
-    "items": [
-      {
-        "dt_code": "1600-a",
-        "description": "No Pactar modalidad de trabajo a distancia o teletrabajo.",
-        "status": "PENDIENTE",
-        "category": "GRAVE",
-        "norm_type": "DS18",
-        "final_utm": 0,
-        "criterio": "no aplica para obra"
-      },
-      {
-        "dt_code": "1601-a",
-        "description": "No informar las condiciones de seguridad y salud que debe cumplir el puesto de trabajo a distancia o teletrabajo.",
-        "status": "PENDIENTE",
-        "category": "GRAVE",
-        "norm_type": "DS18",
-        "final_utm": 0,
-        "criterio": "no aplica para obra"
-      },
-      {
-        "dt_code": "1601-b",
-        "description": "No cumplir con las condiciones de seguridad y salud del puesto de trabajo a distancia o teletrabajo.",
-        "status": "PENDIENTE",
-        "category": "GRAVE",
-        "norm_type": "DS18",
-        "final_utm": 0,
-        "criterio": "no aplica para obra"
-      }
-    ]
-
   }
 ]);
 
@@ -2637,7 +2640,7 @@ const stats = computed(() => {
     g.items.forEach(i => {
       totalItems++;
       if (i.status !== 'PENDIENTE') evaluated++;
-      const uVal = i.status === 'NO CUMPLE' ? getUtmValue(i.category, tramoActual.value) : 0;
+      const uVal = i.status === 'NO CUMPLE' ? calcularMultaItemUTM(i, dotacionCategoria.value) : 0;
       i.final_utm = uVal;
       if (i.status === 'CUMPLE') cumple++;
       else if (i.status === 'NO CUMPLE') { noCumple++; totalUTM += uVal; }

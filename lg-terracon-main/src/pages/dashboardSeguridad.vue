@@ -248,7 +248,57 @@
                       />
                     </v-col>
                     <v-col cols="6">
-                      <GraficoSeguridad />
+                      <GraficoSeguridad :series-data="capacitacionesMensuales" />
+                    </v-col>
+                  </v-row>
+                  <v-row dense class="mb-2">
+                    <v-col cols="12" md="6">
+                      <v-card class="pa-4 rounded-xl" elevation="2" border>
+                        <div class="d-flex align-center justify-space-between">
+                          <div>
+                            <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">
+                              Última Auditoría Legal SST
+                            </div>
+                            <div class="text-h5 font-weight-black text-slate-900 mt-1">
+                              {{ resumenAuditoria.cumplimiento_pct }}% Cumplimiento
+                            </div>
+                            <div class="text-caption text-medium-emphasis">
+                              {{ resumenAuditoria.no_cumple }} no conformidades • Sanción est.: {{ resumenAuditoria.sancion_utm }} UTM
+                            </div>
+                          </div>
+                          <v-chip
+                            :color="resumenAuditoria.cumplimiento_pct >= 80 ? 'success' : (resumenAuditoria.cumplimiento_pct >= 55 ? 'warning' : 'error')"
+                            size="small"
+                            variant="flat"
+                          >
+                            {{ resumenAuditoria.total_auditorias }} Audit.
+                          </v-chip>
+                        </div>
+                      </v-card>
+                    </v-col>
+                    <v-col cols="12" md="6">
+                      <v-card class="pa-4 rounded-xl" elevation="2" border>
+                        <div class="d-flex align-center justify-space-between">
+                          <div>
+                            <div class="text-caption font-weight-bold text-medium-emphasis text-uppercase">
+                              Brechas de Control / Paralización
+                            </div>
+                            <div class="text-h5 font-weight-black text-slate-900 mt-1">
+                              {{ resumenBrechas.cerradas }} / {{ resumenBrechas.total }} Cerradas
+                            </div>
+                            <div class="text-caption text-medium-emphasis">
+                              {{ resumenBrechas.abiertas }} brechas abiertas en seguimiento
+                            </div>
+                          </div>
+                          <v-chip
+                            :color="resumenBrechas.abiertas === 0 ? 'success' : 'amber-darken-3'"
+                            size="small"
+                            variant="flat"
+                          >
+                            {{ resumenBrechas.abiertas }} Abiertas
+                          </v-chip>
+                        </div>
+                      </v-card>
                     </v-col>
                   </v-row>
                   <v-row>
@@ -918,13 +968,45 @@ const registros = ref([
 ])
 
 const kpis = ref([
-  { label: 'Accidentes', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
-  { label: 'Días Perdidos', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
+  { label: 'Accidentes', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 0 },
+  { label: 'Días Perdidos', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 0 },
   { label: 'Promedio Trabajadores', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
-  { label: 'Índice de Accidentabilidad', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
-  { label: 'Índice de Frecuencia',       value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
-  { label: 'Índice de Gravedad',         value: 0.0, series: [0,0,0,0,0,0,0], decimals: 1 },
+  { label: 'Índice de Accidentabilidad', value: 0.0, series: [0,0,0,0,0,0,0], decimals: 2 },
+  { label: 'Índice de Frecuencia',       value: 0.0, series: [0,0,0,0,0,0,0], decimals: 2 },
+  { label: 'Índice de Gravedad',         value: 0.0, series: [0,0,0,0,0,0,0], decimals: 2 },
 ])
+
+const capacitacionesMensuales = ref([0,0,0,0,0,0,0,0,0,0,0,0])
+const resumenAuditoria = ref({ total_auditorias: 0, cumplimiento_pct: 0, no_cumple: 0, sancion_utm: 0 })
+const resumenBrechas = ref({ total: 0, cerradas: 0, abiertas: 0 })
+
+async function cargarDashboardKpis() {
+  try {
+    const params = {}
+    if (cliente.value) params.id_empresa = cliente.value
+    if (proyecto.value) params.id_proyecto = proyecto.value
+    const { data } = await apiAxios.get('/sst/dashboard-kpis', { params })
+    if (!data?.ok) return
+
+    const s = data.sst || {}
+    const sr = s.series || {}
+    kpis.value = [
+      { label: 'Accidentes', value: Number(s.total_accidentes || 0), series: sr.accidentes || [0], decimals: 0 },
+      { label: 'Días Perdidos', value: Number(s.total_dias_perdidos || 0), series: sr.dias_perdidos || [0], decimals: 0 },
+      { label: 'Promedio Trabajadores', value: Number(s.promedio_trabajadores || 0), series: sr.trabajadores || [0], decimals: 1 },
+      { label: 'Índice de Accidentabilidad', value: Number(s.indice_accidentabilidad || 0), series: sr.indice_accidentabilidad || [0], decimals: 2 },
+      { label: 'Índice de Frecuencia', value: Number(s.indice_frecuencia || 0), series: sr.indice_frecuencia || [0], decimals: 2 },
+      { label: 'Índice de Gravedad', value: Number(s.indice_gravedad || 0), series: sr.indice_gravedad || [0], decimals: 2 },
+    ]
+    if (Array.isArray(data.capacitaciones_mensuales)) {
+      capacitacionesMensuales.value = data.capacitaciones_mensuales
+    }
+    if (data.auditoria_legal) resumenAuditoria.value = data.auditoria_legal
+    if (data.brechas_control) resumenBrechas.value = data.brechas_control
+  } catch (err) {
+    console.error('Error cargando KPIs Dashboard Seguridad:', err)
+  }
+}
 
 watch(tab, async (val) => {
   if (val === 'three') {
@@ -1050,6 +1132,7 @@ async function filtrar() {
 
   // ✅ ahora sí, el hijo ve los valores nuevos
   await crearInspeccionComp.value?.getSurveys()
+  await cargarDashboardKpis()
 }
 
 watch(canSeeDashboardSeguridad, (canSee) => {
