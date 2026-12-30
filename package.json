@@ -1,6 +1,6 @@
 {
   "name": "terracon-pwa",
-  "version": "1.0.147",
+  "version": "1.0.149",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",

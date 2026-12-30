@@ -910,7 +910,11 @@
                     variant="tonal"
                     density="compact"
                   >
-                    {{ asignacionCompletaEsFesDirecta ? 'FES_DIRECTA: los pasos de usuario toman automaticamente el usuario del survey.' : 'Flujo: asigna usuario por cada paso subsiguiente.' }}
+                    {{
+                      asignacionCompletaEsColectiva
+                        ? 'Flujo Colectivo (2 pasos): el Relator ejecuta la actividad y queda preasignado al Cierre. Opcionalmente puedes preasignar un equipo base; en terreno se pueden sumar más asistentes con QR, buscador o externos.'
+                        : (asignacionCompletaEsFesDirecta ? 'FES_DIRECTA: los pasos de usuario toman automaticamente el usuario del survey.' : 'Flujo: asigna usuario por cada paso subsiguiente.')
+                    }}
                   </v-alert>
                 </v-col>
 
@@ -933,7 +937,7 @@
                       <v-select
                         v-if="flujo.flag_equipo"
                         v-model="flujo.id_user"
-                        :label="`Equipo (${flujo.cargo || flujo.name_rol})`"
+                        :label="asignacionCompletaEsColectiva ? 'Equipo Base Sugerido (Opcional — en terreno puede sumar más con QR)' : `Equipo (${flujo.cargo || flujo.name_rol})`"
                         :items="equiposItems"
                         item-title="nombre_equipo"
                         item-value="id_equipo_proyecto"
@@ -949,7 +953,7 @@
                         v-else
                         v-model="flujo.id_user"
                         :label="flujo.cargo ? `Usuario (Cargo: ${flujo.cargo})` : `Usuario (${flujo.name_rol || 'Sin Rol'})`"
-                        :items="usuariosPorPaso(flujo)"
+                        :items="asignacionCompletaEsColectiva ? usuariosOrdenados : usuariosPorPaso(flujo)"
                         item-title="nombre_user"
                         item-value="id_user"
                         density="compact"
@@ -1126,7 +1130,22 @@ const tienePasoEjecutorCargo = computed(() => {
   return !!(pasoEjecutor.value?.flag_cargo || pasoEjecutor.value?.cargo) && !!String(pasoEjecutor.value?.cargo || '').trim()
 })
 
+const asignacionCompletaEsColectiva = computed(() =>
+  (flujosAsignacionCompleta.value ?? []).some(f => Boolean(f.flag_equipo))
+)
+
+const pasoCierreColectivo = computed(() => {
+  if (!asignacionCompletaEsColectiva.value) return null
+  const lista = flujosAsignacionCompleta.value ?? []
+  return lista.find(f => !f.flag_equipo && f.flag_flow_fin)
+    || [...lista].reverse().find(f => !f.flag_equipo)
+    || null
+})
+
 const labelUsuarioEjecutor = computed(() => {
+  if (asignacionCompletaEsColectiva.value) {
+    return 'Relator / Responsable de la Actividad'
+  }
   if (esMonopaso.value && tienePasoEjecutorCargo.value && pasoEjecutor.value?.cargo) {
     return `Responsable de Ejecución y Cierre (Cargo: ${pasoEjecutor.value.cargo})`
   }
@@ -1162,6 +1181,9 @@ function onSelectUsuarioEjecutor(val) {
   if (pasoEjecutor.value && !pasoEjecutor.value.flag_equipo) {
     markDirtyCompleta(pasoEjecutor.value, uid)
   }
+  if (asignacionCompletaEsColectiva.value && uid && pasoCierreColectivo.value) {
+    markDirtyCompleta(pasoCierreColectivo.value, uid)
+  }
 }
 
 const asignacionCompletaEsFesDirecta = computed(() =>
@@ -1170,7 +1192,10 @@ const asignacionCompletaEsFesDirecta = computed(() =>
 const flujoAsignacionCompletaIncompleto = computed(() => {
   if (asignacionCompletaEsFesDirecta.value) return false
   if (!flujosAsignacionCompleta.value.length) return false
-  return flujosAsignacionCompleta.value.some(f => !normalizaNum(f.id_user))
+  return flujosAsignacionCompleta.value.some(f => {
+    if (asignacionCompletaEsColectiva.value && f.flag_equipo) return false // Equipo base opcional en flujos colectivos
+    return !normalizaNum(f.id_user)
+  })
 })
 const puedeGuardarAsignacionCompleta = computed(() => {
   const sid = Number(asignacionCompleta.value.id_survey)
@@ -1289,6 +1314,8 @@ watch(
         next._dirty = normalizaNum(next.id_user) !== normalizaNum(next._orig_id)
         return next
       })
+    } else if (asignacionCompletaEsColectiva.value && uidSurvey && pasoCierreColectivo.value) {
+      markDirtyCompleta(pasoCierreColectivo.value, uidSurvey)
     }
   }
 )
@@ -1359,6 +1386,13 @@ async function cargarFlujoAsignacionCompleta({ asegurarSurvey = false, flowId = 
       }
       return f
     })
+
+    if (asignacionCompletaEsColectiva.value && normalizaNum(asignacionCompleta.value.id_user_survey)) {
+      const uid = normalizaNum(asignacionCompleta.value.id_user_survey)
+      if (pasoCierreColectivo.value && !normalizaNum(pasoCierreColectivo.value.id_user)) {
+        markDirtyCompleta(pasoCierreColectivo.value, uid)
+      }
+    }
 
     if (asignacionCompletaEsFesDirecta.value && normalizaNum(asignacionCompleta.value.id_user_survey)) {
       const uid = normalizaNum(asignacionCompleta.value.id_user_survey)
@@ -2130,7 +2164,7 @@ async function guardarAsignacionCompleta () {
       })
     }
 
-    const cambiosFlujo = flujosAsignacionCompleta.value.filter(f => f._dirty)
+    const cambiosFlujo = flujosAsignacionCompleta.value.filter(f => f._dirty && (!f.flag_equipo || normalizaNum(f.id_user)))
     if (cambiosFlujo.length) {
       const reqsFlujo = cambiosFlujo.map(f => apiAxios.put('/survey/UpdUserFlow', {
         id_flow_stp: f.id_flow_stp,

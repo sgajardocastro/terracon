@@ -4,6 +4,16 @@ Todas las modificaciones, mejoras y correcciones realizadas en el sistema se reg
 
 ---
 
+## [2026-12-30] - PWA v1.0.149 / Web v1.0.152
+- **Ambiente:** DEV
+- **Cambios:** B15 fix: auto-asignacion Relator en Paso Cierre Relator (usuariosOrdenados + deteccion cierre)
+
+
+## [2026-12-30] - PWA v1.0.148 / Web v1.0.151
+- **Ambiente:** DEV
+- **Cambios:** B15: Flujo colectivo 2 pasos en Web CrearInspeccion.vue (Relator auto-asignado a cierre + equipo base opcional)
+
+
 ## [2026-12-29] - PWA v1.0.147 / Web v1.0.150
 - **Ambiente:** DEV
 - **Cambios:** Agregar boton Ir al Sistema (Terracon DEV) en barra superior de /validacion-seguridad

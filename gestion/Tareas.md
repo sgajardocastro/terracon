@@ -27,6 +27,7 @@
 | **B12**| **Portal Validación Karina (98%) + Pestaña DT 428 + Visor Tri-Vista Surveys en Mantenedores + Verificador QR Al Byte:** (Specs `SPEC_VISOR_TRIVISTA_SURVEYS_MANTENEDORES.md` y `SPEC_VERIFICADOR_QR_INTEGRIDAD_PDF.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
 | **B13**| **Firma Colectiva en Terreno con QR In-Situ + Pestaña Ejecutiva DT + 8 PDFs Colectivos Reales:** (Spec `.agents/specs/SPEC_FIRMA_COLECTIVA_QR_TERRENO.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
 | **B14**| **OTP 6 Dígitos Correo Particular + Deep Link + Firma Combinada Táctil (Ord. DT 82/428) para No Enrolados + 42/42 PDFs Oficiales Reales:** (Spec `.agents/specs/SPEC_OTP_COLECTIVA_NO_ENROLADOS.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
+| **B15**| **Flujo Colectivo 2 Pasos sobre Motor `tflw_*` (Detección Genérica por `flag_equipo`) + Fix Preservación de Tokens Pendientes:** (Spec `.agents/specs/SPEC_FLUJO_COLECTIVO_WEB_Y_FIX_TOKENS.md`) | 🔴 Alta | ✅ Certificado DEV | Sergio / Agente |
 
 ---
 
